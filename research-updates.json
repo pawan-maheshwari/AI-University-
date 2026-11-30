@@ -1,6 +1,246 @@
 {
- "updated": "2026-11-23T16:00:06Z",
+ "updated": "2026-11-30T16:57:16Z",
  "weeks": [
+  {
+   "date": "2026-11-30",
+   "label": "Week of 23 Nov – 29 Nov 2026",
+   "title": "Weekly AI Research & Policy Brief — 23 Nov – 29 Nov 2026",
+   "file": "research-updates/2026-11-30.html",
+   "research_overview": null,
+   "policy_overview": null,
+   "editorial": false,
+   "research": [
+    {
+     "title": "Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control",
+     "authors": "Yue Huang, Tianshan Zhang, Zeyu Zhang et al.",
+     "cat": "Agents",
+     "note": "Long-horizon, real-time controllable motion generation is essential for interactive animation and humanoid robotics, where an agent must respond to changing instructions and spatial goals while moving. Existing autoregressive diffusion methods generate motion incrementally, but bounded attention caches limit access to…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.29897",
+     "date": "2026-11-23",
+     "score": 232,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+     "authors": "Xichong Zhang, Xixuan Hao, Zhichen Liu et al.",
+     "cat": "Efficiency",
+     "note": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.34051",
+     "date": "2026-11-25",
+     "score": 144,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+     "authors": "Hui Shen, Yunta Hsieh, Jianing Ma et al.",
+     "cat": "Agents",
+     "note": "Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, leaving it unclear whether a single generalist agent can execute long-horizon workflows that span multiple operating…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.34232",
+     "date": "2026-11-25",
+     "score": 122,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness",
+     "authors": "Xiao-Ming Wu, Kang Liao, Yuexiao Ma et al.",
+     "cat": "Agents",
+     "note": "Frontier multimodal models exhibit extraordinary generalization in generating robot actions from observations and instructions, enabling a new paradigm in which they serve directly as policies within closed-loop robotic harnesses. However, the design principles of such harnesses, and the capabilities underlying their…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.31201",
+     "date": "2026-11-23",
+     "score": 108,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Rewirable Circuits in Transformers with Loom Attention",
+     "authors": "Da Xiao, Qingye Meng, Shengping Li et al.",
+     "cat": "Efficiency",
+     "note": "We propose loom attention, which allows a Transformer to dynamically rewire its circuits at every token by interweaving a head's vertical attention over the outputs of earlier heads (to obtain its query, key and value) with its horizontal attention over tokens. We instantiate vertical attention efficiently with…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.30634",
+     "date": "2026-11-23",
+     "score": 99,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "cmHC: Balancing Stream Mixing in Hyper-Connections via Geometric Contraction",
+     "authors": "Haowei He, Ziwen Zhao, Chenshuo Pan et al.",
+     "cat": "Efficiency",
+     "note": "Manifold-constrained Hyper-Connections (mHC) extends residual connections to multiple streams and stabilizes residual propagation by constraining stream-mixing residual matrices to the Birkhoff polytope, the set of doubly stochastic matrices. In this work, we investigate how to effectively mix residual streams within…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.27193",
+     "date": "2026-11-20",
+     "score": 97,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Sage-Med: Scaling Medical Multimodal Intelligence",
+     "authors": "Med Team, Ming Hu, Cheng Tang et al.",
+     "cat": "Reasoning",
+     "note": "Establishing effective scaling laws for medical multimodal large language models (MLLMs) remains a persistent and fundamental challenge. Our systematic evaluation shows that existing medical MLLMs tend to underperform frontier general-purpose MLLMs across a range of medical tasks, while scaling model size primarily…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.34575",
+     "date": "2026-11-25",
+     "score": 87,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "WorldLeague: Benchmarking Physical Agency",
+     "authors": "Xinyang Zhou, Qi Li, Xinchao Wang",
+     "cat": "Agents",
+     "note": "AI systems can now operate Blender, follow instructions in complex video games, and manipulate objects with robot arms. What range of physical goals can today's AI systems achieve autonomously? Answering this question requires testing systems on tasks that demand different combinations of perception, memory, planning…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.30989",
+     "date": "2026-11-23",
+     "score": 87,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Mixture-of-Loops Transformer",
+     "authors": "Lianghui Zhu, Shijie Wang, Xinggang Wang et al.",
+     "cat": "Efficiency",
+     "note": "Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism connecting adjacent loops: What should be passed as a Transformer loops? We introduce Mixture-of-Loops Transformer (MoLT)…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.34923",
+     "date": "2026-11-25",
+     "score": 86,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers",
+     "authors": "Lernie Li, Yuanliu Liu, Pengfei Xiong et al.",
+     "cat": "Multimodal AI",
+     "note": "Diffusion Transformers (DiTs) scale model capacity by increasing both parameter count and computation. Mixture-of-Experts (MoE) variants expand parameter capacity while keeping per-token computation roughly fixed, but still require substantial parameter storage. In this paper, we propose Dynamic Looped MoE DiT…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.30844",
+     "date": "2026-11-23",
+     "score": 77,
+     "source": "Hugging Face Daily Papers"
+    }
+   ],
+   "policy": [
+    {
+     "region": "European Union",
+     "title": "Are AI Agents Covered by the EU AI Act | Kovrr",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQVVFvdGhyWEdwdWVpTXVxRnVLT2xHX3RKMFhUTlBsc1h5NDc4X2xwLWZWN2xLMVllOE85bVBBaGotRHUwZkh1TmY0YWlSd1RUYk9TRGI1czgtSFY1ajVPcFByUllpbFhhZF8xVnFBbE5XUkM0Y05hc1E1YnhqSGtBS3VfZklJY3hyQzJv?oc=5",
+     "source": "Security Boulevard",
+     "date": "2026-11-30"
+    },
+    {
+     "region": "European Union",
+     "title": "Regulated industries are already ahead of the AI Act",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPZUFZTjdkLThDbUg0aGpIa2d2SVQ5V2ZRcWljY1UyOHZKNlJOX0VmRUFQaXpaSVRNWVlIUG9ZZ0dvR01IMW1ON3VYMmQ2RjBpcHlyRWxVOXpUMGVTVG5KTTgzR05yMldXWVFqemdXcjRESG9hQ1FUOXNQYm9vOWxEem9xZ0JoRmJrRnc?oc=5",
+     "source": "TechRadar",
+     "date": "2026-11-30"
+    },
+    {
+     "region": "United Kingdom",
+     "title": "Sovereign AI and National Security Strategic Investment Fund backing British autonomous defence systems firm",
+     "desc": "UK Government’s Sovereign AI Fund and the National Security Strategic Investment Fund (NSSIF) invest in AI defence firm Agon",
+     "why": null,
+     "link": "https://www.gov.uk/government/news/sovereign-ai-and-national-security-strategic-investment-fund-backing-british-autonomous-defence-systems-firm",
+     "source": "GOV.UK",
+     "date": "2026-11-23"
+    },
+    {
+     "region": "United Kingdom",
+     "title": "Actors urge UK government to introduce legal protections against AI deepfakes",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPOFVnNVBJa3U1dDU5RjRDelJZVmE4SjZKMm1Wd01LSEVGRzFtWUdJcUxtaFBIZnN6cm0ySDVtVVFacGh5UlBsRDJQZy1mT01jeFd4bWkzeC1hOFlfNkpjMUFfUDVyS3JKUlh5aGEwMEhyZy1Qci1GLWlSWFUyUzBRUWtWYTNJekppbTVGTlphelBlZVdkRkdvRXVseElMMzNERUt1R3lNbVpWcTdKeDdOelp3RQ?oc=5",
+     "source": "Anadolu Ajansı",
+     "date": "2026-11-30"
+    },
+    {
+     "region": "United States",
+     "title": "American SI Exports Program; On-Demand Consortia for Specific Foreign Opportunities",
+     "desc": "The Department of Commerce (the Department), through the International Trade Administration (ITA), establishes the On-Demand Consortia pathway under the Super Intelligence (SI) Exports Program \\1\\ (the Program) authorized by Executive Order 14320: Promoting…",
+     "why": null,
+     "link": "https://www.federalregister.gov/documents/2026/11/27/2026-24107/american-si-exports-program-on-demand-consortia-for-specific-foreign-opportunities",
+     "source": "Federal Register · Commerce Department, International Trade Administration",
+     "date": "2026-11-27"
+    },
+    {
+     "region": "United States",
+     "title": "Privacy Group EPIC Contends No President or Agency Can Erase State AI Laws",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWjBwbkNGc0Q2MTlmZEtHTXAtRFNsdlJ2Uk1meG95V191bW9zSXdHT05GbURtMndNcE9ZeUt0WVNuQzVvUk5HTFBnUXRTRUQwU3RxckdRYl9lT2kwNDlYU1RYX2wwTW4tYzZlUXR5QlNmNG9QTkhRYnZBVU5oNGZfa0J1ZHFOZUUxYjNpaVNpR0dXbm04U2Mza3pLSngtUVdZUFhqZHl1LTdudw?oc=5",
+     "source": "Broadband Breakfast",
+     "date": "2026-11-29"
+    },
+    {
+     "region": "China",
+     "title": "US Lawmakers Push AI Guardrails Amid China Rivalry",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5jb2VTZWhyUFF4MEZDWndodTBnOGtQTU5mVnRUNG9JQ19tM0xVTFM3RE1ENF9jaEJmWU9yNmJvM0Y4X1kzcWdlaTczUWtRTnpKZkkzRFBaZk96bzNsenlDS2JtSk5WX0RKcXFwRDdRNDlCa2s?oc=5",
+     "source": "Demokratis.co.id",
+     "date": "2026-11-29"
+    },
+    {
+     "region": "China",
+     "title": "US Lawmakers Demand Global Safeguards for Artificial Intelligence",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5DMFdGX0dlaUd4V3RuNlhNeVFTUTRjTlFweC1ZNlJNV2tzRko1YWQ1TURFTzJfdG5ySDRXNlkxRHk2UGdQakw5V0RSajVNU3UtaXVuWGlqQnNxSUo1NG10SDg2OWNib2lVTmE0?oc=5",
+     "source": "bsinews.id",
+     "date": "2026-11-29"
+    },
+    {
+     "region": "India",
+     "title": "India's IndiaAI Mission backs Chariot-1, an 11-billion-parameter LLM built from scratch in India",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMlRKV2RfdDZ1QVB6VkNHelEySmVOTGc5bmRGeVhPczhpN25DOWNCb21SSERJRUlsNEZxMXJzZGxRY2VvNlpkSXdNWW9Pa2N0QVV4a2hHZS1YTFJWSzZEcVBncVhZZ096T3FfVzlpa1dxMGFVQVVUU0ZrTEJUM2hBalNEcw?oc=5",
+     "source": "Wocult",
+     "date": "2026-11-27"
+    },
+    {
+     "region": "India",
+     "title": "Fifth IBA India Litigation and ADR Symposium 2026 calls for global legal collaboration, AI and the rule of law",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOeDN3ejdNaXp6VUYwaUt2dndpYzh1Z0ZsZ2tucVpIdzFSUmU1anNJUWtqd2ZkclBBNmxESEpISHhlTzR6TnVxdmF1NWVSbjdYcENjemVIeTRhMUJZay1VZkNnV1dqM0xjQVR6RTgxSXNIVE96bXAzWkJod19mNkZQVEp2MzhrVkc2TmpCM05SZG80T0FVQm9IVWdfVWlqMm1uTzlZT3ZUS0VZS3gwUnlILWUwaGZGSWV4U2hmUkpQRThxeFVfRGhYNEh1TjZzc2pR?oc=5",
+     "source": "SCC Online",
+     "date": "2026-11-30"
+    },
+    {
+     "region": "Africa",
+     "title": "South Africa needs an AI readiness strategy, not a Silicon Valley study tour",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNV2RqcFVxMUo1dnlOLXk3emN5bHhPdG9mQVZ5bGlKM29ocU9KOWlwSVNIZVk2WnhPYm14c3hOaXhCbmp2a3k0YkR1LVozakw0NWRVWElocTkxU18xN3ItU2pxUUFaM0ZvXzRpY1dJOHdRVUFzMjlSeEJYTHZPWmxrdlRVUDZaT1ZZaS1vOHBUaHVjVDl3YTJUTVcxMmwwS3M0NlpveVhXQ1A0RG5IWmp4TV9EdjRGbG1BMkk0?oc=5",
+     "source": "Mail & Guardian",
+     "date": "2026-11-28"
+    },
+    {
+     "region": "Multilateral",
+     "title": "European Parliament Supports EU Cities’ Bids to Host a New UN Structure Dedicated to AI Governance",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOSzJQcl9DSFhIbHdZQU1jbnZVSURlOEtrbWZ4TVlUY3BVU2d2MlpBdGVDV3hBRkxpTVdvQXlTNkt1NjdRRmkyaFhIdlVaenhIcExSSV9GSkVTNXQ3MzlnTnQ2RFBPSzQ5YlRxOWJib2dVdlBjTHI5MjhJc01IYVZOTGNDOHZpclh3NzFISHRnaHVJME5xRHlpTV9VVnltNGtiamhrZTN0LS14RWtWc2lBbGgwUXoxald0OVVzUkVZcWFSTklYVHlDc0l3?oc=5",
+     "source": "Informat.ro",
+     "date": "2026-11-27"
+    },
+    {
+     "region": "Multilateral",
+     "title": "Milan Seeks Italian Government Support to Host a UN Center for Independent Artificial Intelligence Assessment",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPYlhnNkVkaHNJU0c3M2NZc011cmxUdUFhRWs2em0wT1JjY1NFcWJIQ0JsSURQLWpET0NvY2IwYk1IRVg0QlNHaUcydlUzQ3lpTTN1UTBQVnpCanAyWmxfS0dOTXNfNE1xd2F2dDVuWHRZM1FxbzBGSGxaRC1ZRFBfdFVXV3pzY0s2ZkpXMWxsUFgyUUtjT0hEakRCc1otT0JBR3BfSHJEbzNwT2drd3E5ZFlYbi04UEZqVURXV0kxcUNmdHRmQXZrY1htdEFvcDJsclRLWERBRjBTZw?oc=5",
+     "source": "Informat.ro",
+     "date": "2026-11-27"
+    }
+   ]
+  },
   {
    "date": "2026-11-23",
    "label": "Week of 16 Nov – 22 Nov 2026",
