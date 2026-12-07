@@ -1,6 +1,255 @@
 {
- "updated": "2026-11-30T16:57:16Z",
+ "updated": "2026-12-07T17:02:12Z",
  "weeks": [
+  {
+   "date": "2026-12-07",
+   "label": "Week of 30 Nov – 6 Dec 2026",
+   "title": "Weekly AI Research & Policy Brief — 30 Nov – 6 Dec 2026",
+   "file": "research-updates/2026-12-07.html",
+   "research_overview": null,
+   "policy_overview": null,
+   "editorial": false,
+   "research": [
+    {
+     "title": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
+     "authors": "Chenhao Dang, Jiahe Song, Tonghan Wang et al.",
+     "cat": "Agents",
+     "note": "GUI tasks require repeated visual grounding, whose efficiency is key to completion time. Efficiency relative to humans matters for agents' practical value and adoption. High-performing agents often pursue accuracy through extended reasoning, zooming, and cropping at substantial latency costs, yet this trade-off lacks…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.41659",
+     "date": "2026-11-30",
+     "score": 282,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act",
+     "authors": "Ran Chen, Haodong Wang, Haojian Huang",
+     "cat": "Agents",
+     "note": "As multimodal large language models (MLLMs) move from static perception into embodied agents, they must do more than interpret a curated frame: they must actively explore an environment, synthesize scattered clues, and act reliably as their own interventions reshape the world. Yet existing benchmarks rarely…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.00725",
+     "date": "2026-12-01",
+     "score": 238,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+     "authors": "Chengyang Li, Bai Xu, Chi Su et al.",
+     "cat": "Robotics",
+     "note": "Existing benchmarks for physical AI remain concentrated on a narrow range of robotic platforms and activities, limiting their ability to assess unfamiliar embodiment use in unexpected conditions. We introduce EmbodiVerse, the first large-scale benchmark focused on open-world embodiments and task scenarios. It…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.04362",
+     "date": "2026-12-02",
+     "score": 219,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+     "authors": "Zezi Zeng, Yuke Zhao, Muzhao Tian et al.",
+     "cat": "Agents",
+     "note": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.02442",
+     "date": "2026-12-01",
+     "score": 191,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
+     "authors": "Wenjun Feng, Yifei Shen, Hao Liu et al.",
+     "cat": "Reasoning",
+     "note": "Scaling large language models has relied on growing parameters, data, and compute together, leaving open how far efficiency can be pushed at fixed parameter count, in both finite-data and fresh-data regimes. A natural route is superposition, reusing shared weights for multiple computation steps along the two…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.03907",
+     "date": "2026-12-02",
+     "score": 135,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond",
+     "authors": "Xinye Li, Liuzhou Zhang, Te Sun et al.",
+     "cat": "Multimodal AI",
+     "note": "Computer graphics separates building a scene from rendering it into pixels, whereas early text-to-video models folded both tasks into one generator. Recent systems are separating them again: what a video contains and how it unfolds are increasingly specified upstream -- through detailed prompts, reference images and…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.02428",
+     "date": "2026-12-01",
+     "score": 124,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+     "authors": "Mingxiao Li, Zhijian Shu, Wei Yin et al.",
+     "cat": "Alignment & Safety",
+     "note": "World-action models promise to turn predictive scene representations directly into driving decisions. Deploying these models on real vehicles requires processing multi-camera context and long-horizon dynamics within the onboard computation budget. The planner must also retrieve the right evidence as its trajectory…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.35081",
+     "date": "2026-11-25",
+     "score": 118,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
+     "authors": "Dongrui Liu, Qingyu Liu, Tianyi Zhou et al.",
+     "cat": "Agents",
+     "note": "Recent large language model (LLM) agents exhibit promising capabilities on complex long-horizon tasks yet introduce more challenging and covert safety risks. In this work, we propose an efficient framework for characterizing, evaluating, and mitigating these risks in long-horizon agent tasks. Specifically, we update…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.41434",
+     "date": "2026-11-30",
+     "score": 114,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
+     "authors": "Pengfei Zhou, Yixing Ma, Weidong Tang et al.",
+     "cat": "Agents",
+     "note": "As Large Language Models (LLMs) advance in programming, complex game generation has emerged as a challenging testbed for spatial reasoning capability. However, evaluating generated games beyond runnability remains difficult: existing benchmarks rely mainly on programmatic checks or LLM-as-judges, overlooking the…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2611.38800",
+     "date": "2026-11-28",
+     "score": 113,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model",
+     "authors": "Yiqian Zhang, Xiangzhao Hao, Yi Song et al.",
+     "cat": "Multimodal AI",
+     "note": "Pretrained Vision-Language Models (VLMs) have demonstrated remarkable capabilities in visual understanding, yet extending these established foundations to image generation within Unified Multimodal Models (UMMs) remains challenging. Rather than relying on independent diffusion backbones or auxiliary VAE…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.03216",
+     "date": "2026-12-02",
+     "score": 112,
+     "source": "Hugging Face Daily Papers"
+    }
+   ],
+   "policy": [
+    {
+     "region": "European Union",
+     "title": "EU Prepares AI Act Proceedings Against OpenAI and Anthropic Over Escaped AI Agents",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVXpxdk00bkF0dHp5Z0hTbUVjVDNvS2J2OHp5V0pleG1EZGJVWXFnVzBNWWI5STl6Z3ZYNi15YmlXd01vbjE1VFh6RkhUcXczemU4ZFFOVzFmUTNqUUpnT25kNkpCWHgwLWhPanhrOUExR05uNS1XTXpHdjZIY21neTZxM1JBQ1JFaGozdXJ3TzE5ZEJMbmJvYXVLcw?oc=5",
+     "source": "Technology Org",
+     "date": "2026-12-07"
+    },
+    {
+     "region": "European Union",
+     "title": "EU AI Act M&A Lithuania: A Deal Team's Budget, Timeline and Operating Plan",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcGUtNjRWc0cya1BXWk1FZ2szVzY1QkRwRjVVUkdIN0w2Y1FJYlMzRGtqbm9jN0tQTHBIa0FvS2xXUi1UM3lndnBVZmFuYzY4Q1RLYzY5QVBjQ0JXcHYtRElENjNxTkVTZ0JGbmEwSXNwQ2tCSjFxVGlyaW1ranhVRjRtTEcwYklpamszbmVfeHJvaXlZYmZF?oc=5",
+     "source": "Global Advisory Experts",
+     "date": "2026-12-07"
+    },
+    {
+     "region": "United Kingdom",
+     "title": "Thought for the week: Thinking 'outside the box' on public policy to address AI-fueled cyberattacks",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdTRza2VvTFhCb0Z5ZVlfUXdNVVBFclNwSDgtQW5acVh5SjE3ME1meWtLZEt2LTBjWHdZcTJxclJoTG9lZlBGb1NYYmhsWXBkakhKdXg1YVNlaXV0Sno5dlhJX3d2cXBDSjVMdVdQSUIwT2xBcEZlbWhJZ2kzYVFMeUFhU0dTSUtYM28tbGZkbnhvRDFVQlkwR0lHaEVHRzg2NjF4QzRDblJkREEzQkhPZk9xQk9XY2poREU3Rg?oc=5",
+     "source": "IAPP",
+     "date": "2026-12-07"
+    },
+    {
+     "region": "United Kingdom",
+     "title": "Korea and UK Back OECD Policy Dialogue on Building Resilient AI Computing Infrastructure",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBSM0daVkJxbEFuY2ZzZC1nSnFwWV9SY0lDNVlpOTdaNmc3RWNRcmZEd3lOU2U2RXF5U2tDVHpFQXN6UVVmWEx6ZWJiT3lHYlV4UU5ZZXNvTWFEWTA3Y1NwVERONHBzUklkZnp2NXo0bTRSNVFQ?oc=5",
+     "source": "Businesskorea",
+     "date": "2026-12-07"
+    },
+    {
+     "region": "United States",
+     "title": "Self-Regulatory Organizations: Long-Term Stock Exchange, Inc.; Notice of Filing of Proposed Rule Change To Adopt a Voluntary Listing Segment With Standards Applicable To Operating Companies That Build or Rely Upon Artificial Intelligence Systems",
+     "desc": "",
+     "why": null,
+     "link": "https://www.federalregister.gov/documents/2026/12/07/2026-24702/self-regulatory-organizations-long-term-stock-exchange-inc-notice-of-filing-of-proposed-rule-change",
+     "source": "Federal Register · Securities and Exchange Commission",
+     "date": "2026-12-07"
+    },
+    {
+     "region": "United States",
+     "title": "What the Blue Wave Means for AI Policy",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPQWd2cWhoTTFROU9JdWxFQnYwSnhDV3ZScUgyb0pGalNXd2E2Z0FsSVZzY2VEZHAxNEJRMG5kdGdFb2pUN285MDlWd3hTSExNWGNObmxua3p4bUNjLS1BWGNoRUJaU0xYODdWQ1hTRzVndDNqNUQ2NFVLVkcxcl9Qag?oc=5",
+     "source": "Lawfare",
+     "date": "2026-12-07"
+    },
+    {
+     "region": "China",
+     "title": "China AI Regulation: Police Find Training Data Sourcing, Labeling Flaws at 60%+ of Inspected Firms",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOa3Vva1lVQ1RZdEc0ajJOQjBocTltbl9BT050emFzV2U2dWdfdGlSeHo3VGQya25ZM2trc3lNNVJCLXhoOEpKQVA3eTh5QWF2RmppenpLQVkyZi03UjJDZVBwYzlQM1N5RUtaTmxFM3RuWFFhNFBEXzlVNHlidzMtbzVUUW1fR2lfVUVEX2FzT1RvUjdsWE1XYk9tNktXSTc1eGc5NlNmbjFQZGNDRm5oREZ1UGRHUVd1cV9kbWNkYnZoOVhId0VuTmNZYWtnSDJXWWhJeHY1bWJZTjQ?oc=5",
+     "source": "Tech Times",
+     "date": "2026-12-07"
+    },
+    {
+     "region": "China",
+     "title": "China’s consultation on AI data rules closes ahead of planned pilots",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5qdnVlN0hDV1hXdmNlOEVWdzNVM2wxbGV1OXNneFhtcXlrT3lJU04xT2VTaWE1RmpGd0JfQUVnRktQemlIRUpzTFhWckUyTVdWcUF5YjV6WkRJS29tNFBmTE9GX2ZtMnlLRzRBRGFZejIwbUdvNnBzMw?oc=5",
+     "source": "Digital Watch Observatory",
+     "date": "2026-12-07"
+    },
+    {
+     "region": "India",
+     "title": "AI Threats to Markets Are Becoming Real, Indian Regulator Says",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ05PNXJSbTNaa2tDd1IyRkZUbHVUTXZZSV80TjFIcXJWdV9xSWR4Mm5hcDBBS2lCRXMzSXJfa0k1OEY3RmJaZkk0Qnp1bVFneGFPNW90LUsyZXZsYTJTQkljLXRZSmJ6Q2ZNQUF4Y1d3Tno0LS1lUUdkdlFVT3RSLW9rUFFSNFRnd3F1LVdfc1E0UkxRT2FpNnVtWnRMWFZiVnVaanFvVkZyRU0ySTc0bG9R?oc=5",
+     "source": "Bloomberg",
+     "date": "2026-12-07"
+    },
+    {
+     "region": "India",
+     "title": "India Revises AI Regulation Framework as Advanced Models Raise Cybersecurity Concerns",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ra25UbTBzX0xJU1lIVUVTZjQtVkJOeWJkVUVTSmJ0T3VmMEYwcG1vR2J4d3JFVTBpXzlTdXpkdGpyMmk1RTRsMjhtLWpzX0FYSmFicUNmTHVuUTJRLTJv?oc=5",
+     "source": "The 420.in",
+     "date": "2026-12-07"
+    },
+    {
+     "region": "Africa",
+     "title": "South African regulators ask how lenders should explain AI loan rejections and handle complaints",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE50dW52cE5rcF9yemxGbWNYem9qSkt4LUU0UGo2eEphTjR6WElBTlVoQ0NwX081dUIxVTRtbEVvZlJna1hSREpFb2dGd3hCaVVZTU5YNTFweEk1Z3F0UlNkelpqVS0?oc=5",
+     "source": "Techpoint Africa",
+     "date": "2026-12-07"
+    },
+    {
+     "region": "Africa",
+     "title": "Replacement for South Africa’s botched AI policy still months away",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQd1NqSlduVXU5aFdYdk9tTlNHcy1yWTRxTXNYalI3Yk4xWGw0cTdKcEZDb2dYUGZXeU9Db2FBdmdwZkI5WEFHbW1SZTFTcEh6eV90M1E5MF9UVmJqTnY2dzV3d3QyWVJtT19nZWoxY1o5ZU5hbWotZXAyelJQTDRZM2N2NGVNQk9uY3hRWXg3ZG5GOWtWSkszS2RaNzVOZ0NXbUxhWFFYSUlscC1YZWxaUA?oc=5",
+     "source": "MyBroadband",
+     "date": "2026-12-07"
+    },
+    {
+     "region": "Multilateral",
+     "title": "Put Women at the Center of Global AI Governance",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1oSUdtT1lKM05sNG5ncmdlZW1Ibl91NHpxSUYyMWJZaUpMZ3RyVTZaNzFfTU5uZHMyZVpXVmNUY2ZBc2RlbEhkdmhOMENpVVFSRzZLSm50Slo5cFpqVi1YcDdZTnNoUFpRMmZkeUNZQWFzQ3M?oc=5",
+     "source": "Foreign Policy in Focus",
+     "date": "2026-12-05"
+    },
+    {
+     "region": "Multilateral",
+     "title": "How AI governance will take shape in Africa in 2027",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaTJjbjlsSTdsUHM3b3E4THpkSmNHYjlZWEg2V2c3UGVFSENURXZSbEhvMTFhcGRmSER6OVpCZjdzRUotQ285UWNuVnBFLVdDaHRfc1E4bnR5NzZyVm10WWI2ZVViQXNnd3VVYnRnbjdwbzVWY1N4alpEbjZ5QjFqdjl5SDBBZ3JLYl9ZUjg1MXd3X3VWSzN0d0RZaFFyUUVTa05vQXI4cU5QLXp1bjdj?oc=5",
+     "source": "Lifestyle & Tech",
+     "date": "2026-12-07"
+    }
+   ]
+  },
   {
    "date": "2026-11-30",
    "label": "Week of 23 Nov – 29 Nov 2026",
