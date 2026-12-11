@@ -20,7 +20,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `communicating-with-impact-course.html` | 156 KB | 1848 |  |
 | `horizon-strategy-simulator.html` | 149 KB | 2893 |  |
 | `ai-library.html` | 142 KB | 1307 | 2 |
-| `sap-migration-studio.html` | 134 KB | 986 |  |
+| `sap-migration-studio.html` | 138 KB | 1001 |  |
 | `cloud-cost-calculator.html` | 129 KB | 1745 |  |
 | `leadership-style.html` | 124 KB | 1368 | 2 |
 | `four-futures.html` | 116 KB | 1059 | 1 |
@@ -45,6 +45,8 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `research-updates/2026-11-20.html` | 20 KB | 49 | 2 |
 | `research-updates/2026-11-23.html` | 20 KB | 49 | 2 |
 | `ai-maturity.sql` | 19 KB | 360 |  |
+| `research-updates/2026-12-07.html` | 18 KB | 49 | 2 |
+| `research-updates/2026-11-30.html` | 18 KB | 49 | 2 |
 | `04_ml_pet_trainer.html` | 18 KB | 315 |  |
 | `labs/lab1_predictive_vs_generative.ipynb` | 14 KB | 324 |  |
 | `docs/sap-migration-studio/stress_test.py` | 14 KB | 200 |  |
@@ -436,61 +438,65 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L194 h2 `Readiness assessment`
 - L205 section `v-code`
 - L206 h2 `Custom code analyser`
-- L217 h2 `Findings`
-- L222 section `v-data`
-- L223 h2 `Master data profiler`
-- L233 h2 `Likely duplicates`
-- L234 h2 `Cleansing actions`
-- L236 h2 `Record conversion confidence`
-- L237 h2 `Record issues`
-- L242 section `v-map`
-- L243 h2 `Data and interface mapping`
-- L255 h2 `Generated S/4HANA mapping`
-- L261 section `v-plan`
-- L262 h2 `Roadmap and project plan`
-- L273 h2 `Programme timeline`
-- L275 h2 `Project plan — phases, deliverables, owners`
-- L280 section `v-risks`
-- L281 h2 `Risk register`
-- L283 h2 `Register`
-- L295 section `v-cutover`
-- L296 h2 `Cutover and downtime`
-- L298 h2 `Downtime estimator`
-- L314 h2 `Cutover runbook`
-- L324 script
-- L357 data `DIMS`
-- L358 data `FLAGS`
-- L374 data `DEF_A`
-- L395 data `APPN`
-- L396 data `SIZEN`
-- L400 data `RULES`
-- L417 data `SAMPLE_ABAP`
-- L469 data `SAMPLE_CSV`
-- L483 data `COLRE`
-- L514 data `BASE`
-- L515 data `MULT`
-- L516 data `PLANTXT`
-- L559 data `DEF_R`
-- L577 data `DEF_C`
-- L625 data `CAP`
-- L723 data `FI_F`
-- L725 data `FMAP`
-- L728 data `TKB`
-- L745 data `UNCH`
-- L771 data `IKB`
-- L798 data `MODN`
-- L799 data `ABBR`
-- L801 data `TKS`
-- L882 data `TMOD`
-- L891 data `MGRP`
-- L892 data `MCLS`
-- L893 data `SAMPLE_MD`
-- L894 data `SAMPLE_IF`
-- L896 data `MSHEETS`
-- L898 data `HDR`
-- L933 data `VIEWS`
-- L984 script
-- functions (53): $@326, esc@327, toast@329, openCp@330, copy@331, fmt@332, csvCell@333, evalAssess@376, scanCode@447, codeSum@463, confCol@466, confChip@467, parseCSV@482, profile@484, g@488, norm@497, buildPlan@539, at@544, save@601, dimBars@605, renderAssess@607, paintAssess@611, renderCode@619, renderData@627, cnt@638, renderPlan@649, bar@656, rs@665, renderRisks@666, renderCut@675, renderOverview@692, BP_F@724, kwNear@747, lev@748, mapField@749, normT@860, dirOf@861, techPat@865, inferTarget@875, tabMod@883, mapInt@884, hIdx@897, findHeader@899, runMap@900, g@908, paintMap@911, cnt@914, tgtBox@923, loadRows@925, readFile@927, route@935, cpClose@977, onS@979
+- L218 h2 `Findings`
+- L223 section `v-data`
+- L224 h2 `Master data profiler`
+- L234 h2 `Likely duplicates`
+- L235 h2 `Cleansing actions`
+- L237 h2 `Record conversion confidence`
+- L238 h2 `Record issues`
+- L243 section `v-map`
+- L244 h2 `Data and interface mapping`
+- L256 h2 `Generated S/4HANA mapping`
+- L262 section `v-plan`
+- L263 h2 `Roadmap and project plan`
+- L274 h2 `Programme timeline`
+- L276 h2 `Project plan — phases, deliverables, owners`
+- L281 section `v-risks`
+- L282 h2 `Risk register`
+- L284 h2 `Register`
+- L296 section `v-cutover`
+- L297 h2 `Cutover and downtime`
+- L299 h2 `Downtime estimator`
+- L315 h2 `Cutover runbook`
+- L325 script
+- L359 data `REL`
+- L360 data `TRANS_NOTE`
+- L361 data `DIMS`
+- L362 data `FLAGS`
+- L378 data `DEF_A`
+- L399 data `APPN`
+- L400 data `SIZEN`
+- L405 data `CCL`
+- L407 data `RULES`
+- L424 data `SAMPLE_ABAP`
+- L470 data `CCN`
+- L479 data `SAMPLE_CSV`
+- L493 data `COLRE`
+- L524 data `BASE`
+- L525 data `MULT`
+- L526 data `PLANTXT`
+- L569 data `DEF_R`
+- L587 data `DEF_C`
+- L637 data `CAP`
+- L737 data `FI_F`
+- L739 data `FMAP`
+- L742 data `TKB`
+- L759 data `UNCH`
+- L785 data `IKB`
+- L812 data `MODN`
+- L813 data `ABBR`
+- L815 data `TKS`
+- L896 data `TMOD`
+- L905 data `MGRP`
+- L906 data `MCLS`
+- L907 data `SAMPLE_MD`
+- L908 data `SAMPLE_IF`
+- L910 data `MSHEETS`
+- L912 data `HDR`
+- L948 data `VIEWS`
+- L999 script
+- functions (55): $@327, esc@328, toast@330, openCp@331, copy@332, fmt@333, csvCell@334, evalAssess@380, scanCode@454, ccLevels@468, codeSum@473, confCol@476, confChip@477, parseCSV@492, profile@494, g@498, norm@507, buildPlan@549, at@554, save@611, dimBars@615, renderAssess@617, paintAssess@621, renderCode@629, renderData@639, cnt@650, renderPlan@661, bar@668, rs@677, renderRisks@678, renderCut@687, renderOverview@704, BP_F@738, kwNear@761, lev@762, mapField@763, normT@874, dirOf@875, techPat@879, inferTarget@889, tabMod@897, mapInt@898, hIdx@911, findHeader@913, runMap@914, xr@916, g@923, paintMap@926, cnt@929, tgtBox@938, loadRows@940, readFile@942, route@950, cpClose@992, onS@994
 ### `cloud-cost-calculator.html`
 - L9 style
 - L252 h2 `Cloud Migration`
@@ -932,6 +938,16 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L91 table `public.aim_config`
 - L92 table `public.aim_events`
 - L95 table `public.aim_tickets`
+### `research-updates/2026-12-07.html`
+- L8 style
+- L40 h2 `Week of 30 Nov – 6 Dec 2026`
+- L45 h2 `Research Library — this week`
+- L46 h2 `Policy Lab — this week`
+### `research-updates/2026-11-30.html`
+- L8 style
+- L40 h2 `Week of 23 Nov – 29 Nov 2026`
+- L45 h2 `Research Library — this week`
+- L46 h2 `Policy Lab — this week`
 ### `04_ml_pet_trainer.html`
 - L9 style
 - L43 h2 `ML Pet Trainer`
