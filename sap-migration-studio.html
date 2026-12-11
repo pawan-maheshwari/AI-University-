@@ -212,6 +212,7 @@ main{padding-bottom:110px}.mbrand{display:flex!important}
 </div>
 <div class="grid">
 <div class="grid g2" id="codeKpi"></div>
+<div class="glass card"><h3>Clean core levels</h3><div id="codeCC"></div><details class="how"><summary>What the levels mean</summary><p>SAP sorts extensions into four clean core levels. <b>A</b>: ABAP Cloud and publicly released APIs, upgrade-safe. <b>B</b>: classic APIs such as BAPIs, documented and generally upgrade-stable. <b>C</b>: access to SAP internal objects that are not released, so plan governance and retesting. <b>D</b>: not recommended, such as direct writes to SAP tables, native SQL and modifications. This scanner looks for risky patterns, so it can count B, C and D but cannot confirm level A. Run ATC with SAP's clean core check variant for the full picture.</p></details></div>
 <div class="glass card"><h3>Findings by area</h3><div id="codeAreas"></div><details class="how"><summary>How confidence is calculated</summary><p><b>Detection confidence</b> is how precise each matching rule is: exact table or statement matches score 90–95%; heuristics such as LIS table names or SELECT-in-LOOP score 55–75%. <b>Conversion confidence</b> starts at 100 and subtracts 6 per High, 3 per Medium and 1 per Low finding, each weighted by its detection confidence. Above 80 = likely converts with light rework; 50–80 = planned remediation; below 50 = significant rework before conversion.</p></details></div>
 </div></div>
 <div class="glass card mt"><div class="row" style="justify-content:space-between"><h2>Findings</h2><button class="btn ghost" id="codeCopy">Copy report (CSV)</button></div>
@@ -352,8 +353,11 @@ const Q=[
 {id:'proc',d:null,t:'Process ambition',o:[['Keep processes',0],['Selective redesign',0],['Full reimagination',0]]},
 {id:'hist',d:null,t:'Historical data needed',o:[['Full history',0],['Last 2–5 years',0],['Open items only',0]]},
 {id:'cc',d:null,t:'Company codes',o:[['1–5',0],['6–20',0],['> 20',0]]},
-{id:'tgt',d:null,t:'Target deployment',o:[['On-premise',0],['RISE private cloud',0],['Public cloud',0]]}
+{id:'tgt',d:null,t:'Target deployment',o:[['On-premise',0],['RISE private cloud',0],['Public cloud',0]]},
+{id:'rel',d:null,tag:'sets target dates',t:'Target S/4HANA release (on-premise or private cloud)',o:[['S/4HANA 2023',0],['S/4HANA 2025',0]]}
 ];
+const REL=[{n:'2023',end:'2030-12-31'},{n:'2025',end:'2032-12-31'}];
+const TRANS_NOTE='Up to 31 Dec 2035 only if you move to SAP ERP, private edition on SAP HANA by 31 Dec 2030, the system is at least 2 TB, you take the max success plan, and you accept an uplift on the subscription price.';
 const DIMS={tech:'Technical',code:'Custom code',data:'Data',fin:'Finance',org:'Organisation'};
 const FLAGS={
 ehp:['High','EHP below 6: plan the upgrade path in Maintenance Planner; a one-step SUM/DMO may be possible.'],
@@ -371,7 +375,7 @@ intg:['Med','200+ interfaces: build the interface inventory and plan integration
 dq:['Med','No data governance: name data owners, set quality KPIs, cleanse before mock loads.'],
 sponsor:['High','Weak sponsorship: secure an executive sponsor with decision rights over scope deviations.'],
 ocm:['Med','No funded change plan: fund OCM, a champions network and role-based training.']};
-const DEF_A={ehp:2,db:0,uni:0,size:1,zobj:2,use:3,cvi:1,gl:1,cr:1,addon:1,intg:1,dq:1,sp:1,ocm:1,proc:1,hist:1,cc:1,tgt:1};
+const DEF_A={ehp:2,db:0,uni:0,size:1,zobj:2,use:3,cvi:1,gl:1,cr:1,addon:1,intg:1,dq:1,sp:1,ocm:1,proc:1,hist:1,cc:1,tgt:1,rel:1};
 
 function evalAssess(a){
 const dims={};for(const k in DIMS)dims[k]=[];const flags=[];
@@ -396,6 +400,9 @@ const APPN={brownfield:'Brownfield — system conversion',greenfield:'Greenfield
 const SIZEN={S:'Small',M:'Medium',L:'Large',XL:'Extra large'};
 
 /* ---------- CODE RULES ---------- */
+/* Clean core level of the code each rule finds (SAP levels A–D): D = direct writes to SAP tables, native SQL, modifications;
+   C = reads of SAP internal (unreleased) tables or obsolete objects; B = classic APIs such as BAPIs; A = released APIs. '' = not a clean core matter. */
+const CCL=['D','C','D','C','C','C','C','C','D','C','','C','C','D','C'];
 const FI='BSIS|BSAS|BSID|BSAD|BSIK|BSAK|GLT0|FAGLFLEXA|FAGLFLEXT|FAGLFLEXP|COEP|COSP|COSS|ANEP|ANLC|ANLP|FAGL_SPLINFO';
 const RULES=[
 {re:new RegExp('\\b(INSERT|UPDATE|MODIFY|DELETE)\\s+(FROM\\s+)?('+FI+')\\b'),a:'Finance',i:'Universal Journal — writes to obsolete totals/index tables',f:'Remove direct writes. Post through standard APIs (BAPI_ACC_DOCUMENT_POST); tables are now compatibility views.',c:95,s:'High',h:12},
@@ -409,7 +416,7 @@ const RULES=[
 {re:/\b(INSERT|UPDATE|MODIFY)\s+(KNA1|LFA1|KNB1|LFB1|KNVV|LFM1)\b/,a:'Master data',i:'Direct customer/vendor writes bypass CVI',f:'Maintain via Business Partner API so CVI keeps BP and customer/vendor in sync.',c:92,s:'High',h:8},
 {re:/\b(KNKK|KNKA|S066|S067|FD32|FD33)\b/,a:'Finance',i:'Credit management → SAP Credit Management',f:'Migrate to UKM_* objects; use credit segment APIs.',c:80,s:'Med',h:6},
 {re:/MATNR\s*\+\s*\d+\(\s*\d+\s*\)|\bLENGTH\s+18\b|\bTYPE\s+C\s*\(\s*18\s*\)|\bCHAR18\b/,a:'Master data',i:'Material number extended to 40 characters',f:'Type against MATNR; remove offset/length access and fixed 18-character buffers.',c:70,s:'Med',h:3},
-{re:/\bS(?!06[67]\b)(0\d\d|[1-9]\d\d)\b/,a:'Analytics',i:'LIS statistics tables obsolete',f:'Replace LIS reads with embedded analytics / CDS views.',c:55,s:'Low',h:3},
+{re:/\b(?:FROM|JOIN|TABLES|UPDATE|INSERT|INTO|MODIFY|DELETE\s+FROM|TABLE\s+OF|LIKE|TYPE)\s*:?\s+S(?!06[67]\b)(0\d\d|[1-9]\d\d)\b/,a:'Analytics',i:'LIS statistics tables obsolete',f:'Replace LIS reads with embedded analytics / CDS views.',c:55,s:'Low',h:3},
 {re:/\b(NAST|TNAPR)\b/,a:'Output',i:'Output management (BRF+ based)',f:'Assess move to S/4HANA output management; NAST still supported for some apps.',c:65,s:'Low',h:3},
 {re:/\bEXEC\s+SQL\b|%_HINTS/,a:'Technical',i:'Native SQL / DB-specific hints',f:'Remove DB-specific SQL and hints; use ABAP SQL or AMDP for HANA.',c:95,s:'High',h:6},
 {re:/\bSELECT\b.*\bFROM\s+BSEG\b/,a:'Finance',i:'BSEG reporting — prefer ACDOCA',f:'Use ACDOCA for line-item reporting; BSEG is transparent but not the single source.',c:70,s:'Low',h:2}
@@ -451,13 +458,16 @@ let L=raw;if(/^\s*\*/.test(L))return;const qi=L.indexOf('"');if(qi>=0)L=L.slice(
 let hitWrite=false;const Ls=U.replace(/'[^']*'|`[^`]*`|\|[^|]*\|/g,"''");
 RULES.forEach((r,ri)=>{const m=(ri===7?U:Ls).match(r.re);if(!m)return;
 if(ri===0)hitWrite=true;if(ri===1&&hitWrite)return;
-out.push({ln:ix+1,s:r.s,a:r.a,i:r.i,m:m[0].trim().slice(0,40),f:r.f,h:r.h,c:r.c})});
+out.push({ln:ix+1,s:r.s,a:r.a,i:r.i,m:m[0].trim().slice(0,40),f:r.f,h:r.h,c:r.c,l:CCL[ri]||''})});
 if(/^\s*LOOP\s+AT\b/.test(U))loop++;if(/^\s*ENDLOOP\b/.test(U))loop=Math.max(0,loop-1);
 if(loop>0&&/\bSELECT\b/.test(Ls))out.push({ln:ix+1,s:'Med',a:'Performance',i:'SELECT inside LOOP',f:'Push down to HANA: one set-based SELECT with JOIN, FOR ALL ENTRIES or a CDS view.',m:'SELECT in LOOP',h:3,c:75});
 if(/BINARY\s+SEARCH/.test(Ls)&&!hasSort)out.push({ln:ix+1,s:'High',a:'Performance',i:'Implicit sort order assumed',f:'HANA does not guarantee primary-key order. Add ORDER BY or SORT before BINARY SEARCH.',m:'BINARY SEARCH',h:2,c:70});
 if(/^\s*ENDSELECT\b/.test(U))out.push({ln:ix+1,s:'Low',a:'Performance',i:'SELECT … ENDSELECT loop',f:'Use INTO TABLE and process in memory.',m:'ENDSELECT',h:1,c:85});
 });
 const rank={High:0,Med:1,Low:2};out.sort((x,y)=>rank[x.s]-rank[y.s]||x.ln-y.ln);return out}
+function ccLevels(src,F){const n={A:0,B:0,C:0,D:0};F.forEach(x=>{if(x.l)n[x.l]++});
+String(src||'').split(/\r?\n/).forEach(L=>{if(/^\s*\*/.test(L))return;const q=L.indexOf('"');if(q>=0)L=L.slice(0,q);if(/\bCALL\s+FUNCTION\s+'BAPI_/i.test(L))n.B++});return n}
+const CCN={A:'A · released APIs, ABAP Cloud',B:'B · classic APIs (BAPIs)',C:'C · SAP internal objects',D:'D · not recommended'};
 
 const W_={High:6,Med:3,Low:1};
 function codeSum(F){const hrs=F.reduce((a,b)=>a+b.h,0),hi=F.filter(x=>x.s==='High').length;
@@ -479,7 +489,7 @@ C1009,Lakeside Pharma Ltd,5 Park Lane,London,W1K 1AA,GB,GB123456789,finance@lake
 C1010,Table Mountain Retail,88 Kloof St,Cape Town,8005,za,4789012345,hello@tmretail.co.za,+27 21 555 0133
 C1011,,7 Fox St,Johannesburg,2001,ZA,4999988877,unknown@,+27 11 555 0111
 C1012,Rio Verde Mining SA,Av. Paulista 1000,São Paulo,01310-100,BR,12.345.678/0001-90,contas@rioverde.com.br,+55 11 5550 2020`;
-function parseCSV(t){t=String(t||'').replace(/^\uFEFF/,'');const l1=t.split(/\r?\n/,1)[0]||'';const cn=ch=>l1.split(ch).length-1;const D=cn('\t')>cn(',')&&cn('\t')>=cn(';')?'\t':cn(';')>cn(',')?';':',';const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===D){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x.trim()))rows.push(r);return rows}
+function parseCSV(t,keep){t=String(t||'').replace(/^\uFEFF/,'');const l1=t.split(/\r?\n/,1)[0]||'';const cn=ch=>l1.split(ch).length-1;const D=cn('\t')>cn(',')&&cn('\t')>=cn(';')?'\t':cn(';')>cn(',')?';':',';const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===D){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';if(keep||r.some(x=>x.trim()))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x.trim()))rows.push(r);if(keep)while(rows.length&&!rows[rows.length-1].some(x=>x.trim()))rows.pop();return rows}
 const COLRE={name:/name/,street:/street|address|stras/,city:/city|town/,postal:/postal|zip|pstlz|postcode/,country:/country|land1?$/,tax:/tax|vat|stceg|gst/,email:/mail/,phone:/phone|tel/,id:/^id$|kunnr|lifnr|number|code/};
 function profile(txt){
 const rows=parseCSV(txt.trim());if(rows.length<2)return null;
@@ -606,7 +616,7 @@ const dimBars=ds=>Object.keys(DIMS).map(k=>`<div class="dim"><span>${DIMS[k]}</s
 
 function renderAssess(){
 EV=evalAssess(S.a);
-$('#qList').innerHTML=Q.map(q=>`<div class="q"><p>${q.t}${q.d?'':' <span class="tag t-info">shapes approach</span>'}</p><div class="pills">${q.o.map((o,i)=>`<label class="pill"><input type="radio" name="q_${q.id}" value="${i}" ${S.a[q.id]===i?'checked':''}><span>${o[0]}</span></label>`).join('')}</div></div>`).join('');
+$('#qList').innerHTML=Q.map(q=>`<div class="q"><p>${q.t}${q.d?'':' <span class="tag t-info">'+(q.tag||'shapes approach')+'</span>'}</p><div class="pills">${q.o.map((o,i)=>`<label class="pill"><input type="radio" name="q_${q.id}" value="${i}" ${S.a[q.id]===i?'checked':''}><span>${o[0]}</span></label>`).join('')}</div></div>`).join('');
 paintAssess()}
 function paintAssess(){
 EV=evalAssess(S.a);
@@ -622,7 +632,9 @@ const {hrs,hi,conv,det}=codeSum(CODE);
 $('#codeKpi').innerHTML=`<div class="glass kpi"><small>Conversion confidence</small><b style="color:${confCol(conv)}">${conv}%</b><span>${conv>=80?'Light rework expected':conv>=50?'Planned remediation':'Significant rework'}</span></div><div class="glass kpi"><small>Detection confidence</small><b>${det}%</b><span>avg. precision of matches</span></div><div class="glass kpi"><small>Findings</small><b>${CODE.length}</b><span>${hi} high severity</span></div><div class="glass kpi"><small>Remediation estimate</small><b>${hrs} h</b><span>≈ ${(hrs/8).toFixed(1)} person-days</span></div>`;
 const by={};CODE.forEach(x=>{by[x.a]=(by[x.a]||0)+1});const mx=Math.max(1,...Object.values(by));
 $('#codeAreas').innerHTML=Object.keys(by).length?Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="dim"><span>${esc(k)}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join(''):'<p class="note">No simplification patterns matched.</p>';
-const CAP=500;$('#codeRows').innerHTML=CODE.slice(0,CAP).map(x=>`<div class="fd"><div class="fd-h"><span class="tag ${x.s}">${x.s}</span><span class="tag t-info">Line ${x.ln}</span>${confChip(x.c)}<span class="note" style="margin-left:auto;white-space:nowrap">${x.h} h</span></div><b>${esc(x.i)}</b> <span class="note">· ${esc(x.a)}</span><p><code>${esc(x.m)}</code></p><p>${esc(x.f)}</p></div>`).join('')+(CODE.length>CAP?`<p class="note">Showing the first ${CAP} of ${CODE.length} findings. Use Copy report for the full list.</p>`:'')||'<p class="note">Paste ABAP and press Scan.</p>'}
+const L=ccLevels(S.code,CODE),lm=Math.max(1,L.A,L.B,L.C,L.D);
+$('#codeCC').innerHTML=['A','B','C','D'].map(k=>`<div class="dim"><span>${CCN[k]}</span><div class="bar"><i style="width:${L[k]/lm*100}%;${k==='D'?'background:linear-gradient(90deg,#d08a2a,#c0261c)':''}"></i></div><b>${k==='A'?'—':L[k]}</b></div>`).join('')+`<p class="note" style="margin-top:6px">${L.D?`${L.D} finding(s) at level D. Fix these first: they block a clean core.`:L.C?`No level D code found. ${L.C} finding(s) at level C need a governance decision.`:'No level C or D patterns found in this code.'}</p>`;
+const CAP=500;$('#codeRows').innerHTML=CODE.slice(0,CAP).map(x=>`<div class="fd"><div class="fd-h"><span class="tag ${x.s}">${x.s}</span><span class="tag t-info">Line ${x.ln}</span>${x.l?`<span class="tag ${x.l==='D'?'High':'t-info'}" title="${esc(CCN[x.l])}">Clean core ${x.l}</span>`:''}${confChip(x.c)}<span class="note" style="margin-left:auto;white-space:nowrap">${x.h} h</span></div><b>${esc(x.i)}</b> <span class="note">· ${esc(x.a)}</span><p><code>${esc(x.m)}</code></p><p>${esc(x.f)}</p></div>`).join('')+(CODE.length>CAP?`<p class="note">Showing the first ${CAP} of ${CODE.length} findings. Use Copy report for the full list.</p>`:'')||'<p class="note">Paste ABAP and press Scan.</p>'}
 
 function renderData(){
 PROF=profile(S.csv);
@@ -656,7 +668,7 @@ $('#gAxis').innerHTML=tick.map(t=>`<span style="left:${X(t)}%">${t.toLocaleDateS
 const bar=(l,s,e,c)=>`<div class="gr"><span>${esc(l)}</span><div class="track"><div class="gb ${c||''}" style="left:${X(s)}%;width:${Math.max(.6,X(e)-X(s))}%" title="${esc(l)}: ${fmt(s)} – ${fmt(e)}"></div></div></div>`;
 let h=P.ph.map(p=>bar(p.n,p.s,p.e)).join('')+P.ws.map(w=>bar(w[0],w[1],w[2],'ws')).join('')+P.waves.map(w=>bar(w[0],w[1],w[2],'wv')).join('');
 h+=`<div class="gr"><span>Milestones</span><div class="track">${P.ms.map(m=>`<i class="ms" style="left:${X(m[1])}%" title="${esc(m[0])}: ${fmt(m[1])}"></i>`).join('')}</div></div>`;
-const dls=[['Mainstream maintenance ends','2027-12-31'],['Extended maintenance ends','2030-12-31']].map(x=>[x[0],new Date(x[1]+'T00:00:00')]).filter(x=>x[1]>P.start&&x[1]<P.end);
+const dls=[['ECC mainstream maintenance ends','2027-12-31'],['ECC extended maintenance ends','2030-12-31']].map(x=>[x[0],new Date(x[1]+'T00:00:00')]).filter(x=>x[1]>P.start&&x[1]<P.end);
 h+=`<div style="position:absolute;top:0;bottom:0;left:170px;right:0;pointer-events:none" class="dlwrap">${dls.map(x=>`<div class="dl" style="left:${X(x[1])}%"><em>${x[0]}</em></div>`).join('')}</div>`;
 $('#gantt').innerHTML=h;
 const txt=PLANTXT[P.app];
@@ -695,7 +707,8 @@ const sc=EV.score,R=70,C=2*Math.PI*R,col=sc>=75?'#B8962E':sc>=55?'#c9822a':'#8C1
 $('#ring').innerHTML=`<svg viewBox="0 0 180 180"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C1515"/><stop offset="1" stop-color="${col}"/></linearGradient></defs><circle cx="90" cy="90" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".08" stroke-width="14"/><circle cx="90" cy="90" r="${R}" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*sc/100} ${C}" transform="rotate(-90 90 90)"/></svg><div><b>${sc}</b><small>readiness</small></div>`;
 $('#ovApproach').textContent=APPN[EV.app];$('#ovWhy').textContent=(EV.why.join('. ')||'Balanced profile')+'. Complexity '+SIZEN[EV.size].toLowerCase()+'.';
 const now=new Date();const days=d=>Math.ceil((new Date(d+'T00:00:00')-now)/864e5);
-$('#ovDates').innerHTML=[['Mainstream maintenance ends','2027-12-31'],['Extended maintenance ends','2030-12-31'],['Private edition transition option ends','2033-12-31']].map(x=>`<div><span>${x[0]}</span><b style="white-space:nowrap">${days(x[1])>0?days(x[1]).toLocaleString()+' days':'passed'}</b></div>`).join('')+`<div><span>Planned first go-live</span><b style="white-space:nowrap;color:${PLAN.go>new Date('2027-12-31')?'var(--warnT)':'var(--okT)'}">${fmt(PLAN.go)}</b></div>`;
+const pub=S.a.tgt===2,rel=REL[S.a.rel]||REL[1];
+$('#ovDates').innerHTML=[['ECC mainstream maintenance ends','2027-12-31'],['ECC extended maintenance ends','2030-12-31'],['Private edition transition option ends','2035-12-31',TRANS_NOTE],...(pub?[]:[['S/4HANA '+rel.n+' mainstream maintenance ends (about)',rel.end,'SAP gives 7 years of mainstream maintenance per release from S/4HANA 2023 on. Check the exact date in SAP\'s release strategy before you plan around it.']])].map(x=>`<div${x[2]?` title="${esc(x[2])}"`:''}><span>${x[0]}${x[2]?' <span class="note">ⓘ</span>':''}</span><b style="white-space:nowrap">${days(x[1])>0?days(x[1]).toLocaleString()+' days':'passed'}</b></div>`).join('')+`<div><span>Planned first go-live</span><b style="white-space:nowrap;color:${PLAN.go>new Date('2027-12-31')?'var(--warnT)':'var(--okT)'}">${fmt(PLAN.go)}</b></div>`;
 const CS=codeSum(CODE),hi=CS.hi,hrs=CS.hrs;const openHi=S.r.filter(r=>r.st!=='Closed'&&rs(r)>=15).length;
 const cut=CUT||{tot:0,ok:true};const rbp=Math.round(S.rb.length/RB.length*100);
 $('#ovKpi').innerHTML=`<a class="glass kpi" href="#code" style="color:inherit;text-decoration:none"><small>Code conversion confidence</small><b style="color:${confCol(CS.conv)}">${CS.conv}%</b><span>${CODE.length} findings · ${hrs} h effort</span></a>
@@ -708,11 +721,12 @@ if(hi)acts.push(['High',`Remediate ${hi} high-severity custom code findings (~${
 if(CS.conv<50)acts.push(['High',`Code conversion confidence is ${CS.conv}% — clear high-severity findings before Mock 1.`,'Code']);
 if(PROF&&PROF.conf<80)acts.push([PROF.conf<60?'High':'Med',`Data conversion confidence is ${PROF.conf}% — ${PROF.recs.filter(r=>r.c<50).length} record(s) blocked for BP conversion.`,'Data']);
 if(PROF&&PROF.score<85)acts.push([PROF.score<65?'High':'Med',`Raise master data score from ${PROF.score} to ≥ 85: merge ${PROF.dups.length} duplicate groups, fix ${PROF.issues.length} issues.`,'Data']);
+if(PLAN.go>new Date('2027-12-31T00:00:00'))acts.push(['High','Go-live falls after ECC mainstream maintenance ends on 31 Dec 2027 — budget extended maintenance (to 2030) or bring the start forward.','Roadmap']);
+if(!pub&&S.a.rel===0)acts.push(['Med','S/4HANA 2023 mainstream maintenance runs to about the end of 2030, so another upgrade would follow soon after go-live. S/4HANA 2025 runs to about the end of 2032.','Assess']);
 S.r.filter(r=>r.st!=='Closed'&&rs(r)>=15).forEach(r=>acts.push(['High','Mitigate: '+r.t+' — '+r.m,'Risks']));
 if(!MRES.length&&S.map.rows)runMap();const mn=MRES.filter(r=>MGRP[r.st]==='n').length,mx=MRES.filter(r=>MGRP[r.st]==='x').length;
 if(mn||mx)acts.push([mx?'High':'Med',`${mn} ${MKIND==='int'?'interface(s)':'field(s)'} need a nearest S/4HANA replacement${mx?` and ${mx} have no match`:''} — review the generated mapping.`,'Mapping']);
 if(!cut.ok)acts.push(['High',`Downtime ${cut.tot.toFixed(0)} h exceeds the ${S.c.w} h window — see Cutover levers.`,'Cutover']);
-if(PLAN.go>new Date('2027-12-31T00:00:00'))acts.push(['Med','Go-live falls after mainstream maintenance ends — budget extended maintenance or bring the start forward.','Roadmap']);
 acts.push(['Low','Run SAP Readiness Check and Maintenance Planner on a fresh production copy each quarter.','Assess']);
 const rank={High:0,Med:1,Low:2};acts.sort((a,b)=>rank[a[0]]-rank[b[0]]);
 const dc={High:'var(--bad)',Med:'var(--warn)',Low:'var(--ok)'};
@@ -720,7 +734,7 @@ $('#ovActs').innerHTML=acts.slice(0,9).map(a=>`<div class="act"><span class="dot
 $('#ovDims').innerHTML=dimBars(EV.ds)}
 
 /* ---------- MAPPING ---------- */
-const FI_F={BUKRS:'RBUKRS',RBUKRS:'RBUKRS',HKONT:'RACCT',SAKNR:'RACCT',RACCT:'RACCT',KSTAR:'RACCT',DMBTR:'HSL',WRBTR:'WSL',DMBE2:'KSL',WKGBTR:'HSL',WOGBTR:'OSL',SHKZG:'DRCRK',DRCRK:'DRCRK',WAERS:'RWCUR',RTCUR:'RTCUR',KOSTL:'RCNTR',RCNTR:'RCNTR',PRCTR:'PRCTR',RPRCTR:'PRCTR',AUFNR:'AUFNR',BUDAT:'BUDAT',BLDAT:'BLDAT',BELNR:'BELNR',DOCNR:'BELNR',GJAHR:'GJAHR',RYEAR:'RYEAR',BUZEI:'DOCLN',DOCLN:'DOCLN',KUNNR:'KUNNR',LIFNR:'LIFNR',ZUONR:'ZUONR',SGTXT:'SGTXT',MONAT:'POPER',PERIO:'POPER',POPER:'POPER',HSLVT:'HSL (POPER 000 carry-forward)',OBJNR:'OBJNR',ANLN1:'ANLN1',ANLN2:'ANLN2',AFABE:'AFABE',BWASL:'ANBWA',AUGBL:'AUGBL',AUGDT:'AUGDT',TSL:'TSL',HSL:'HSL',RLDNR:'RLDNR',SEGMENT:'SEGMENT',GSBER:'RBUSA',VBUND:'RASSC'};
+const FI_F={BUKRS:'RBUKRS',RBUKRS:'RBUKRS',HKONT:'RACCT',SAKNR:'RACCT',RACCT:'RACCT',KSTAR:'RACCT',DMBTR:'HSL',WRBTR:'WSL',DMBE2:'KSL',WKGBTR:'KSL',WOGBTR:'CO_OSL',SHKZG:'DRCRK',DRCRK:'DRCRK',WAERS:'RWCUR',RTCUR:'RTCUR',KOSTL:'RCNTR',RCNTR:'RCNTR',PRCTR:'PRCTR',RPRCTR:'PRCTR',AUFNR:'AUFNR',BUDAT:'BUDAT',BLDAT:'BLDAT',BELNR:'BELNR',DOCNR:'BELNR',GJAHR:'GJAHR',RYEAR:'RYEAR',BUZEI:'DOCLN',DOCLN:'DOCLN',KUNNR:'KUNNR',LIFNR:'LIFNR',ZUONR:'ZUONR',SGTXT:'SGTXT',MONAT:'POPER',PERIO:'POPER',POPER:'POPER',HSLVT:'HSL (POPER 000 carry-forward)',OBJNR:'OBJNR',ANLN1:'ANLN1',ANLN2:'ANLN2',AFABE:'AFABE',BWASL:'ANBWA',AUGBL:'AUGBL',AUGDT:'AUGDT',TSL:'TSL',HSL:'HSL',RLDNR:'RLDNR',SEGMENT:'SEGMENT',GSBER:'RBUSA',VBUND:'RASSC'};
 const BP_F=(id,link,grp)=>({[id]:`BUT000-PARTNER (via ${link})`,NAME1:'BUT000-NAME_ORG1',NAME2:'BUT000-NAME_ORG2',NAME3:'BUT000-NAME_ORG3',NAME4:'BUT000-NAME_ORG4',SORTL:'BUT000-BU_SORT1',STRAS:'ADRC-STREET',ORT01:'ADRC-CITY1',PSTLZ:'ADRC-POST_CODE1',LAND1:'ADRC-COUNTRY',REGIO:'ADRC-REGION',SPRAS:'ADRC-LANGU',TELF1:'ADR2-TEL_NUMBER',TELFX:'ADR3-FAX_NUMBER',STCD1:'DFKKBPTAXNUM-TAXNUM',STCD2:'DFKKBPTAXNUM-TAXNUM',STCEG:'DFKKBPTAXNUM-TAXNUM (VAT type)',[grp]:'BUT000-BU_GROUP (via grouping mapping)',ADRNR:'BUT020-ADDRNUMBER',LOEVM:'BUT000-XDELE',SPERR:'BUT000-XBLCK',BRSCH:'BUT0IS-IND_SECTOR'});
 const FMAP={FI:FI_F,KNA1:BP_F('KUNNR','CVI_CUST_LINK','KTOKD'),LFA1:BP_F('LIFNR','CVI_VEND_LINK','KTOKK'),
 KNKK:{KUNNR:'UKMBP_CMS_SGM-PARTNER',KKBER:'UKMBP_CMS_SGM-CREDIT_SGMNT',KLIMK:'UKMBP_CMS_SGM-CREDIT_LIMIT',CTLPC:'UKMBP_CMS-RISK_CLASS',CRBLB:'UKMBP_CMS_SGM-XBLOCKED'}};
@@ -758,7 +772,7 @@ if(K){let tg,c=K.c,n=K.n+len;
 if(/^ZZ|^YY/.test(F)){tg=(K.keep?T:K.t)+'-'+F;n='Customer append field: recreate the append on '+(K.keep?T:K.t)+'. '+n;c=Math.min(c,65);return{src,tgt:tg,st:'Custom',c,n}}
 const fm=K.fm&&FMAP[K.fm]&&FMAP[K.fm][F];
 if(fm)tg=fm.includes('-')?fm:K.t+'-'+fm;
-else if(K.fm==='FI'&&/^(HSL|TSL|KSL|OSL|WTG|WKG)\d\d$/.test(F)){tg='ACDOCA-'+F.replace(/\d\d$/,'').replace('WTG','WSL').replace('WKG','HSL')+' (sum by POPER)';c-=5}
+else if(K.fm==='FI'&&/^(HSL|TSL|KSL|OSL|WTG|WKG|WOG)\d{2,3}$/.test(F)){tg='ACDOCA-'+({WTG:'WSL',WKG:'KSL',WOG:'CO_OSL'}[F.replace(/\d+$/,'')]||F.replace(/\d+$/,''))+' (sum by POPER)';c-=5}
 else if(K.same||K.keep){tg=(K.keep?T:K.t)+(F?'-'+F:'');if(K.same)n+=' Same field name assumed — verify.';c-=K.same?4:8}
 else if(!F)tg=K.t;
 else{tg=K.t+'-? (map manually)';c=50;n+=' No field-level rule; map manually.'}
@@ -832,7 +846,7 @@ const TKS=[
 ['bank','TR','Bank statement',[['bank statement',4],['mt940',4],['camt',4],['bai2',4],['bank reconciliation',4],['statement',1]],'in','SAP Multi-Bank Connectivity → bank statement import','FINSTA','',1],
 ['pay','TR','Payments to bank',[['payment run',4],['payment file',4],['bank file',4],['remittance',3],['payment',3],['pain',2],['bacs',3]],'out','Payment Medium Workbench (DMEE) + SAP Multi-Bank Connectivity','PAYEXT / REMADV','',1],
 ['card','FI','Card and tender settlement',[['card settlement',4],['credit card',3],['card payment',3],['acquirer',3],['tender',2],['gift card',3],['voucher',2],['redemption',2]],'in','Card settlement → journal entry / clearing','—','',0],
-['ar','FI','Receivables and collections',[['open item',3],['collection',3],['dunning',4],['receivable',2],['cash application',4],['lockbox',4]],'','SAP S/4HANA receivables management — confirm API on Business Accelerator Hub','—','',0],
+['ar','FI','Receivables and collections',[['open item',3],['collections',3],['debt collection',4],['cash collection',3],['payment collection',3],['collection letter',3],['dunning',4],['receivable',2],['cash application',4],['lockbox',4]],'','SAP S/4HANA receivables management — confirm API on Business Accelerator Hub','—','',0],
 ['credit','FI','Credit management',[['credit limit',4],['credit check',4],['credit exposure',4]],'','API_CRDTMBUSINESSPARTNER','—','',1],
 ['fx','FI','Exchange rates',[['exchange rate',4],['currency rate',4],['currency',2]],'in','Exchange rates API — confirm on Business Accelerator Hub','—','',0],
 ['tax','TX','Tax and e-invoicing',[['e invoic',4],['einvoic',4],['tax rate',3],['sars',3],['vat',2],['gst',2],['tax',2],['fiscal',2],['statutory',2]],'','SAP Document and Reporting Compliance','—','',1],
@@ -856,7 +870,7 @@ const TKS=[
 ['pm','PM','Maintenance orders and notifications',[['maintenance',4],['breakdown',3],['equipment',2],['facilities',2],['maintenance notification',4],['work order',2]],'in','API_MAINTENANCEORDER','—','',1],
 ['bi','AN','Analytics / reporting extract',[['data warehouse',4],['datawarehouse',4],['datasphere',4],['snowflake',4],['scorecard',3],['analytics',3],['dashboard',2],['reporting',2],['report',2],['extract',2]],'out','SAP Datasphere / released CDS views via ODP','—','Avoid table-level extracts; use released CDS views.',1],
 ['loyal','CX','Loyalty and customer engagement',[['loyalty',4],['points',2],['member',2],['crm',2],['marketing',2]],'','SAP Emarsys / CX integration via Integration Suite','—','',0]
-].map(a=>({id:a[0],mod:a[1],obj:a[2],kw:a[3].map(([p,w])=>({p,w,re:new RegExp('(^| )'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(p.length<=4?'( |$)':''))})),dir:a[4],api:a[5],idoc:a[6],note:a[7],sure:!!a[8]}));
+].map(a=>({id:a[0],mod:a[1],obj:a[2],kw:a[3].map(([p,w])=>({p,w,re:new RegExp('(^| )'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/(acknowledg|invoic)$/.test(p)?'':p.length<=4?'( |$)':'(s|es|ed|d|ing)?( |$)'))})),dir:a[4],api:a[5],idoc:a[6],note:a[7],sure:!!a[8]}));
 const normT=t=>' '+String(t||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().split(' ').map(w=>ABBR[w]?w+' '+ABBR[w]:w).join(' ')+' ';
 function dirOf(dirCell,src,tgt,name){const d=String(dirCell||'').toLowerCase();
 if(/\b(in|inbound|incoming|receive)\b|into sap|to sap|to ecc/.test(d))return'in';if(/\b(out|outbound|outgoing|send)\b|from sap|from ecc/.test(d))return'out';
@@ -869,8 +883,8 @@ if(/jdbc|odbc|database|db link|sql|direct table/.test(t))return['Direct database
 if(/mq|jms|kafka|queue|event|amqp/.test(t))return['Messaging → SAP Integration Suite, advanced event mesh (S/4HANA business events)',''];
 if(/idoc|ale|edi|edifact|x12|as2/.test(t))return['IDoc / EDI → SAP Integration Suite (B2B / Trading Partner Management)','IDocs still work; plan API-first for new builds.'];
 if(/soap|web ?service|wsdl|\bpi\b|\bpo\b|xi|proxy/.test(t))return['SOAP → released SOAP API via SAP Integration Suite','PI/PO interfaces migrate to Integration Suite.'];
-if(/rest|odata|json|http|api/.test(t))return['REST / OData → released OData API via SAP Integration Suite or API Management',''];
-if(/rfc|bapi/.test(t))return['RFC / BAPI → released API (clean core)','Unreleased RFCs are not allowed in clean-core designs.'];
+if(/\brfc\b|bapi/.test(t))return['RFC / BAPI → released API (clean core)','Unreleased RFCs are not allowed in clean-core designs.'];
+if(/\brest\b|odata|json|https?\b|\bapi\b/.test(t))return['REST / OData → released OData API via SAP Integration Suite or API Management',''];
 return null}
 function inferTarget(main,partner,dir){const A=normT(main),P=normT(partner);const sc=[];
 for(const k of TKS){const ws=[];const hit=[];for(const q of k.kw){if(q.re.test(A)){ws.push(q.w);hit.push(q.p)}else if(P.length>2&&q.re.test(P)){ws.push(q.w*.5);hit.push(q.p+' (partner)')}}ws.sort((a,b)=>b-a);let s=(ws[0]||0)+(ws[1]||0);
@@ -893,20 +907,21 @@ const MCLS={Unchanged:'Low',Changed:'t-info',Custom:'t-info',Inferred:'t-info',R
 const SAMPLE_MD=[['Table','Field','Description'],['BSID','BUKRS','Company code'],['BSID','KUNNR','Customer'],['BSID','DMBTR','Amount in local currency'],['BSID','BUZEI','Line item'],['GLT0','HSL01','Period 1 balance'],['FAGLFLEXT','RACCT','Account'],['COEP','WKGBTR','CO amount'],['BSAK','AUGBL','Clearing document'],['KNA1','NAME1','Customer name'],['KNA1','STCD1','Tax number 1'],['KNA1','PSTLZ','Postal code'],['KNA1','ZZLOYALTY','Loyalty tier (append)'],['LFA1','LIFNR','Vendor'],['KONV','KBETR','Condition rate'],['VBUK','GBSTK','Overall status'],['MSEG','MENGE','Quantity'],['MARA','MATNR','Material'],['KNKK','KLIMK','Credit limit'],['EKPO','NETPR','Net price'],['CE11000','VVREV','Revenue value field'],['ZSD_ROUTES','ROUTE','Custom routing table'],['BSIX','DMBTR','Typo test']];
 const SAMPLE_IF=[['Interface ID','Interface name','Technology','ECC object','Direction','Partner system'],['INT-001','Customer master to CRM','IDoc','DEBMAS06','Outbound','CRM'],['INT-002','Vendor creation from sourcing portal','BAPI','BAPI_VENDOR_CREATE','Inbound','Sourcing portal'],['INT-003','Material master to WMS','IDoc','MATMAS05','Outbound','WMS'],['INT-004','Sales orders from e-commerce','IDoc','ORDERS05','Inbound','Web shop'],['INT-005','Goods receipt from WMS','BAPI','BAPI_GOODSMVT_CREATE','Inbound','WMS'],['INT-006','Credit limit update','RFC','Z_FD32_CREDIT_UPDATE','Inbound','Credit bureau'],['INT-007','GL postings from payroll','IDoc','ACC_DOCUMENT03','Inbound','Payroll'],['INT-008','Open items extract','RFC','RFC_READ_TABLE','Outbound','BI tool'],['INT-009','Supplier invoices from OCR','IDoc','INVOIC02','Inbound','OCR scanning'],['INT-010','Price list to POS','File','Z_PRICE_EXTRACT','Outbound','POS'],['INT-011','Legacy data loads','LSMW','LSMW','Inbound','Legacy'],['INT-012','Customer create from portal','BAPI','BAPI_CUSTOMER_CREATEFROMDATA1','Inbound','Portal'],['INT-013','Delivery notifications to 3PL','IDoc','DESADV01','Outbound','3PL'],['INT-014','Profitability extract','File','CE11000','Outbound','Data warehouse'],['INT-015','Purchase orders to suppliers','IDoc','ORDERS05','Outbound','EDI network'],['INT-016','Old PO creation from planning','BAPI','BAPI_PO_CREATE','Inbound','Planning tool'],['INT-017','Fleet telematics feed','File','','Inbound','Telematics'],['INT-018','FF DC Order Proposals','File Transfer - CIFS','','Inbound','Forecasting'],['INT-019','Create ACS ASN','SOAP over HTTPs','','Inbound','ACS'],['INT-020','Store Stock on Hand to BI','SFTP','','Outbound','Data warehouse'],['INT-021','TLOG upload','SFTP','','Inbound','POS'],['INT-022','Waste write-off','File Transfer - CIFS','','Inbound','Store app'],['INT-023','Bank statement MT940','SFTP','','Inbound','Bank']];
 if(!S.map||!S.map.rows)S.map={rows:SAMPLE_IF,name:'Sample interface inventory'};
-let MSHEETS={},MRES=[],MKIND='data',MFILT='all',MMOD='';
+let MSHEETS={},MBASE={},MRES=[],MKIND='data',MFILT='all',MMOD='';
 const hIdx=(h,re,used)=>h.findIndex((x,i)=>re.test(x)&&!used.includes(i));
 const HDR=/table|field|interface|object|idoc|bapi|name|desc|^id$|type|direction|partner|system|technology|tab|message/;
 function findHeader(rows){for(let i=0;i<Math.min(15,rows.length);i++){const r=rows[i]||[];const sc=r.filter(c=>HDR.test(String(c).trim().toLowerCase())).length;if(sc>=2)return i}return 0}
 function runMap(){
-let rows=S.map.rows||[];rows=rows.slice(findHeader(rows));if(rows.length<2){MRES=[];paintMap();return}
+const all=S.map.rows||[],hr=findHeader(all),base=Number.isInteger(S.map.base)?S.map.base:0;let rows=all.slice(hr);if(rows.length<2){MRES=[];paintMap();return}
+const xr=k=>base+hr+k+2;
 const h=rows[0].map(x=>String(x).trim().toLowerCase());let kind=$('#mapKind').value;
 if(kind==='auto')kind=h.some(x=>/idoc|bapi|interface|message|object|technology/.test(x))?'int':'data';MKIND=kind;
-const body=rows.slice(1).filter(r=>r.some(c=>String(c).trim()));
+const body=[];rows.slice(1).forEach((r,k)=>{if(r.some(c=>String(c).trim())){r=r.slice();r._x=xr(k);body.push(r)}});
 if(kind==='data'){const u=[];const ti=hIdx(h,/tab|object|entity/,u);u.push(ti);const fi=hIdx(h,/field|feld|column|attribute/,u);u.push(fi);const di=hIdx(h,/desc|text|label|meaning/,u);
-MRES=body.map((r,i)=>{const m=mapField(r[ti<0?0:ti],r[fi<0?1:fi],di<0?'':r[di]);m.mod=tabMod(m.tgt);return{...m,row:i+2,title:di<0?'':String(r[di]||'')}})}
+MRES=body.map((r,i)=>{const m=mapField(r[ti<0?0:ti],r[fi<0?1:fi],di<0?'':r[di]);m.mod=tabMod(m.tgt);return{...m,row:r._x,title:di<0?'':String(r[di]||'')}})}
 else{const u=[];const oi=hIdx(h,/ecc object|object|idoc|message|basic type|bapi|function|rfc|service|program/,u);u.push(oi);const ii=hIdx(h,/^id$|interface id|^int.*id|^no\.?$|number|^ref/,u);u.push(ii);const ni=hIdx(h,/name|interface|desc|title/,u);u.push(ni);const yi=hIdx(h,/tech|type|method|protocol|middleware|transport|adapter|pattern/,u);u.push(yi);const di=hIdx(h,/direction|^dir|inbound|outbound|in\/out/,u);u.push(di);const si=hIdx(h,/source|sender|from system|origin/,u);u.push(si);const ti2=hIdx(h,/target|receiver|destination|to system/,u);u.push(ti2);const pi=hIdx(h,/partner|system|external|counterpart|vendor|application/,u);u.push(pi);const xi=hIdx(h,/desc|purpose|business|comment|detail|process/,u);
 const g=(r,i)=>i<0?'':String(r[i]||'').trim();
-MRES=body.map((r,i)=>{let obj=g(r,oi);const ty=g(r,yi);if(!obj&&/lsmw/i.test(ty))obj='LSMW';const nm=g(r,ni),sy=g(r,si),ty2=g(r,ti2),pa=g(r,pi);const dir=dirOf(g(r,di),sy,ty2,nm);return{...mapInt({obj,name:nm+' '+g(r,xi),tech:ty,dir,partner:[sy,ty2,pa].join(' ')}),row:i+2,id:g(r,ii),title:nm,meta:[ty,g(r,di),sy&&ty2?sy+' → '+ty2:(sy||ty2),pa].filter(Boolean).join(' · ')}})}
+MRES=body.map((r,i)=>{let obj=g(r,oi);const ty=g(r,yi);if(!obj&&/lsmw/i.test(ty))obj='LSMW';const nm=g(r,ni),sy=g(r,si),ty2=g(r,ti2),pa=g(r,pi);const dir=dirOf(g(r,di),sy,ty2,nm);return{...mapInt({obj,name:nm+' '+g(r,xi),tech:ty,dir,partner:[sy,ty2,pa].join(' ')}),row:r._x,id:g(r,ii),title:nm,meta:[ty,g(r,di),sy&&ty2?sy+' → '+ty2:(sy||ty2),pa].filter(Boolean).join(' · ')}})}
 MRES.forEach(r=>{r._s=[r.src,r.tgt,r.st,r.n,r.alt,r.title,r.id,r.meta,r.obj,r.tapi,r.mod&&MODN[r.mod],r.pat].join(' ').toLowerCase()});paintMap()}
 function paintMap(){
 const R=MRES,n=R.length;$('#mapInfo').textContent=S.map.name?`${S.map.name} — ${MRES.length} rows · detected: ${MKIND==='int'?'interface inventory':'data field mapping'}`:'No file loaded.';
@@ -920,13 +935,13 @@ $('#mapMods').innerHTML=Object.keys(mc).length?Object.entries(mc).sort((a,b)=>b[
 $('#mapF').innerHTML=[['all','All '+n],['d','Direct '+d],['i','Inferred '+ii],['n','Nearest '+nn],['x','No match '+x]].map(f=>`<label class="pill"><input type="radio" name="mapf" value="${f[0]}" ${MFILT===f[0]?'checked':''}><span>${f[1]}</span></label>`).join('')+(MMOD?` <span class="tag t-info" style="align-self:center">Module: ${esc(MODN[MMOD])}</span>`:'');
 const q=$('#mapQ').value.trim().toLowerCase();
 const vis=R.filter(r=>(MFILT==='all'||MGRP[r.st]===MFILT)&&(!MMOD||r.mod===MMOD)&&(!q||r._s.includes(q)));
-const tgtBox=r=>!r.mod?'':`<div class="tgt"><div class="tgt-h"><span class="tag mod">${esc(MODN[r.mod]||r.mod)}</span><b>${esc(r.obj||r.tgt)}</b>${r.tc?confChip(r.tc):''}</div><div class="tgt-g">${r.tapi?`<span>Target API</span><div><code>${esc(r.tapi)}</code>${r.sure===false?' <span class="note">· confirm on Business Accelerator Hub</span>':''}</div>`:''}${r.idoc&&r.idoc!=='—'?`<span>IDoc / alt.</span><div><code>${esc(r.idoc)}</code></div>`:''}${r.pat?`<span>Integration</span><div>${esc(r.pat)}${r.pnote?`<br><span class="note">${esc(r.pnote)}</span>`:''}</div>`:''}${r.tnote?`<span>S/4 note</span><div class="note">${esc(r.tnote)}</div>`:''}</div>${r.alts&&r.alts.length?`<p class="note" style="margin-top:6px">Also possible: ${r.alts.map(a=>`<b>${esc(a.obj)}</b> (${esc(MODN[a.mod]||a.mod)}, ${a.c}%)`).join(' · ')}</p>`:''}${r.why?`<p class="note" style="margin-top:4px">Why: ${esc(r.why)}</p>`:''}</div>`;
+const tgtBox=r=>!r.mod?'':`<div class="tgt"><div class="tgt-h"><span class="tag mod">${esc(MODN[r.mod]||r.mod)}</span><b>${esc(r.obj||r.tgt)}</b>${r.tc&&r.st!=='Inferred'?`<span class="note">· ${r.tc>=70?'strong':r.tc>=50?'likely':'weak, check it'} match from the name</span>`:''}</div><div class="tgt-g">${r.tapi?`<span>Target API</span><div><code>${esc(r.tapi)}</code>${r.sure===false?' <span class="note">· confirm on Business Accelerator Hub</span>':''}</div>`:''}${r.idoc&&r.idoc!=='—'?`<span>IDoc / alt.</span><div><code>${esc(r.idoc)}</code></div>`:''}${r.pat?`<span>Integration</span><div>${esc(r.pat)}${r.pnote?`<br><span class="note">${esc(r.pnote)}</span>`:''}</div>`:''}${r.tnote?`<span>S/4 note</span><div class="note">${esc(r.tnote)}</div>`:''}</div>${r.alts&&r.alts.length?`<p class="note" style="margin-top:6px">Also possible: ${r.alts.map(a=>`<b>${esc(a.obj)}</b> (${esc(MODN[a.mod]||a.mod)}, ${a.c}%)`).join(' · ')}</p>`:''}${r.why?`<p class="note" style="margin-top:4px">Why: ${esc(r.why)}</p>`:''}</div>`;
 $('#mapRows').innerHTML=vis.slice(0,400).map(r=>`<div class="fd"><div class="fd-h"><span class="tag ${MCLS[r.st]}">${r.st}</span>${r.st==='No match'?'':confChip(r.c)}<span class="note" style="margin-left:auto;white-space:nowrap">${r.id?esc(r.id)+' · ':''}row ${r.row}</span></div>${r.title?`<b>${esc(r.title)}</b>${r.meta?` <span class="note">· ${esc(r.meta)}</span>`:''}<br>`:''}<span class="note">ECC</span> <code>${esc(r.src)}</code> <span class="note">→ S/4HANA</span> <code>${esc(r.tgt)}</code><p class="note">${esc(r.n)}</p>${r.alt?`<p><span class="tag t-info">${r.st==='Changed'||r.st==='Custom'?'Recommended':'Nearest'}</span> <code>${esc(r.alt)}</code></p>`:''}${MKIND==='int'?tgtBox(r):''}</div>`).join('')+(vis.length>400?`<p class="note">Showing 400 of ${vis.length}. Use search, filters or Copy to see all.</p>`:'')||'<p class="note">No rows match the filter.</p>'}
-function loadRows(rows,name){S.map={rows:rows.slice(0,20016).map(r=>r.map(c=>String(c??''))),name};try{store.set('map',S.map)}catch(e){}runMap()}
+function loadRows(rows,name,base){S.map={rows:rows.slice(0,20016).map(r=>r.map(c=>String(c??''))),name,base:base||0};try{store.set('map',S.map)}catch(e){}runMap()}
 let xlsxP=null;const loadXLSX=()=>window.XLSX?Promise.resolve():(xlsxP=xlsxP||new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/xlsx.full.min.js';sc.onload=ok;sc.onerror=()=>{xlsxP=null;no()};document.head.appendChild(sc)}));
 function readFile(f){if(!/\.csv$/i.test(f.name)&&!window.XLSX){toast('Loading Excel reader…');loadXLSX().then(()=>readFile(f),()=>toast('Excel reader could not load — save the sheet as CSV'));return}const nm=f.name;const isCsv=/\.csv$/i.test(nm);const rd=new FileReader();
-rd.onload=()=>{try{if(isCsv){MSHEETS={[nm]:parseCSV(String(rd.result))}}else{const wb=XLSX.read(new Uint8Array(rd.result),{type:'array'});MSHEETS={};wb.SheetNames.forEach(sn=>MSHEETS[sn]=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:false}))}
-const names=Object.keys(MSHEETS);$('#mapSheet').innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('');const pick=names.find(n=>MSHEETS[n].length>1)||names[0];$('#mapSheet').value=pick;loadRows(MSHEETS[pick],nm+(names.length>1?' / '+pick:''));toast('Loaded '+nm)}catch(e){toast('Could not read this file')}};
+rd.onload=()=>{try{if(isCsv){MSHEETS={[nm]:parseCSV(String(rd.result),true)};MBASE={}}else{const wb=XLSX.read(new Uint8Array(rd.result),{type:'array'});MSHEETS={};MBASE={};wb.SheetNames.forEach(sn=>{const ws=wb.Sheets[sn];MSHEETS[sn]=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false,blankrows:true});MBASE[sn]=ws['!ref']?XLSX.utils.decode_range(ws['!ref']).s.r:0})}
+const names=Object.keys(MSHEETS);$('#mapSheet').innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('');const pick=names.find(n=>MSHEETS[n].length>1)||names[0];$('#mapSheet').value=pick;loadRows(MSHEETS[pick],nm+(names.length>1?' / '+pick:''),MBASE[pick]);toast('Loaded '+nm)}catch(e){toast('Could not read this file')}};
 isCsv?rd.readAsText(f):rd.readAsArrayBuffer(f)}
 
 /* ---------- ROUTING ---------- */
@@ -943,7 +958,7 @@ $('#codeIn').value=S.code;
 $('#codeScan').onclick=()=>{S.code=$('#codeIn').value;save();renderCode();toast(CODE.length+' findings')};
 $('#codeSample').onclick=()=>{$('#codeIn').value=S.code=SAMPLE_ABAP;save();renderCode()};
 $('#codeFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('#codeIn').value=S.code=String(rd.result);save();renderCode();toast('Loaded '+f.name)};rd.readAsText(f)};
-$('#codeCopy').onclick=()=>copy(['Line,Severity,Confidence %,Area,Item,Matched,Fix,Hours',...CODE.map(x=>[x.ln,x.s,x.c,x.a,x.i,x.m,x.f,x.h].map(csvCell).join(','))].join('\n'),'Code report copied');
+$('#codeCopy').onclick=()=>copy(['Line,Severity,Clean core level,Confidence %,Area,Item,Matched,Fix,Hours',...CODE.map(x=>[x.ln,x.s,x.l||'',x.c,x.a,x.i,x.m,x.f,x.h].map(csvCell).join(','))].join('\n'),'Code report copied');
 $('#dataIn').value=S.csv;
 $('#dataRun').onclick=()=>{S.csv=$('#dataIn').value;save();renderData();toast('Profiled')};
 $('#dataSample').onclick=()=>{$('#dataIn').value=S.csv=SAMPLE_CSV;save();renderData()};
@@ -954,7 +969,7 @@ for(const id in pmap){const el=$('#'+id);el.value=S.p[pmap[id]];el.addEventListe
 $('#mapFile').onchange=e=>{const f=e.target.files[0];if(f)readFile(f);e.target.value=''};
 $('#mapSampleD').onclick=()=>{MSHEETS={};$('#mapSheet').innerHTML='<option>Sample</option>';$('#mapKind').value='auto';loadRows(SAMPLE_MD,'Sample field mapping')};
 $('#mapSampleI').onclick=()=>{MSHEETS={};$('#mapSheet').innerHTML='<option>Sample</option>';$('#mapKind').value='auto';loadRows(SAMPLE_IF,'Sample interface inventory')};
-$('#mapSheet').onchange=e=>{const sn=e.target.value;if(MSHEETS[sn])loadRows(MSHEETS[sn],(S.map.name||'').split(' / ')[0]+' / '+sn)};
+$('#mapSheet').onchange=e=>{const sn=e.target.value;if(MSHEETS[sn])loadRows(MSHEETS[sn],(S.map.name||'').split(' / ')[0]+' / '+sn,MBASE[sn])};
 $('#mapKind').onchange=runMap;let mqT;$('#mapQ').oninput=()=>{clearTimeout(mqT);mqT=setTimeout(paintMap,120)};
 $('#mapF').addEventListener('change',e=>{if(e.target.name==='mapf'){MFILT=e.target.value;paintMap()}});
 $('#mapMods').addEventListener('click',e=>{const b=e.target.closest('[data-mod]');if(!b)return;MMOD=b.dataset.mod===MMOD?'':b.dataset.mod;paintMap()});

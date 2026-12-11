@@ -41,7 +41,8 @@ It is a single self-contained HTML application. It runs fully in the browser wit
 | **31 Dec 2027** | Mainstream maintenance ends for SAP ERP 6.0 and the other Business Suite 7 core applications |
 | **2028 – 2030** | Optional extended maintenance for EHP 6–8, at a premium of 2 percentage points on the maintenance basis |
 | **After 2030** | Customer-specific maintenance only, for systems still on-premise |
-| **2031 – 2033** | *SAP ERP, private edition, transition option*: a subscription for eligible large, complex customers. It requires EHP 8, a move to SAP ERP private edition on HANA before the end of 2030, and an SAP readiness check between 2028 and 2030. SAP states that it is **not** a maintenance extension. |
+| **2031 – 2035** | *SAP ERP, private edition, transition option*: a subscription for eligible large, complex customers. SAP's 13 Oct 2026 update lets it run to **31 Dec 2035**. It requires a move to SAP ERP, private edition on SAP HANA before 31 Dec 2030, a system of at least 2 TB, the max success plan, and an uplift on the subscription price. SAP states that it is **not** a maintenance extension. |
+| **S/4HANA release** | From S/4HANA 2023, each release gets 7 years of mainstream maintenance: about the end of 2030 for 2023 and about the end of 2032 for 2025. The Assess module asks which release you target, and the Overview shows its date. |
 
 Industry surveys show how hard these projects are. A 2025 Horváth study of 200 companies found that more than 60% had deviations in budget, schedule or quality, and only 37 had finished their migration. Programmes that start late tend to finish after mainstream maintenance ends, so extended maintenance should be in the budget from the start.
 
@@ -186,6 +187,11 @@ The scanner checks each line with regular expressions. Comment lines (starting w
 - Every finding has a *detection confidence*: how precise the matching rule is. Exact table or statement matches (VBUK, KONV, writes to FAGLFLEXT, EXEC SQL) score 90–95%. Heuristics such as LIS table names, NAST, 40-character MATNR buffers and SELECT-in-LOOP score 55–75%.
 - *Conversion confidence* = 100 − Σ(severity weight × detection confidence), with weights High 6, Medium 3, Low 1, and a floor of 0.
 - Above 80: light rework expected · 50–80: planned remediation · below 50: significant rework before Mock 1.
+- LIS tables (S001–S999) are flagged only when the name is used as a table (FROM, JOIN, TABLES, UPDATE, INSERT, MODIFY, TYPE, LIKE), so a variable such as `s500` is not flagged.
+
+**Clean core levels** (Code module)
+- Each finding carries SAP's clean core level (levels A–D, August 2025): **D** for direct writes to SAP tables and native SQL, **C** for reads of SAP internal or obsolete tables and objects. Calls to classic BAPIs are counted as **B**. Performance findings have no level.
+- The scanner looks for risky patterns, so it cannot confirm level A. ATC with SAP's clean core check variant gives the full picture.
 
 **Data conversion confidence** (Data module and Overview)
 - Each record starts at 100 and loses points for problems: −25 per missing mandatory field, −30 if it is a likely duplicate and not the golden record, −15 for an invalid country code, −10 for an invalid email, −10 for a name over 40 characters, −10 for a missing tax number.
@@ -259,7 +265,10 @@ An automated Playwright suite (`docs/sap-migration-studio/stress_test.py`) was r
 
 ## 10. Sources
 - SAPinsider — SAP support deadlines 2027, 2030, 2033: https://sapinsider.org/blogs/sap-support-deadlines-2027-2030-2033/
-- SAP News — SAP ERP, private edition, transition option: https://news.sap.com/?p=231556
+- SAP News — SAP ERP, private edition, transition option (13 Oct 2026 update: to 31 Dec 2035): https://news.sap.com/2025/08/rise-with-sap-journey-sap-erp-private-edition-transition-option-updates/
+- SAP News — S/4HANA release and maintenance strategy (7 years per release from 2023): https://news.sap.com/2022/09/new-sap-s4hana-release-maintenance-strategy/
+- SAP News — clean core levels A to D (Aug 2025): https://news.sap.com/2025/08/extend-sap-s4hana-cloud-right-way-clean-clear/
+- ASUG — SAP updates clean core guidance: https://www.asug.com/insights/sap-updates-clean-core-guidance-to-help-customers-clarify-extensibility-criteria
 - Crowe — SAP ECC support ends in 2027: https://www.crowe.com/id/insights/sap-ecc-support-ends-in-2027-what-leaders-should-do
 - Forrester — SAP's additional support until 2033, with conditions: https://www.forrester.com/blogs/sap-offers-on-prem-erp-customers-additional-3-year-support-till-2033-with-conditions
 - CIO.com — SAP customers struggle with S/4HANA migration (Horváth study): https://www.cio.com/article/3851772/sap-users-struggle-with-s4-hana-migration.html
