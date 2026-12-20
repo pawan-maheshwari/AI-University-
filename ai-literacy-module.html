@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Literacy Module · AI Academia</title>
+<meta name="description" content="A seven-part AI literacy programme any company can run: maturity assessment, use case selection, AI Associate training, certification, risk assessment, ROI calculator and a tracking dashboard. Designed by Pawan Maheshwari.">
+<link rel="canonical" href="https://ai-university.co.in/ai-literacy-module.html">
+<meta name="claude:search" content="An interactive AI literacy programme any company can run, in seven connected tools: an AI maturity assessment with a radar chart and roadmap, a use case selection model with a value versus feasibility matrix, an AI Associate training path with visual explainers and quizzes, a certification exam with a downloadable certificate, an AI risk assessment model with EU AI Act tiers and a NIST AI RMF heatmap, an ROI calculator with payback and sensitivity charts, and a dashboard for tracking enrolment, completion and maturity. Apple-style liquid glass design: frosted translucent panels and a floating glass tab bar over a soft colour gradient, with system type and blue accents. Also known as an AI readiness toolkit, AI enablement playbook or AI upskilling programme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f8,#07090f);
+--glass:light-dark(rgba(255,255,255,.44),rgba(32,36,50,.46));
+--glass2:light-dark(rgba(255,255,255,.68),rgba(44,48,64,.62));
+--glass-b:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.12));
+--hl:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16));
+--solid:light-dark(#f7f8fc,#1b1e29);
+--soft:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));
+--line:light-dark(rgba(60,60,67,.14),rgba(235,235,245,.14));--grid:light-dark(rgba(60,60,67,.10),rgba(235,235,245,.10));
+--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#5e5e66,#b0b0ba);--faint:light-dark(#86868e,#8a8a94);
+--pri:light-dark(#0071e3,#2997ff);--pri-ink:#ffffff;--pri-soft:light-dark(rgba(0,113,227,.12),rgba(41,151,255,.2));
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);
+--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263);
+--s1-soft:light-dark(rgba(37,125,224,.16),rgba(51,140,237,.24));
+--q1:light-dark(#0f4a96,#9dc8f7);--q2:light-dark(#2370cd,#6aabf1);--q3:light-dark(#519ced,#338ced);--q4:light-dark(#84b9f3,#1b64be);
+--good:#0aac23;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;
+--ok-ink:light-dark(#0a7a1d,#5fd773);--no-ink:light-dark(#b4461a,#ff9a6b);
+--shadow:light-dark(0 8px 32px -12px rgba(31,38,80,.22),0 8px 32px -12px rgba(0,0,0,.7));
+--shadow2:light-dark(0 20px 50px -18px rgba(31,38,80,.35),0 20px 50px -18px rgba(0,0,0,.8));
+--blur:blur(28px) saturate(180%);
+--r:26px;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+/* colour field behind the glass */
+.bgfield{position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(42vmax 42vmax at 8% 6%,light-dark(rgba(80,120,255,.70),rgba(52,86,255,.50)),transparent 70%),
+  radial-gradient(38vmax 38vmax at 92% 14%,light-dark(rgba(255,130,190,.60),rgba(190,60,160,.38)),transparent 70%),
+  radial-gradient(46vmax 46vmax at 78% 92%,light-dark(rgba(60,210,200,.55),rgba(0,150,140,.34)),transparent 70%),
+  radial-gradient(40vmax 40vmax at 12% 88%,light-dark(rgba(255,185,110,.60),rgba(160,90,255,.32)),transparent 70%),
+  radial-gradient(34vmax 34vmax at 50% 50%,light-dark(rgba(170,140,255,.40),rgba(90,70,200,.25)),transparent 70%),
+  var(--bg)}
+h1,h2{font-family:var(--sans);font-weight:700;letter-spacing:-.035em;line-height:1.04;margin:0 0 .35em}
+h1{font-size:clamp(42px,6.4vw,76px)}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h3{font:600 19px/1.3 var(--sans);margin:0 0 .6em;letter-spacing:-.02em}
+p{margin:0 0 .9em;max-width:66ch}
+a{color:var(--pri)}
+small,.mute{color:var(--mute)}
+.note{color:var(--mute);font-size:13px;line-height:1.5;letter-spacing:0}
+.eyebrow{font-size:15px;font-weight:600;color:var(--pri);margin:0 0 8px}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+
+/* glass surfaces */
+.glass,.panel,.kpi,.c7,details,.mod,.tiers div,nav.tabs .in,header .hero,.dlg .panel,#tip{
+ background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+ border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl),var(--shadow)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .glass,.panel,.kpi,.c7,details,.mod,.tiers div,nav.tabs .in,header .hero,.dlg .panel,#tip{background:var(--solid)}}
+
+/* hero */
+header.band{padding-top:clamp(18px,3vw,36px);padding-bottom:0}
+header .hero{border-radius:34px;padding:clamp(24px,4.5vw,56px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1200px;margin:0 auto}
+.hero .kick{font-size:15px;color:var(--pri);font-weight:600;margin-bottom:12px}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:50ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 26px}
+.hero .cta a{text-decoration:none}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.glance div{background:var(--glass2);border:1px solid var(--glass-b);border-radius:18px;padding:12px 14px;box-shadow:inset 0 1px 0 var(--hl)}
+.glance b{display:block;font:700 clamp(24px,2.6vw,32px)/1.1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.glance span{font-size:13px;color:var(--mute);letter-spacing:0}
+#ring{max-width:500px;margin-left:auto}
+@media(max-width:820px){header .hero{grid-template-columns:minmax(0,1fr)}#ring{display:none}}
+
+/* nav: floating glass bar */
+nav.tabs{position:sticky;top:10px;z-index:30;padding:14px max(4vw,16px) 0;pointer-events:none}
+nav.tabs .in{pointer-events:auto;display:flex;gap:2px;overflow-x:auto;max-width:max-content;margin:0 auto;padding:6px;border-radius:999px;scrollbar-width:none}
+nav.tabs .in::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);opacity:.72;padding:0 14px;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center;gap:7px;border-radius:999px;transition:background .2s,opacity .2s}
+nav.tabs a svg{width:19px;height:19px;flex:none}
+nav.tabs a:hover{opacity:1}
+nav.tabs a[aria-current=page]{opacity:1;background:var(--glass2);box-shadow:inset 0 1px 0 var(--hl),0 2px 10px -4px rgba(0,0,0,.25);color:var(--pri);font-weight:600}
+nav.tabs .ls{display:none}
+@media(max-width:820px){
+ nav.tabs{position:fixed;top:auto;bottom:max(10px,env(safe-area-inset-bottom,0px));left:0;right:0;padding:0 10px}
+ nav.tabs .in{max-width:none;border-radius:30px;padding:6px;gap:0;justify-content:space-between}
+ nav.tabs a{flex:1 0 auto;flex-direction:column;gap:2px;min-height:54px;padding:6px 6px;font-size:10.5px;justify-content:center;border-radius:22px;letter-spacing:0}
+ nav.tabs a svg{width:22px;height:22px}
+ nav.tabs .lf{display:none}nav.tabs .ls{display:inline}
+ body{padding-bottom:96px}
+}
+
+section.view{display:none}
+section.view.on{display:block}
+.vhead{margin-bottom:clamp(18px,3vw,32px)}
+.vhead p{font-size:18px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.side{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
+.sticky{position:sticky;top:96px}
+@media(max-width:900px){.grid2,.side{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sticky{position:static}}
+@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.panel{border-radius:var(--r);padding:clamp(18px,2.6vw,28px)}
+.panel.soft{background:var(--glass2)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}
+.kpi{border-radius:22px;padding:16px 18px}
+.kpi b{display:block;font:700 clamp(26px,2.6vw,34px)/1.1 var(--sans);letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-bottom:4px;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:14px;letter-spacing:0}
+.kpi i{font-style:normal;font-size:13px;color:var(--ok-ink);font-weight:600;letter-spacing:0}
+button,.btn{font:600 16px/1.2 var(--sans);letter-spacing:-.01em;border-radius:999px;border:1px solid var(--glass-b);background:var(--glass2);color:var(--ink);padding:12px 20px;min-height:46px;cursor:pointer;transition:background .15s,transform .08s,box-shadow .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 1px 0 var(--hl),0 2px 8px -4px rgba(0,0,0,.2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+button:hover,.btn:hover{box-shadow:inset 0 1px 0 var(--hl),0 6px 16px -6px rgba(0,0,0,.3)}
+button:active,.btn:active{transform:scale(.98)}
+button.pri,.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -8px var(--pri)}
+button.ghost{background:transparent;box-shadow:none}
+button.sm{min-height:38px;padding:7px 14px;font-size:14px}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--glass2);border:1px solid var(--glass-b);border-radius:14px;padding:10px 14px;min-height:46px;width:100%;transition:box-shadow .15s;letter-spacing:0;box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px var(--pri-soft);border-color:var(--pri)}
+input[type=range]{accent-color:var(--pri);border:0;padding:0;min-height:32px;box-shadow:none;background:transparent}
+textarea{min-height:130px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px;font-weight:500;letter-spacing:0}
+.field{margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* iOS segmented control */
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--soft);border-radius:12px;padding:2px}
+.seg button{border:0;background:transparent;box-shadow:none;border-radius:10px;padding:0;min-height:40px;font-weight:600;font-size:15px;color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+.seg button[aria-pressed=true]{background:light-dark(#fff,#636366);box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.06);color:var(--ink)}
+.q{padding:18px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q>div:first-child{font-weight:500;margin-bottom:10px}
+.q .ends{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--faint);margin-top:8px;line-height:1.4;letter-spacing:0}
+.q .ends span:last-child{text-align:right}
+.dimhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;margin:22px 0 2px;padding-top:18px;border-top:1px solid var(--line)}
+.dimhead:first-child{margin-top:0;padding-top:0;border-top:0}
+.dimhead h3{margin:0;font-size:21px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap;letter-spacing:0}
+.pill.accent{background:var(--pri-soft);color:var(--pri)}
+.pill.risk{background:color-mix(in srgb,var(--crit) 15%,transparent);color:var(--no-ink)}
+.go{color:var(--ok-ink);font-weight:600}.wait{color:var(--no-ink);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px;letter-spacing:0}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{border-radius:var(--r);padding:6px 14px}
+.scroll{overflow-x:auto}
+details{border-radius:22px;padding:14px 20px}
+details summary{cursor:pointer;font-weight:600;min-height:28px}
+.chart{width:100%;display:block;overflow:visible}
+.chart text{fill:var(--mute);font-size:12px;font-family:var(--sans);letter-spacing:0}
+.chart .lab{fill:var(--ink);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:10px 0 0;letter-spacing:0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px}
+.legend i.ln{height:3px;width:16px;border-radius:2px}
+#tip{position:fixed;z-index:50;pointer-events:none;color:var(--ink);border-radius:14px;padding:9px 12px;font-size:13px;opacity:0;transition:opacity .1s;max-width:260px;background:var(--glass2);letter-spacing:0}
+#tip b{font-size:15px}
+#tip .r{display:flex;align-items:center;gap:6px;color:var(--mute)}
+#tip .r b{color:var(--ink)}
+#tip .k{display:inline-block;width:12px;height:3px;border-radius:2px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.steps div{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl),var(--shadow);border-radius:22px;padding:18px}
+.steps b{display:block;font:700 20px/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:6px}
+.steps span{font-size:15px;color:var(--mute);letter-spacing:0}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cards7{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.c7{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;border-radius:var(--r);padding:20px;transition:transform .2s,box-shadow .2s}
+.c7:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 var(--hl),var(--shadow2)}
+.c7 .n{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;background:var(--pri);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px var(--pri)}
+.c7 h3{font-size:20px;margin:10px 0 0}
+.c7 p{font-size:15px;color:var(--mute);margin:0;flex:1;letter-spacing:0}
+.c7 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;font-weight:600;color:var(--pri)}
+.setup{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end}
+@media(max-width:700px){.setup{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.setup .field:first-child{grid-column:1/-1}}
+.lvl{display:flex;gap:4px;margin:14px 0 6px}
+.lvl div{flex:1;height:8px;border-radius:4px;background:var(--soft)}
+.lvl div.on{background:var(--pri)}
+.big{font:700 clamp(36px,4.4vw,48px)/1.05 var(--sans);letter-spacing:-.04em}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.road .col{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl),var(--shadow);border-radius:var(--r);padding:20px}
+.road h4{margin:0 0 10px;font:700 20px/1.2 var(--sans);letter-spacing:-.02em}
+.road ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute);letter-spacing:0}
+.road li{margin-bottom:8px}
+.road li b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.road{grid-template-columns:minmax(0,1fr)}}
+.ucform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ucform .w2{grid-column:span 2}
+.checks{display:flex;flex-wrap:wrap;gap:8px 22px}
+.checks label{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px;margin:0;cursor:pointer}
+.checks input{width:20px;height:20px;min-height:0;accent-color:var(--pri)}
+@media(max-width:700px){.ucform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.mod{text-align:left;align-items:flex-start;justify-content:flex-start;padding:14px 16px;border-radius:20px;min-height:104px;display:flex;flex-direction:column;gap:4px;font-weight:600;line-height:1.3}
+.mod[aria-current=true]{border-color:var(--pri);box-shadow:inset 0 1px 0 var(--hl),0 0 0 2px var(--pri),var(--shadow)}
+.mod small{font-weight:400}
+.mod .st{font-size:12px;font-weight:600}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 28px}
+.tiers div{border-radius:var(--r);padding:20px}
+.tiers div:nth-child(2){background:var(--pri);color:#fff;border-color:transparent}
+.tiers div:nth-child(2) .mute{color:rgba(255,255,255,.8)}
+.tiers b{font:700 22px/1.2 var(--sans);letter-spacing:-.02em;display:block;margin-bottom:4px}
+@media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;justify-content:flex-start;text-align:left;width:100%;margin:8px 0;font-weight:500;border-radius:16px;line-height:1.4}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--glass2))}
+.opt.wrong{border-color:var(--crit);background:color-mix(in srgb,var(--crit) 12%,var(--glass2))}
+.opt[aria-pressed=true]{border-color:var(--pri);background:var(--pri-soft)}
+.explain{font-size:14px;color:var(--mute);background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:8px;letter-spacing:0}
+.bars .b{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:7px 0;font-size:14px;letter-spacing:0}
+.bars .t{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bars .f{height:100%;background:var(--s1);border-radius:999px;transition:width .25s}
+.bars .n{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:7px 14px;border-radius:999px;font-size:14px;min-height:40px;margin:3px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--pri);color:#fff;border-color:transparent}
+.prompt{white-space:pre-wrap;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14px;background:var(--soft);border-radius:16px;padding:14px;min-height:90px;letter-spacing:0}
+.sorter .item{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sorter .seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.claim{background:transparent;border:0;border-bottom:2px dashed var(--pri);border-radius:0;padding:0 2px;min-height:0;font:inherit;color:var(--ink);cursor:pointer;line-height:1.8;display:inline;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.claim.hit{background:color-mix(in srgb,var(--crit) 14%,transparent);border-color:var(--crit)}
+.claim.ok{background:color-mix(in srgb,var(--good) 14%,transparent);border-color:var(--good)}
+.loop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.loop span{padding:8px 12px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:500}
+.loop span.on{background:var(--pri);color:#fff}
+.cert-wrap{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);border-radius:var(--r);padding:14px;box-shadow:inset 0 1px 0 var(--hl),var(--shadow)}
+canvas#cert{width:100%;height:auto;display:block;border-radius:12px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--soft);font-size:14px;letter-spacing:0}
+.status svg{flex:none}
+.heat{display:grid;grid-template-columns:24px repeat(5,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mute)}
+.heat .c{aspect-ratio:1.3;border-radius:10px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3px;padding:3px}
+.heat .ax{display:flex;align-items:center;justify-content:center}
+.heat .dot{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--solid);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:default}
+.riskrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.riskrow:first-child{border-top:0}
+@media(max-width:760px){.riskrow{grid-template-columns:minmax(0,1fr)}}
+.ctrl{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);margin:8px 0;cursor:pointer;line-height:1.45;font-weight:400;letter-spacing:0}
+.ctrl input{width:18px;height:18px;min-height:0;margin-top:3px;accent-color:var(--pri);flex:none}
+.tier{margin:6px 0 10px}
+.tier .status{font-size:20px;padding:8px 16px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
+.filters .field{margin:0;min-width:200px}
+.dlg{position:fixed;inset:0;background:rgba(10,12,18,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.dlg.on{display:flex}
+.dlg .panel{max-width:440px;background:var(--glass2)}
+.vnav{display:flex;justify-content:space-between;gap:12px;margin-top:clamp(28px,4vw,48px)}
+.vnav a{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px;max-width:48%;padding:14px 18px;border-radius:22px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl),var(--shadow)}
+.vnav a small{color:var(--mute);font-size:13px}
+.vnav a b{font:600 18px/1.2 var(--sans);letter-spacing:-.02em}
+.vnav a:last-child{text-align:right;margin-left:auto}
+footer{color:var(--mute);font-size:14px;letter-spacing:0}
+.ring .node{cursor:pointer}
+.ring .node:focus{outline:none}
+.ring .node:hover circle.bg,.ring .node:focus circle.bg{stroke:var(--pri);stroke-width:3}
+.mt{margin-top:22px}
+body.inner header .hero{grid-template-columns:minmax(0,1fr);padding:18px 24px;border-radius:26px}
+body.inner .hero h1{font-size:clamp(26px,3vw,34px);margin:0}
+body.inner .hero .lead,body.inner .hero .cta,body.inner .glance,body.inner #ring{display:none}
+body.inner .hero .kick{margin-bottom:2px;font-size:13px}
+@media(max-width:560px){.cards7{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.c7{padding:14px}.c7 p{display:none}.c7 .n{width:34px;height:34px;font-size:16px}.c7 h3{font-size:16px}.c7 .foot{flex-direction:column;align-items:flex-start;gap:6px}.c7 .pill{white-space:normal}.glance{gap:8px}.glance div{padding:10px}.glance b{font-size:22px;white-space:nowrap}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.q .ends{flex-direction:column;gap:2px}.q .ends span:last-child{text-align:left}}
+
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 16px}.brand img{width:44px;height:44px;border-radius:50%;flex:none}.brand b{display:block;font-size:16px;line-height:1.2}.brand a{font-size:14px;color:var(--mute);text-decoration:none}
+body.inner .brand{margin-bottom:8px}
+
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="bgfield"></div>
+<header class="band">
+ <div class="hero">
+  <div>
+   <div class="brand"><a href="index.html" aria-label="AI Academia home"><img src="img/ai-academia-logo.webp" alt="AI Academia crest" width="44" height="44"></a><div><b>AI Academia</b><a href="index.html#exclusive-courses">&larr; All exclusive courses</a></div></div>
+   <div class="kick">A programme by Pawan Maheshwari, AI Champion</div>
+   <h1>AI Literacy Module</h1>
+   <p class="lead">Seven connected tools any company can run to see where it stands with AI, choose the right use cases, train and certify its people, keep risk in check and prove the return.</p>
+   <div class="cta"><a class="btn pri" href="#maturity">Start the assessment</a><a class="btn" href="#training">See the training path</a></div>
+   <div class="glance" id="glance"></div>
+  </div>
+  <svg id="ring" class="chart ring" role="img" aria-label="The seven parts of the module as a cycle, with your current result in each"></svg>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="Module parts"><div class="in" id="navin">
+ <a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="lf">Overview</span><span class="ls">Home</span></a><a href="#maturity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-5"/></svg><span class="lf">Maturity</span><span class="ls">Maturity</span></a><a href="#usecases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg><span class="lf">Use cases</span><span class="ls">Use cases</span></a><a href="#training"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19a2 2 0 0 1 2-2h14V3H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14v-4"/></svg><span class="lf">Training</span><span class="ls">Learn</span></a><a href="#certify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/></svg><span class="lf">Certification</span><span class="ls">Certify</span></a><a href="#risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span class="lf">Risk</span><span class="ls">Risk</span></a><a href="#roi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span class="lf">ROI</span><span class="ls">ROI</span></a><a href="#dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span class="lf">Dashboard</span><span class="ls">Track</span></a>
+</div></nav>
+
+<main>
+<section class="view band" id="v-overview"><div class="wrap">
+ <div class="vhead"><p class="eyebrow">How it works</p><h2>Run it in about 90 days</h2><p>Each part feeds the next. The maturity score shows which gaps to close first, the use case model turns training into real work, and the dashboard shows whether people are learning and using what they learned.</p></div>
+ <div class="steps">
+  <div><b>Weeks 1 to 2</b><span>Leaders take the maturity assessment and shortlist use cases with the three gates.</span></div>
+  <div><b>Weeks 3 to 8</b><span>Staff work through the eight AI Associate modules, each ending in a short quiz.</span></div>
+  <div><b>Weeks 9 to 10</b><span>Learners sit the 20-question exam. 80% earns the AI Associate certificate.</span></div>
+  <div><b>Every month</b><span>Risk-check each AI system, refresh the ROI and review the tracking dashboard.</span></div>
+ </div>
+ <div class="cards7" id="ovCards"></div>
+ <div class="panel soft mt">
+  <h3>Set it up for your organisation</h3>
+  <div class="setup">
+   <div class="field"><label for="orgName">Organisation name</label><input id="orgName" placeholder="Your company"></div>
+   <div class="field"><label for="orgCur">Currency</label><select id="orgCur"><option>USD</option><option>EUR</option><option>GBP</option><option>INR</option><option>ZAR</option><option>AED</option><option>SAR</option></select></div>
+   <div class="field"><label for="orgRate">Cost of one staff hour</label><input id="orgRate" type="number" min="1" step="1"></div>
+  </div>
+  <div class="row"><button class="sm" id="resetAll">Clear everything</button><button class="sm ghost" id="restoreAll">Restore the examples</button></div>
+  <p class="note" style="margin-top:10px">Sample answers and data are filled in so every tool opens working. Everything you enter stays in this browser.</p>
+ </div>
+</div></section>
+
+<section class="view band" id="v-maturity"><div class="wrap">
+ <div class="vhead"><p class="eyebrow">Part 1 of 7</p><h2>Where does your company stand with AI?</h2><p>Score 18 statements from 1 to 5 across six dimensions. The radar compares you with your target, and the roadmap targets the widest gaps first.</p></div>
+ <div class="side">
+  <div class="panel" id="matQs"></div>
+  <div class="sticky">
+   <div class="panel">
+    <div class="row" style="justify-content:space-between"><div><span class="mute">Overall maturity</span><div class="big" id="matScore">–</div></div><div class="field" style="width:150px;margin:0"><label for="matTarget">Target level</label><select id="matTarget"><option value="3">3 Operationalising</option><option value="4">4 Scaling</option><option value="5">5 Transforming</option></select></div></div>
+    <div class="lvl" id="matLvl"></div>
+    <div class="note" id="matLvlTxt"></div>
+    <svg id="radar" class="chart" style="margin-top:10px" role="img" aria-label="Radar chart of maturity by dimension against target"></svg>
+    <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>Your score</span><span><i class="ln" style="background:var(--ink)"></i>Target</span></div>
+   </div>
+  </div>
+ </div>
+ <h2 style="margin-top:48px;font-size:clamp(28px,3.4vw,38px)">90-day roadmap for your three widest gaps</h2>
+ <div class="road" id="matRoad"></div>
+ <details style="margin-top:16px"><summary>Scores as a table</summary><div class="scroll"><table id="matTable"></table></div></details>
+ <div class="row" style="margin-top:12px"><button class="ghost sm" id="matClear">Clear answers</button><span class="note" id="matNote"></span></div>
+</div></section>
+
+<section class="view band" id="v-usecases"><div class="wrap">
+ <div class="vhead"><p class="eyebrow">Part 2 of 7</p><h2>Which AI use cases should go first?</h2><p>Every idea passes three gates: is the data ready, is there a named owner who will drive it, and can a team pilot it in 30 days with tools you can buy. All three yes means Go. Ideas are ranked by yearly value times the chance of success, so a dull invoice fix can beat a flashy chatbot.</p></div>
+ <div class="grid2">
+  <div class="panel">
+   <h3>Value against feasibility</h3>
+   <svg id="ucMatrix" class="chart" role="img" aria-label="Scatter of use cases by value and feasibility"></svg>
+   <div class="legend"><span><i style="background:var(--s1);border-radius:50%"></i>Go</span><span><i style="background:var(--s2);border-radius:50%"></i>Wait</span><span>Dot size shows expected yearly value</span></div>
+  </div>
+  <div class="panel">
+   <div class="kpis" id="ucKpis"></div>
+   <h3>Reuse across teams</h3>
+   <div id="ucReplays"></div>
+   <h3 style="margin-top:14px">What we are not doing yet</h3>
+   <div id="ucNot"></div>
+  </div>
+ </div>
+ <h2 style="margin-top:44px;font-size:clamp(28px,3.4vw,38px)">Ranked shortlist</h2>
+ <div class="scroll panel tablewrap"><table id="ucTable" class="stack"></table></div>
+ <details style="margin-top:16px" id="ucDetails"><summary id="ucFormTitle">Add a use case</summary>
+  <div class="ucform" style="margin-top:12px">
+   <div class="field w2"><label for="ucName">Use case</label><input id="ucName" placeholder="For example, supplier invoice matching"></div>
+   <div class="field"><label for="ucUnit">Business unit</label><input id="ucUnit" placeholder="Finance"></div>
+   <div class="field"><label for="ucPat">Pattern</label><select id="ucPat"></select></div>
+   <div class="field"><label for="ucHrs">Team hours a week on this task</label><input id="ucHrs" type="number" min="0" value="40"></div>
+   <div class="field"><label for="ucSave">Share AI can save (%)</label><input id="ucSave" type="number" min="0" max="80" value="40"></div>
+   <div class="field"><label for="ucRev">Revenue gain a year</label><input id="ucRev" type="number" min="0" value="0"></div>
+   <div class="field"><label for="ucCost">Tool cost a year</label><input id="ucCost" type="number" min="0" value="10000"></div>
+   <div class="field"><label for="ucMonths">Months to first result</label><input id="ucMonths" type="number" min="1" max="24" value="3"></div>
+   <div class="field"><label for="ucBuild">Approach</label><select id="ucBuild"><option value="buy">Buy off the shelf</option><option value="light">Light build</option><option value="custom">Custom build</option></select></div>
+   <div class="field"><label for="ucRisk">Risk tier</label><select id="ucRisk"><option value="minimal">Minimal</option><option value="limited">Limited</option><option value="high">High</option></select></div>
+   <div class="field"><label for="ucStep">First step (optional)</label><input id="ucStep" placeholder="Leave blank to use the pattern's step"></div>
+  </div>
+  <div class="checks"><label><input type="checkbox" id="ucData">Data is ready</label><label><input type="checkbox" id="ucOwner">Named owner</label><label><input type="checkbox" id="ucPilot">Pilot in 30 days</label></div>
+  <div class="row" style="margin-top:10px"><button class="pri" id="ucSaveBtn">Add use case</button><button class="ghost" id="ucCancel" hidden>Cancel edit</button></div>
+ </details>
+ <p class="note" style="margin-top:10px">Value is hours saved over 46 working weeks at the hourly cost above, plus any revenue gain, minus tool cost. Assume AI saves 30 to 50% of a task's time, not all of it. Value on the matrix is relative to your biggest idea. The chance of success drops when data is not ready (×0.6), there is no owner (×0.5), the pilot needs more than 30 days (×0.8), the tier is high risk (×0.8) or the build is custom (×0.85).</p>
+</div></section>
+
+<section class="view band" id="v-training"><div class="wrap">
+ <div class="vhead"><p class="eyebrow">Part 3 of 7</p><h2>AI Associate training programme</h2><p>Three tiers. Everyone takes the foundation, the AI Associate path builds hands-on skill in eight modules, and Champions coach their teams. Each module explains one idea with something to try, then a three-question check. Two right answers completes the module.</p></div>
+ <div class="tiers">
+  <div><b>Foundation</b><span class="mute">All staff · 2 hours</span><p style="margin-top:6px;font-size:15px">Modules 1, 3 and 4: what AI is, safe use, checking outputs.</p></div>
+  <div><b>AI Associate</b><span class="mute">Practitioners · about 10 hours</span><p style="margin-top:6px;font-size:15px">All eight modules, the certification exam and one real use case of your own.</p></div>
+  <div><b>AI Champion</b><span class="mute">One per team · ongoing</span><p style="margin-top:6px;font-size:15px">Associate, plus a delivered pilot, a team session and monthly use case reviews.</p></div>
+ </div>
+ <div class="row" style="justify-content:space-between"><h3 style="margin:0">Your progress</h3><span id="trProg" class="mute"></span></div>
+ <div class="bars"><div class="b" style="grid-template-columns:minmax(0,1fr) 4em"><div class="t"><div class="f" id="trBar" style="background:var(--pri)"></div></div><span id="trPct" class="n"></span></div></div>
+ <div class="mods" id="trMods" style="margin-top:10px"></div>
+ <div class="side" style="margin-top:20px">
+  <div class="panel" id="trBody"></div>
+  <div class="panel" id="trQuiz"></div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-certify"><div class="wrap">
+ <div class="vhead"><p class="eyebrow">Part 4 of 7</p><h2>AI Associate certification</h2><p>Twenty questions drawn at random from a bank of thirty. A score of 80% passes. The certificate also needs all eight modules complete and one use case from your own work recorded in the use case model.</p></div>
+ <div class="side">
+  <div class="panel" id="exam"></div>
+  <div>
+   <div class="panel">
+    <h3>Requirements</h3>
+    <div id="certReq"></div>
+    <div class="grid2" style="margin-top:10px">
+     <div class="field"><label for="certName">Name on certificate</label><input id="certName" placeholder="Full name"></div>
+     <div class="field"><label for="certOrg">Issued by</label><input id="certOrg" placeholder="Organisation"></div>
+    </div>
+   </div>
+   <div class="cert-wrap" style="margin-top:16px"><canvas id="cert" width="1600" height="1130" aria-label="Certificate preview"></canvas></div>
+   <div class="row" style="margin-top:10px"><button class="pri" id="certDl" hidden>Download certificate (PNG)</button><span class="note" id="certNote"></span></div>
+   <p class="note">The credential number is made in this browser from the name, date and score. Record it in your company's training register so it can be checked later.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-risk"><div class="wrap">
+ <div class="vhead"><p class="eyebrow">Part 5 of 7</p><h2>AI risk assessment model</h2><p>Screen each AI system against the EU AI Act risk tiers, then score nine risks by likelihood and impact. Each control you put in place lowers likelihood by one step. Controls map to the four NIST AI RMF functions: Govern, Map, Measure and Manage.</p></div>
+ <div class="row" style="margin-bottom:12px"><div class="field" style="margin:0;min-width:220px;flex:1"><label for="rkSel">AI system</label><select id="rkSel"></select></div><button class="sm" id="rkNew">Add system</button><button class="sm ghost" id="rkDel">Remove</button></div>
+ <div class="grid2">
+  <div class="panel">
+   <div class="field"><label for="rkName">System name</label><input id="rkName"></div>
+   <div class="field"><label for="rkPurpose">What it does and who uses it</label><input id="rkPurpose"></div>
+   <h3>Step 1 · EU AI Act screening</h3>
+   <div id="rkScreen"></div>
+  </div>
+  <div class="panel">
+   <span class="mute">Risk tier</span>
+   <div id="rkTier" class="tier"></div>
+   <p id="rkTierText" style="font-size:15px"></p>
+   <span class="mute">Overall residual risk</span>
+   <div id="rkOverall" style="margin:6px 0 14px"></div>
+   <h3>Residual risk heatmap</h3>
+   <div class="heat" id="rkHeat"></div>
+   <p class="note" style="margin-top:6px">Numbers mark each risk after controls. Rows are likelihood, columns are impact.</p>
+   <h3 style="margin-top:14px">NIST AI RMF control coverage</h3>
+   <div class="bars" id="rkNist"></div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:20px">
+  <h3>Step 2 · Score each risk and tick the controls in place</h3>
+  <div id="rkRows"></div>
+ </div>
+ <div class="panel" style="margin-top:20px"><h3>Actions before go-live</h3><ul id="rkActions"></ul></div>
+ <p class="note" style="margin-top:10px">A screening guide, not legal advice. Check tiers and dates against the current text of the EU AI Act and any local law, such as POPIA in South Africa or the DPDP Act in India.</p>
+</div></section>
+
+<section class="view band" id="v-roi"><div class="wrap">
+ <div class="vhead"><p class="eyebrow">Part 6 of 7</p><h2>AI literacy ROI calculator</h2><p>Time saved by trained people who actually use AI, against training, licences and running costs, month by month for three years.</p></div>
+ <div class="row" style="margin-bottom:12px" id="roiPresets"><span class="mute">Scenario</span><button class="sm" data-p="cons">Conservative</button><button class="sm" data-p="base">Base</button><button class="sm" data-p="amb">Ambitious</button></div>
+ <div class="side">
+  <div>
+   <div class="kpis" id="roiKpis" style="margin-top:0"></div>
+   <div class="panel"><h3 id="roiHead">Cumulative net value</h3><svg id="roiLine" class="chart" role="img" aria-label="Cumulative net value by month"></svg></div>
+   <div class="panel" style="margin-top:16px"><h3>Which assumption matters most?</h3><p class="note">Three-year net present value when each input moves 20% down or up. The widest bar is the one to test first.</p><svg id="roiTornado" class="chart" role="img" aria-label="Sensitivity of net present value to each input"></svg>
+   <div class="legend"><span><i style="background:var(--s2)"></i>Input 20% lower</span><span><i style="background:var(--s1)"></i>Input 20% higher</span></div></div>
+  </div>
+  <div class="panel" id="roiForm"></div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-dashboard"><div class="wrap">
+ <div class="vhead"><p class="eyebrow">Part 7 of 7</p><h2 id="dbTitle">Literacy programme tracker</h2><p class="note" id="dbSrc"></p></div>
+ <div class="filters">
+  <div class="field"><label for="dbDept">Department</label><select id="dbDept"></select></div>
+  <div class="field"><label for="dbRange">Period</label><select id="dbRange"><option value="3">Last 3 months</option><option value="6" selected>Last 6 months</option><option value="0">All months</option></select></div>
+ </div>
+ <div class="kpis" id="dbKpis"></div>
+ <div class="grid2">
+  <div class="panel"><h3>From headcount to certified</h3><p class="note" id="dbFunNote"></p><div class="bars" id="dbFunnel"></div></div>
+  <div class="panel"><h3>Completion by department</h3><p class="note">Share of enrolled staff who finished all modules, latest month. Target 80%.</p><svg id="dbDeptBars" class="chart" role="img" aria-label="Completion rate by department"></svg></div>
+  <div class="panel"><h3>People certified over time</h3><svg id="dbCert" class="chart" role="img" aria-label="Certified staff by month"></svg><div class="legend" id="dbCertLeg"></div></div>
+  <div class="panel"><h3>Maturity and weekly AI use</h3><p class="note">Maturity is the 1 to 5 index from the assessment. Weekly use is the share of headcount using approved AI tools.</p><b style="font-size:14px">Maturity index</b><svg id="dbMat" class="chart" role="img" aria-label="Maturity index by month"></svg><b style="font-size:14px;display:block;margin-top:8px">Weekly AI users</b><svg id="dbUse" class="chart" role="img" aria-label="Weekly AI use by month"></svg></div>
+ </div>
+ <details style="margin-top:16px"><summary>Data as a table</summary><div class="scroll"><table id="dbTable"></table></div></details>
+ <details style="margin-top:12px"><summary>Load your own data</summary>
+  <p style="margin-top:10px">One row per department per month, with these columns: month (YYYY-MM), department, headcount, enrolled, completed, certified, avg_score, active_users, maturity.</p>
+  <div class="field"><label for="dbCsv">Paste CSV</label><textarea id="dbCsv" placeholder="month,department,headcount,enrolled,completed,certified,avg_score,active_users,maturity"></textarea></div>
+  <div class="row"><button class="pri" id="dbLoad">Load data</button><label class="btn" for="dbFile" style="margin:0;color:var(--ink);font-size:15px">Choose a CSV file</label><input type="file" id="dbFile" accept=".csv,text/csv" hidden><button id="dbSample">Use sample data</button><button id="dbTpl" hidden>Download sample CSV</button><button id="dbCopy">Copy sample CSV</button></div>
+  <p class="note" id="dbMsg"></p>
+ </details>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:24px 32px"><div class="wrap row" style="justify-content:space-between"><span>AI Literacy Module · designed by Pawan Maheshwari</span><span>Sample answers and figures are illustrative.</span></div><div class="wrap" style="margin-top:8px"><span>Your answers stay in this browser and are not sent to AI Academia. See the Terms &amp; Conditions and Privacy Policy linked at the foot of the <a href="index.html">AI Academia home page</a>.</span></div></footer>
+
+<div id="tip" role="status"></div>
+<div class="dlg" id="dlg"><div class="panel"><h3 id="dlgT"></h3><p id="dlgP"></p><div class="row"><button class="pri" id="dlgOk">Yes, clear it</button><button id="dlgNo">Keep it</button></div></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const SVGNS='http://www.w3.org/2000/svg';
+const KEY='ailm.v1';
+let S=null;
+const R={}; // renderers by view
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function money(v,short){
+  const c=S.org.cur;
+  const sign=v<0?'-':'';v=Math.abs(v);
+  let s;
+  if(short&&v>=1e6)s=(v/1e6).toFixed(v>=1e7?0:1)+'M';
+  else if(short&&v>=1e3)s=(v/1e3).toFixed(v>=1e5?0:1)+'k';
+  else s=Math.round(v).toLocaleString('en');
+  return sign+c+' '+s;
+}
+const pct=(v,d=0)=>(v*100).toFixed(d)+'%';
+
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+let saveT=0;
+function changed(){clearTimeout(saveT);saveT=setTimeout(save,250);renderRing();}
+
+// tooltip
+const tip=$('tip');
+function showTip(e,html){
+  tip.innerHTML=html;tip.style.opacity=1;
+  const r=e.target.getBoundingClientRect?e.target.getBoundingClientRect():{left:0,top:0,width:0};
+  let x=(e.clientX??(r.left+r.width/2))+14,y=(e.clientY??r.top)+14;
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  if(x+w>innerWidth-8)x=Math.max(8,x-w-28);
+  if(y+h>innerHeight-8)y=Math.max(8,y-h-28);
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hideTip(){tip.style.opacity=0}
+function bindTip(el,fn){
+  el.addEventListener('pointermove',e=>showTip(e,fn()));
+  el.addEventListener('pointerleave',hideTip);
+  el.addEventListener('focus',e=>showTip(e,fn()));
+  el.addEventListener('blur',hideTip);
+}
+function svgEl(tag,attrs,parent){
+  const el=document.createElementNS(SVGNS,tag);
+  for(const k in attrs)el.setAttribute(k,attrs[k]);
+  if(parent)parent.appendChild(el);
+  return el;
+}
+function svgText(parent,x,y,txt,attrs={}){
+  const t=svgEl('text',Object.assign({x,y},attrs),parent);t.textContent=txt;return t;
+}
+function clearSvg(svg,h){
+  const w=svg.clientWidth||svg.parentNode.clientWidth||600;
+  svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('height',h);
+  return w;
+}
+function niceMax(v){
+  if(v<=0)return 1;
+  const p=10**Math.floor(Math.log10(v)),n=v/p;
+  return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;
+}
+
+// generic line chart: series [{name,color,values:[..]}], labels [..]
+function lineChart(svg,{labels,series,h=240,fmt=v=>v,yMin=null,yMax=null,zero=false,mark=null,dash=null}){
+  const w=clearSvg(svg,h);
+  const L=Math.min(64,Math.max(44,w*.1)),Rp=series.length>1?16:16,T=12,B=28;
+  const all=series.flatMap(s=>s.values).filter(v=>v!=null);
+  let lo=yMin??Math.min(0,...all),hi=yMax??niceMax(Math.max(...all));
+  if(lo<0)lo=-niceMax(-lo);
+  const X=i=>L+(labels.length<2?0:(w-L-Rp)*i/(labels.length-1));
+  const Y=v=>T+(h-T-B)*(1-(v-lo)/(hi-lo||1));
+  const g=svgEl('g',{},svg);
+  for(let k=0;k<=4;k++){
+    const v=lo+(hi-lo)*k/4,y=Y(v);
+    svgEl('line',{x1:L,x2:w-Rp,y1:y,y2:y,stroke:'var(--grid)','stroke-width':1},g);
+    svgText(g,L-6,y+4,fmt(v),{'text-anchor':'end'});
+  }
+  if(zero&&lo<0){const y=Y(0);svgEl('line',{x1:L,x2:w-Rp,y1:y,y2:y,stroke:'var(--faint)','stroke-width':1},g);}
+  const step=Math.ceil(labels.length/Math.max(2,Math.floor((w-L)/70)));
+  const idx=labels.map((l,i)=>i).filter(i=>i%step===0);const lastI=labels.length-1;
+  if(idx[idx.length-1]!==lastI){if(idx.length>1&&X(lastI)-X(idx[idx.length-1])<64)idx.pop();idx.push(lastI)}
+  idx.forEach(i=>svgText(g,X(i),h-8,labels[i],{'text-anchor':i===0?'start':i===lastI?'end':'middle'}));
+  if(mark!=null){
+    const x=X(mark.i);svgEl('line',{x1:x,x2:x,y1:T,y2:h-B,stroke:'var(--ink)','stroke-width':1.5,'stroke-dasharray':'4 4'},g);
+    svgText(g,x+(x>w*.7?-6:6),T+14,mark.label,{'text-anchor':x>w*.7?'end':'start',class:'lab'});
+  }
+  series.forEach(s=>{
+    let d='';s.values.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)});
+    svgEl('path',{d,fill:'none',stroke:s.color,'stroke-width':2,'stroke-linejoin':'round','stroke-dasharray':s.dash||''},g);
+  });
+  // crosshair
+  const ch=svgEl('line',{y1:T,y2:h-B,stroke:'var(--mute)','stroke-width':1,opacity:0},g);
+  const dots=series.map(s=>svgEl('circle',{r:4,fill:s.color,stroke:'var(--solid)','stroke-width':2,opacity:0},g));
+  const hit=svgEl('rect',{x:L,y:T,width:Math.max(1,w-L-Rp),height:h-T-B,fill:'transparent',tabindex:0},g);
+  let cur=labels.length-1;
+  const at=i=>{
+    cur=clamp(i,0,labels.length-1);const x=X(cur);
+    ch.setAttribute('x1',x);ch.setAttribute('x2',x);ch.setAttribute('opacity',1);
+    dots.forEach((d,k)=>{const v=series[k].values[cur];if(v==null){d.setAttribute('opacity',0);return}d.setAttribute('cx',x);d.setAttribute('cy',Y(v));d.setAttribute('opacity',1)});
+    return `<div style="margin-bottom:4px">${esc(labels[cur])}</div>`+series.map(s=>`<div class="r"><span class="k" style="background:${s.color}"></span><b>${esc(s.values[cur]==null?'–':fmt(s.values[cur]))}</b> ${esc(s.name)}</div>`).join('');
+  };
+  hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*(w/r.width);const i=Math.round((sx-L)/((w-L-Rp)/Math.max(1,labels.length-1)));showTip(e,at(i))});
+  hit.addEventListener('pointerleave',()=>{hideTip();ch.setAttribute('opacity',0);dots.forEach(d=>d.setAttribute('opacity',0))});
+  hit.addEventListener('focus',e=>showTip(e,at(cur)));
+  hit.addEventListener('blur',()=>{hideTip();ch.setAttribute('opacity',0)});
+  hit.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const i=cur+(e.key==='ArrowRight'?1:-1);const html=at(i);const r=svg.getBoundingClientRect();showTip({clientX:r.left+X(cur)*(r.width/w),clientY:r.top+20},html)}});
+  return {X,Y};
+}
+
+// dialog
+let dlgFn=null;
+function ask(title,body,fn){$('dlgT').textContent=title;$('dlgP').textContent=body;dlgFn=fn;$('dlg').classList.add('on');$('dlgOk').focus()}
+$('dlgOk').onclick=()=>{$('dlg').classList.remove('on');dlgFn&&dlgFn();dlgFn=null};
+$('dlgNo').onclick=()=>{$('dlg').classList.remove('on');dlgFn=null};
+
+// routing
+const VIEWS=['overview','maturity','usecases','training','certify','risk','roi','dashboard'];
+let curView='overview';
+function route(){
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='overview';
+  curView=v;
+  VIEWS.forEach(n=>$('v-'+n).classList.toggle('on',n===v));
+  document.body.classList.toggle('inner',v!=='overview');
+  document.querySelectorAll('#navin a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  R[v]&&R[v]();
+  const act=document.querySelector('#navin a[aria-current=page]');if(act){const nav=$('navin');nav.scrollTo({left:act.offsetLeft-nav.clientWidth/2+act.clientWidth/2,behavior:'smooth'})}
+}
+addEventListener('hashchange',()=>{route();const n=$('v-'+curView);if(n&&scrollY>n.offsetTop-60)n.scrollIntoView()});
+let lastW=0;
+const ro=new ResizeObserver(()=>{const w=document.body.clientWidth;if(Math.abs(w-lastW)<4)return;lastW=w;clearTimeout(ro.t);ro.t=setTimeout(()=>{renderRing();R[curView]&&R[curView]()},120)});
+
+const LEVELS=['Exploring','Experimenting','Operationalising','Scaling','Transforming'];
+const DIMS=[
+ {id:'s',name:'Strategy and leadership',qs:[
+  ['s1','Leadership has a written AI ambition tied to business goals','No stated ambition','AI goals sit in the business plan with funded targets'],
+  ['s2','AI spend is prioritised through a ranked portfolio','Ad hoc spend by enthusiasts','A ranked portfolio reviewed every quarter'],
+  ['s3','A named executive owns AI outcomes','Nobody owns it','An executive owner with measured targets']]},
+ {id:'d',name:'Data foundations',qs:[
+  ['d1','Teams can get clean data for a use case without a long project','Data is scattered and not trusted','Governed, catalogued and self-serve'],
+  ['d2','Data ownership and quality rules are defined','No owners or rules','Every key dataset has an owner and quality checks'],
+  ['d3','Documents, emails and tickets are searchable and reachable by AI tools','Locked in silos and inboxes','Indexed with access controls, ready for AI search']]},
+ {id:'t',name:'Technology and tools',qs:[
+  ['t1','Staff have approved, secure AI tools for daily work','None, or people use personal accounts','Enterprise AI tools in every role'],
+  ['t2','There is a platform to build and run AI apps and agents','No platform','A shared, monitored platform with reusable parts'],
+  ['t3','AI tools connect to core systems such as CRM, ERP and service desk','Copy and paste between tools','AI works inside core systems through approved connectors']]},
+ {id:'p',name:'People and literacy',qs:[
+  ['p1','Share of staff who have completed AI training','Under 10%','Over 80%, with paths by role'],
+  ['p2','People know what they can and cannot put into AI tools','Unclear, rules unknown','Everyone can explain the rules and follows them'],
+  ['p3','A network of AI champions works inside business teams','No champions','A trained champion in every team, meeting monthly']]},
+ {id:'g',name:'Governance and risk',qs:[
+  ['g1','An AI policy and acceptable-use rules are published','No policy','Policy published, trained and reviewed yearly'],
+  ['g2','AI systems are risk-assessed before go-live','No assessment','Every system tiered and signed off before launch'],
+  ['g3','Outputs are monitored for quality, bias and incidents','Nobody checks after launch','Live monitoring with an incident process']]},
+ {id:'v',name:'Value delivery',qs:[
+  ['v1','AI pilots reach production within 90 days','Pilots stall or never end','Most pilots go live within 90 days'],
+  ['v2','Benefits are measured against a baseline','No measurement','Every use case has a baseline and tracked benefit'],
+  ['v3','Successful use cases are reused across teams','Each team starts from scratch','Proven plays are copied across units by design']]}
+];
+const ROAD={
+ s:[[ 'Name an executive owner for AI and agree three business goals AI should serve','Run the maturity assessment with the leadership team','Publish a one-page AI ambition'],
+    ['Set up a quarterly AI portfolio review using the use case model','Fund the top three Go use cases','Add AI targets to business unit plans'],
+    ['Tie leadership incentives to AI value delivered','Share results company-wide each quarter','Review the ambition against market moves']],
+ d:[[ 'List the ten datasets your top use cases need and who owns each','Pick one use case whose data is already clean and start there','Agree a simple data quality checklist'],
+    ['Assign owners and quality checks to the top datasets','Index key document stores for AI search with access controls','Close the gaps that keep use cases at Wait'],
+    ['Build a data catalogue for AI-ready sources','Automate quality checks on key feeds','Add usage tracking to shared data']],
+ t:[[ 'Roll out one approved enterprise AI assistant to a pilot group','Block or replace personal AI accounts for work data','Publish which tools are approved for which data'],
+    ['Extend the approved tool to all trained staff','Connect the assistant to one core system','Choose a platform for building agents'],
+    ['Stand up a shared, monitored agent platform','Create reusable connectors and prompt libraries','Track cost and usage per team']],
+ p:[[ 'Launch the Foundation tier for all staff','Recruit one AI champion per team','Run the safe-use module first'],
+    ['Enrol practitioners in the AI Associate path','Hold monthly champion clinics on real use cases','Track completion on the dashboard'],
+    ['Certify associates and publish the list','Add AI skills to role profiles and reviews','Grow champions into coaches for new joiners']],
+ g:[[ 'Publish an acceptable-use policy and the data traffic light','Name who signs off AI systems before launch','Create an AI system register'],
+    ['Risk-assess every live AI system with the risk model','Agree controls for anything rated serious or above','Set up an AI incident log'],
+    ['Monitor high-tier systems continuously','Audit a sample of systems each quarter','Report AI risk to the board twice a year']],
+ v:[[ 'Pick two quick wins from the use case matrix and pilot them','Record a baseline before each pilot starts','Set a 30-day decision date for each pilot'],
+    ['Move proven pilots to production','Measure hours saved and quality against baseline','Feed results into the ROI calculator'],
+    ['Copy proven plays to other units','Retire pilots that miss their targets','Publish a quarterly value report']]
+};
+const SAMPLE_MAT={s1:3,s2:2,s3:3,d1:2,d2:2,d3:1,t1:3,t2:2,t3:2,p1:2,p2:2,p3:1,g1:3,g2:2,g3:1,v1:2,v2:1,v3:2};
+
+function matDims(){
+  return DIMS.map(d=>{
+    const vals=d.qs.map(q=>S.mat.a[q[0]]).filter(v=>v);
+    return {id:d.id,name:d.name,score:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null,n:vals.length};
+  });
+}
+function matOverall(){
+  const ds=matDims().filter(d=>d.score!=null);
+  return ds.length?ds.reduce((a,d)=>a+d.score,0)/ds.length:null;
+}
+const lvlOf=v=>v==null?0:v<1.8?1:v<2.6?2:v<3.4?3:v<4.2?4:5;
+
+function buildMat(){
+  $('matQs').innerHTML=DIMS.map(d=>`<div class="dimhead"><h3 style="margin:0">${d.name}</h3><span class="pill" id="md-${d.id}"></span></div>`+
+   d.qs.map(q=>`<div class="q"><div id="ql-${q[0]}">${q[1]}</div><div class="seg" role="group" aria-labelledby="ql-${q[0]}">${[1,2,3,4,5].map(n=>`<button data-q="${q[0]}" data-v="${n}" aria-pressed="false" aria-label="${n}">${n}</button>`).join('')}</div><div class="ends"><span>1 · ${q[2]}</span><span>5 · ${q[3]}</span></div></div>`).join('')).join('');
+  $('matQs').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-q]');if(!b)return;
+    const q=b.dataset.q,v=+b.dataset.v;
+    S.mat.a[q]=S.mat.a[q]===v?undefined:v;S.mat.sample=false;
+    changed();R.maturity();
+  });
+  $('matTarget').onchange=e=>{S.mat.target=+e.target.value;changed();R.maturity()};
+  $('matClear').onclick=()=>ask('Clear all maturity answers?','Your 18 scores will be removed from this browser.',()=>{S.mat.a={};S.mat.sample=false;changed();R.maturity()});
+  $('matLvl').innerHTML=[1,2,3,4,5].map(()=>'<div></div>').join('');
+}
+
+R.maturity=()=>{
+  document.querySelectorAll('#matQs button[data-q]').forEach(b=>b.setAttribute('aria-pressed',S.mat.a[b.dataset.q]===+b.dataset.v));
+  const dims=matDims(),ov=matOverall(),lv=lvlOf(ov);
+  dims.forEach(d=>{$('md-'+d.id).textContent=d.score==null?'Not scored':d.score.toFixed(1)+' · '+LEVELS[lvlOf(d.score)-1]});
+  $('matScore').textContent=ov==null?'Not scored yet':ov.toFixed(1)+' · '+LEVELS[lv-1];
+  [...$('matLvl').children].forEach((c,i)=>c.classList.toggle('on',i<lv));
+  $('matLvlTxt').textContent=lv?`Level ${lv} of 5. Next: ${lv<5?LEVELS[lv]:'stay at the top'}.`:'';
+  $('matTarget').value=S.mat.target;
+  $('matNote').textContent=S.mat.sample?'These are example answers for a typical mid-sized company. Replace them with your own.':'';
+  drawRadar(dims);
+  // roadmap: widest gaps
+  const gaps=dims.filter(d=>d.score!=null).map(d=>({...d,gap:S.mat.target-d.score})).sort((a,b)=>b.gap-a.gap).slice(0,3);
+  const phases=['First 30 days','Days 31 to 60','Days 61 to 90'];
+  $('matRoad').innerHTML=gaps.length?phases.map((p,i)=>`<div class="col"><h4>${p}</h4><ul>${gaps.map(g=>`<li><b>${esc(g.name)}:</b> ${esc(ROAD[g.id][i][g.score<2.5?0:1])}${g===gaps[0]?'. '+esc(ROAD[g.id][i][2]):''}</li>`).join('')}</ul></div>`).join(''):'<p class="mute">Score at least one dimension to see a roadmap.</p>';
+  $('matTable').innerHTML='<thead><tr><th>Dimension</th><th class="n">Score</th><th>Level</th><th class="n">Gap to target</th></tr></thead><tbody>'+dims.map(d=>`<tr><td>${d.name}</td><td class="n">${d.score==null?'–':d.score.toFixed(1)}</td><td>${d.score==null?'–':LEVELS[lvlOf(d.score)-1]}</td><td class="n">${d.score==null?'–':Math.max(0,S.mat.target-d.score).toFixed(1)}</td></tr>`).join('')+'</tbody>';
+};
+
+function drawRadar(dims){
+  const svg=$('radar');const w=clearSvg(svg,Math.min(360,Math.max(280,(svg.clientWidth||340)*.85)));
+  const h=+svg.getAttribute('height'),cx=w/2,cy=h/2,rad=Math.min(w/2-70,h/2-34);
+  const n=dims.length,ang=i=>-Math.PI/2+i*2*Math.PI/n;
+  const P=(i,v)=>[cx+Math.cos(ang(i))*rad*v/5,cy+Math.sin(ang(i))*rad*v/5];
+  for(let k=1;k<=5;k++)svgEl('polygon',{points:dims.map((d,i)=>P(i,k).join(',')).join(' '),fill:'none',stroke:'var(--grid)'},svg);
+  dims.forEach((d,i)=>{const [x,y]=P(i,5);svgEl('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'var(--grid)'},svg);
+    const [lx,ly]=P(i,6.1);const short=d.name.split(' and ')[0];
+    svgText(svg,lx,ly+4,short,{'text-anchor':Math.abs(lx-cx)<8?'middle':lx>cx?'start':'end',class:'lab'});});
+  svgEl('polygon',{points:dims.map((d,i)=>P(i,S.mat.target).join(',')).join(' '),fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-dasharray':'5 4'},svg);
+  const pts=dims.map((d,i)=>P(i,d.score??0));
+  svgEl('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:'var(--s1-soft)',stroke:'var(--s1)','stroke-width':2},svg);
+  dims.forEach((d,i)=>{const [x,y]=pts[i];
+    svgEl('circle',{cx:x,cy:y,r:5,fill:'var(--s1)',stroke:'var(--solid)','stroke-width':2},svg);
+    const hit=svgEl('circle',{cx:x,cy:y,r:14,fill:'transparent',tabindex:0},svg);
+    bindTip(hit,()=>`<b>${d.score==null?'–':d.score.toFixed(1)}</b> <span class="mute">${esc(d.name)}</span><div class="mute">Target ${S.mat.target}</div>`);
+  });
+}
+
+const PATTERNS={
+ invoice:['Invoice processing and matching','Run 50 last-month invoices through an off-the-shelf extraction tool and compare with manual results'],
+ contract:['Contract abstraction','Load 20 signed contracts into a document AI tool and check the extracted terms with legal'],
+ close:['Month-end close commentary','Draft variance commentary for one cost centre with AI and have finance review it'],
+ rfp:['Proposal and RFP first drafts','Draft the next live proposal from a library of past wins and time the effort'],
+ calls:['Sales call summaries and CRM notes','Turn on call summaries for one sales team for two weeks'],
+ support:['Ticket triage and reply drafts','Route one queue through AI triage with agents approving every reply'],
+ sop:['SOP and quality documents','Regenerate three outdated procedures from expert interviews'],
+ screen:['Candidate screening support','Run a bias test on past hiring data before any pilot'],
+ code:['Code generation and review','Give one squad an AI coding assistant and track cycle time'],
+ other:['Other','Agree a 30-day pilot with one team and one workflow']
+};
+const SAMPLE_UC=[
+ {name:'Supplier invoice matching',unit:'Finance',pat:'invoice',hrs:60,save:40,rev:0,cost:12000,months:3,build:'buy',risk:'minimal',data:true,owner:true,pilot:true},
+ {name:'Customer ticket triage and reply drafts',unit:'Customer service',pat:'support',hrs:180,save:35,rev:0,cost:30000,months:2,build:'buy',risk:'limited',data:true,owner:true,pilot:true},
+ {name:'Proposal first drafts',unit:'Sales',pat:'rfp',hrs:40,save:45,rev:150000,cost:15000,months:2,build:'buy',risk:'minimal',data:true,owner:true,pilot:true},
+ {name:'IT service desk triage',unit:'IT',pat:'support',hrs:90,save:35,rev:0,cost:12000,months:2,build:'buy',risk:'minimal',data:true,owner:true,pilot:true},
+ {name:'Vendor contract abstraction',unit:'Legal',pat:'contract',hrs:25,save:50,rev:0,cost:20000,months:4,build:'light',risk:'minimal',data:false,owner:true,pilot:false,why:'Contracts sit in personal drives; gather them first'},
+ {name:'Variance commentary',unit:'Finance',pat:'close',hrs:30,save:35,rev:0,cost:8000,months:3,build:'buy',risk:'minimal',data:true,owner:false,pilot:true,why:'No finance lead has taken ownership'},
+ {name:'CV shortlisting assistant',unit:'HR',pat:'screen',hrs:35,save:40,rev:0,cost:18000,months:4,build:'buy',risk:'high',data:true,owner:true,pilot:false,why:'High-risk use: needs a bias test and human review design first'},
+ {name:'Call summaries into CRM',unit:'Sales',pat:'calls',hrs:50,save:40,rev:0,cost:10000,months:1,build:'buy',risk:'minimal',data:true,owner:true,pilot:true},
+ {name:'Procedure rewrite',unit:'Operations',pat:'sop',hrs:20,save:50,rev:0,cost:5000,months:2,build:'buy',risk:'minimal',data:true,owner:true,pilot:false,why:'Experts are booked until next quarter'}
+];
+let ucEdit=-1;
+
+function ucCalc(u){
+  const rate=S.org.rate;
+  const value=u.hrs*(u.save/100)*46*rate+(+u.rev||0)-(+u.cost||0);
+  let p=0.85;
+  if(!u.data)p*=0.6;if(!u.owner)p*=0.5;if(!u.pilot)p*=0.8;if(u.risk==='high')p*=0.8;if(u.build==='custom')p*=0.85;
+  const go=u.data&&u.owner&&u.pilot;
+  const blockers=[!u.data&&'data not ready',!u.owner&&'no owner',!u.pilot&&'pilot needs over 30 days'].filter(Boolean);
+  // feasibility 0-10
+  let f=10;if(!u.data)f-=3;if(!u.owner)f-=2.5;if(!u.pilot)f-=1.5;
+  f-=clamp((u.months-1)*0.4,0,2);if(u.build==='light')f-=.5;if(u.build==='custom')f-=1.5;if(u.risk==='high')f-=1.5;if(u.risk==='limited')f-=.5;
+  return {value,p,ev:value*p,go,blockers,feas:clamp(f,0,10)};
+}
+function ucRanked(){
+  return S.uc.map((u,i)=>({u,i,...ucCalc(u)})).sort((a,b)=>b.ev-a.ev||a.u.months-b.u.months);
+}
+function buildUc(){
+  $('ucPat').innerHTML=Object.entries(PATTERNS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+  $('ucSaveBtn').onclick=()=>{
+    const g=id=>$(id).value.trim();
+    if(!g('ucName')){$('ucName').focus();return}
+    const u={name:g('ucName'),unit:g('ucUnit')||'Unassigned',pat:g('ucPat'),hrs:+g('ucHrs')||0,save:clamp(+g('ucSave')||0,0,80),rev:+g('ucRev')||0,cost:+g('ucCost')||0,months:clamp(+g('ucMonths')||1,1,24),build:g('ucBuild'),risk:g('ucRisk'),data:$('ucData').checked,owner:$('ucOwner').checked,pilot:$('ucPilot').checked,step:g('ucStep'),mine:true};
+    if(ucEdit>=0){u.mine=S.uc[ucEdit].mine;S.uc[ucEdit]=u}else S.uc.push(u);
+    ucEdit=-1;ucResetForm();changed();R.usecases();
+  };
+  $('ucCancel').onclick=()=>{ucEdit=-1;ucResetForm()};
+  $('ucTable').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-act]');if(!b)return;const i=+b.dataset.i;
+    if(b.dataset.act==='del'){const u=S.uc[i];ask('Remove this use case?',u.name,()=>{S.uc.splice(i,1);changed();R.usecases()})}
+    else{ucEdit=i;const u=S.uc[i];
+      [['ucName','name'],['ucUnit','unit'],['ucPat','pat'],['ucHrs','hrs'],['ucSave','save'],['ucRev','rev'],['ucCost','cost'],['ucMonths','months'],['ucBuild','build'],['ucRisk','risk'],['ucStep','step']].forEach(([id,k])=>$(id).value=u[k]??'');
+      $('ucData').checked=u.data;$('ucOwner').checked=u.owner;$('ucPilot').checked=u.pilot;
+      $('ucFormTitle').textContent='Edit use case';$('ucSaveBtn').textContent='Save changes';$('ucCancel').hidden=false;$('ucDetails').open=true;$('ucName').focus();}
+  });
+}
+function ucResetForm(){
+  ['ucName','ucUnit','ucStep'].forEach(id=>$(id).value='');
+  $('ucHrs').value=40;$('ucSave').value=40;$('ucRev').value=0;$('ucCost').value=10000;$('ucMonths').value=3;$('ucBuild').value='buy';$('ucRisk').value='minimal';$('ucPat').value='invoice';
+  ['ucData','ucOwner','ucPilot'].forEach(id=>$(id).checked=false);
+  $('ucFormTitle').textContent='Add a use case';$('ucSaveBtn').textContent='Add use case';$('ucCancel').hidden=true;
+}
+
+R.usecases=()=>{
+  const rk=ucRanked();
+  const go=rk.filter(r=>r.go),wait=rk.filter(r=>!r.go);
+  const y1=go.reduce((a,r)=>a+Math.max(0,r.ev),0);
+  $('ucKpis').innerHTML=`<div class="kpi"><b>${go.length}</b><span>Go now</span></div><div class="kpi"><b>${wait.length}</b><span>Wait</span></div><div class="kpi"><b>${money(y1,1)}</b><span>Expected yearly value of Go ideas</span></div>`;
+  $('ucTable').innerHTML='<thead><tr><th>Rank</th><th>Use case</th><th>Unit</th><th class="n">Expected value a year</th><th class="n">Months to value</th><th>Gate</th><th>First step</th><th></th></tr></thead><tbody>'+
+   rk.map((r,k)=>`<tr><td>${k+1}</td><td><b>${esc(r.u.name)}</b>${r.u.risk==='high'?' <span class="pill risk">High risk</span>':''}${S.uc[r.i].mine?'':' <span class="note">example</span>'}</td><td>${esc(r.u.unit)}</td><td class="n">${money(r.ev,1)}</td><td class="n">${r.u.months}</td><td>${r.go?'<span class="go">Go</span>':'<span class="wait">Wait</span> · '+esc(r.blockers.join(', '))}</td><td>${esc(r.u.step||PATTERNS[r.u.pat]?.[1]||'')}</td><td><div class="row" style="flex-wrap:nowrap"><button class="sm ghost" data-act="edit" data-i="${r.i}" aria-label="Edit ${esc(r.u.name)}">Edit</button><button class="sm ghost" data-act="del" data-i="${r.i}" aria-label="Remove ${esc(r.u.name)}">Remove</button></div></td></tr>`).join('')+'</tbody>';
+  // replays
+  const byPat={};rk.forEach(r=>{(byPat[r.u.pat]=byPat[r.u.pat]||[]).push(r)});
+  const reps=Object.entries(byPat).filter(([k,a])=>k!=='other'&&new Set(a.map(r=>r.u.unit.toLowerCase())).size>1);
+  $('ucReplays').innerHTML=reps.length?reps.map(([k,a])=>{const lead=a.slice().sort((x,y)=>y.p-x.p)[0];return `<p style="font-size:15px"><b>${PATTERNS[k][0]}:</b> ${esc(lead.u.unit)} proves it with ${esc(lead.u.name.toLowerCase())}, then ${esc(a.filter(r=>r!==lead).map(r=>r.u.unit).join(' and '))} ${a.length>2?'copy the setup, sharing':'copies the setup, sharing'} one vendor contract.</p>`}).join(''):'<p class="mute" style="font-size:15px">No pattern appears in two units yet. When one does, one team proves it and the others copy it.</p>';
+  $('ucNot').innerHTML=wait.length?'<ul style="margin:0;padding-left:18px;font-size:15px">'+wait.map(r=>`<li><b>${esc(r.u.name)}</b>: ${esc(r.u.why||r.blockers.join(', '))}</li>`).join('')+'</ul>':'<p class="mute">Every idea passes the gates.</p>';
+  drawMatrix(rk);
+};
+
+function drawMatrix(rk){
+  const svg=$('ucMatrix');const w=clearSvg(svg,320);const h=320,L=40,T=12,Rr=12,B=34;
+  const maxV=Math.max(1,...rk.map(r=>Math.max(0,r.value)));
+  const vs=r=>clamp(Math.max(0,r.value)/maxV*10,0,10);
+  const X=f=>L+(w-L-Rr)*f/10,Y=v=>T+(h-T-B)*(1-v/10);
+    // quadrant shading
+  svgEl('rect',{x:X(5),y:Y(10),width:X(10)-X(5),height:Y(5)-Y(10),fill:'var(--pri-soft)'},svg);
+  svgEl('line',{x1:X(5),x2:X(5),y1:T,y2:h-B,stroke:'var(--line)'},svg);svgEl('line',{x1:L,x2:w-Rr,y1:Y(5),y2:Y(5),stroke:'var(--line)'},svg);
+  svgEl('rect',{x:L,y:T,width:w-L-Rr,height:h-T-B,fill:'none',stroke:'var(--line)'},svg);
+  svgText(svg,X(5.2),Y(9.8)+12,'Quick wins',{'text-anchor':'start',class:'lab',style:'fill:var(--pri);font-weight:600'});
+  svgText(svg,X(0.2),Y(9.8)+12,'Big bets');svgText(svg,X(9.8),Y(0.2)-4,'Fill-ins',{'text-anchor':'end'});svgText(svg,X(0.2),Y(0.2)-4,'Park');
+  svgText(svg,(L+w)/2,h-6,'Feasibility →',{'text-anchor':'middle'});
+  svgText(svg,12,(T+h-B)/2,'Value →',{'text-anchor':'middle',transform:`rotate(-90 12 ${(T+h-B)/2})`});
+  const maxEv=Math.max(1,...rk.map(r=>Math.max(0,r.ev)));
+  const placed=[];
+  rk.forEach((r,k)=>{
+    const x=X(r.feas),y=Y(vs(r)),rad=6+10*Math.sqrt(Math.max(0,r.ev)/maxEv);
+    const c=r.go?'var(--s1)':'var(--s2)';
+    svgEl('circle',{cx:x,cy:y,r:rad,fill:c,'fill-opacity':.85,stroke:'var(--solid)','stroke-width':2},svg);
+    const t=svgText(svg,x,y+4,String(k+1),{'text-anchor':'middle',style:'fill:#fff;font-weight:700;font-size:11px'});
+    const hit=svgEl('circle',{cx:x,cy:y,r:Math.max(14,rad+4),fill:'transparent',tabindex:0},svg);
+    bindTip(hit,()=>`<b>${money(r.ev,1)}</b> a year expected<div>${k+1}. ${esc(r.u.name)}</div><div class="mute">${r.go?'Go':'Wait: '+esc(r.blockers.join(', '))} · ${Math.round(r.p*100)}% chance · feasibility ${r.feas.toFixed(1)}</div>`);
+  });
+}
+
+const MODS=[
+{id:'m1',t:'How generative AI works',min:60,goals:['Explain next-word prediction in plain words','Say why the same prompt can give different answers'],
+ html:`<p>A large language model writes one small piece of text at a time. At each step it scores every possible next word, turns the scores into chances, and picks one. It does not look facts up unless it is connected to a source.</p>
+ <p class="mute" style="font-size:14px">Prompt: “Our quarterly sales were higher than …”</p>
+ <div class="bars" id="m1bars"></div>
+ <div class="field" style="margin-top:10px"><label for="m1temp">Temperature: <b id="m1tv"></b> (low picks the likeliest word, high spreads the chances)</label><input type="range" id="m1temp" min="0.1" max="2" step="0.1" value="1" style="padding:0"></div>
+ <div class="row"><button id="m1go">Pick the next word</button><span id="m1out" style="font-size:15px"></span></div>`,
+ init(){const W=[['expected',3.2],['last year',2.6],['forecast',2.1],['budget',1.7],['ever',0.9],['bananas',-1.5]];
+  const draw=()=>{const T=+$('m1temp').value;$('m1tv').textContent=T.toFixed(1);const ex=W.map(w=>Math.exp(w[1]/T)),s=ex.reduce((a,b)=>a+b,0);
+   W.forEach((w,i)=>w.p=ex[i]/s);$('m1bars').innerHTML=W.map(w=>`<div class="b"><span>${w[0]}</span><div class="t"><div class="f" style="width:${(w.p*100).toFixed(1)}%"></div></div><span class="n">${(w.p*100).toFixed(0)}%</span></div>`).join('')};
+  $('m1temp').oninput=draw;draw();
+  $('m1go').onclick=()=>{let r=Math.random(),pick=W[0];for(const w of W){if((r-=w.p)<=0){pick=w;break}}$('m1out').textContent='“…higher than '+pick[0]+'.”'+(pick[0]==='bananas'?' Unlikely, but possible at high temperature.':'')};}
+},
+{id:'m2',t:'Prompting that works',min:75,goals:['Build a prompt from six parts','Know which parts matter most for quality'],
+ html:`<p>Good prompts read like a brief to a capable new colleague. Switch the parts on and off and watch the prompt and its strength change. Task and context do most of the work.</p>
+ <div id="m2chips"></div>
+ <div class="bars" style="margin:10px 0"><div class="b"><span>Strength</span><div class="t"><div class="f" id="m2bar" style="background:var(--aqua)"></div></div><span class="n" id="m2pct"></span></div></div>
+ <div class="prompt" id="m2out"></div>`,
+ init(){const P=[['Role','You are a customer service lead at a software company.',10],['Task','Write a reply to the customer email below.',25],['Context','The customer was billed twice in March. Finance confirmed the refund will arrive in 5 working days.',25],['Format','Keep it under 120 words, with one short paragraph and a clear next step.',15],['Constraints','Do not promise anything beyond the refund. Use a warm, plain tone.',15],['Example','Here is a reply our team liked: “Thanks for flagging this…”',10]];
+  const on=new Set(['Task']);
+  const draw=()=>{$('m2chips').innerHTML=P.map(p=>`<button class="chip" aria-pressed="${on.has(p[0])}" data-p="${p[0]}">${p[0]}</button>`).join('');
+   const s=P.filter(p=>on.has(p[0])).reduce((a,p)=>a+p[2],0);$('m2bar').style.width=s+'%';$('m2pct').textContent=s+'%';
+   $('m2out').textContent=P.filter(p=>on.has(p[0])).map(p=>p[1]).join('\n')||'(empty prompt)';};
+  $('m2chips').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;on.has(b.dataset.p)?on.delete(b.dataset.p):on.add(b.dataset.p);draw()};draw();}
+},
+{id:'m3',t:'Data, privacy and safe use',min:60,goals:['Sort information by what may go into AI tools','Know when to ask before sharing'],
+ html:`<p>A simple traffic light most companies start from: green is public and can go into any approved tool, amber is internal and goes only into the company's enterprise AI tool, red is personal data, secrets and client confidential material, which needs specific approval first. Your own policy sets the exact lines.</p>
+ <div class="sorter" id="m3list"></div><p id="m3score" style="margin-top:10px;font-weight:600"></p>`,
+ init(){const I=[['A press release already on our website','g'],['Notes from an internal planning meeting','a'],['A customer list with emails and phone numbers','r'],['Anonymised staff survey results','a'],['An API key for the billing system','r'],['A job advert that is already published','g'],['A client contract under a confidentiality agreement','r'],['Last quarter’s internal sales figures','a']];
+  const pick={};const N={g:'Green',a:'Amber',r:'Red'};
+  const draw=()=>{$('m3list').innerHTML=I.map((it,i)=>`<div class="item"><span>${it[0]}${pick[i]?`<br><small class="${pick[i]===it[1]?'go':'wait'}">${pick[i]===it[1]?'Right: ':'Not quite: '}${N[it[1]]}</small>`:''}</span><div class="seg">${['g','a','r'].map(c=>`<button class="sm" data-i="${i}" data-c="${c}" aria-pressed="${pick[i]===c}">${N[c]}</button>`).join('')}</div></div>`).join('');
+   const n=Object.keys(pick).length,ok=Object.entries(pick).filter(([i,c])=>I[i][1]===c).length;$('m3score').textContent=n?`${ok} of ${n} right`:'';};
+  $('m3list').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;pick[b.dataset.i]=b.dataset.c;draw()};draw();}
+},
+{id:'m4',t:'Hallucinations and checking outputs',min:60,goals:['Spot the claims most likely to be invented','Use a four-step check before sharing AI output'],
+ html:`<p>AI can state wrong things fluently. The riskiest claims are exact numbers, named sources and quotes. Tap each underlined claim in this AI draft to see whether you would check it.</p>
+ <p id="m4p" style="font-size:17px;line-height:1.9">Our freight partner <button class="claim" data-k="0">cut delivery times by 18% in 2025</button>, <button class="claim" data-k="1">according to the logistics association's annual report</button>. Under the EU AI Act, <button class="claim" data-k="2">AI systems are sorted into risk tiers</button>, and <button class="claim" data-k="3">people must be told when they are chatting with an AI system</button>.</p>
+ <p class="explain" id="m4e">Tap a claim.</p>
+ <div class="loop"><span>1 Is there a source I can open?</span><span>2 Does the source say this?</span><span>3 Do the numbers add up?</span><span>4 Would an expert agree?</span></div>`,
+ init(){const V=[['hit','Check it. An exact figure with no source is the most common invented detail.'],['hit','Check it. AI often names reports that do not exist or do not say this. Open the report.'],['ok','Lower risk. This is widely documented, but cite the law itself, not the AI.'],['ok','Lower risk, but confirm the exact wording of the rule before using it with customers.']];
+  $('m4p').onclick=e=>{const b=e.target.closest('.claim');if(!b)return;const v=V[b.dataset.k];b.classList.add(v[0]);$('m4e').textContent=v[1]}}
+},
+{id:'m5',t:'Responsible AI and bias',min:60,goals:['Explain how skewed history becomes skewed predictions','Use the four-fifths check on selection rates'],
+ html:`<p>A model trained on past decisions learns their patterns, fair or not. Move the slider to change how lopsided past hiring was, and watch an illustrative screening model's selection rates. Many teams flag a problem when one group's rate falls below four fifths of another's.</p>
+ <div class="field"><label for="m5s">Share of past hires from group A: <b id="m5v"></b></label><input type="range" id="m5s" min="50" max="95" value="80" style="padding:0"></div>
+ <div class="bars" id="m5bars"></div><p id="m5r" style="font-weight:600;margin-top:8px"></p><p class="note">Illustrative model, not real data.</p>`,
+ init(){const draw=()=>{const s=+$('m5s').value;$('m5v').textContent=s+'%';const a=.30,b=.30*(1-(s-50)/50*.7),r=b/a;
+  $('m5bars').innerHTML=`<div class="b"><span>Group A</span><div class="t"><div class="f" style="width:${a*200}%"></div></div><span class="n">${(a*100).toFixed(0)}%</span></div><div class="b"><span>Group B</span><div class="t"><div class="f" style="width:${b*200}%;background:var(--s2)"></div></div><span class="n">${(b*100).toFixed(0)}%</span></div>`;
+  $('m5r').innerHTML=`Ratio ${r.toFixed(2)}: <span class="${r>=.8?'go':'wait'}">${r>=.8?'passes the four-fifths check':'fails the four-fifths check, so stop and investigate'}</span>`};
+  $('m5s').oninput=draw;draw();}
+},
+{id:'m6',t:'Finding AI use cases in your work',min:75,goals:['Score your own tasks for AI fit','Turn the best one into a use case with three gates'],
+ html:`<p>Tasks that are repetitive, text-heavy and follow clear rules are the best first candidates. Mark each task and see which rise to the top.</p>
+ <div id="m6list"></div><div class="row" style="margin-top:10px"><a class="btn" href="#usecases" style="text-decoration:none">Take your top task to the use case model</a></div>`,
+ init(){const T=['Weekly status report','Answering repeat customer questions','Negotiating a supplier contract','Reconciling two spreadsheets','Coaching a new joiner','Summarising long documents'];
+  const K=['Repetitive','Text-heavy','Clear rules'];const m=T.map((t,i)=>[i===0||i===1||i===3,i!==3&&i!==4,i===1||i===3]);
+  const draw=()=>{const sc=T.map((t,i)=>({t,i,s:m[i].filter(Boolean).length})).sort((a,b)=>b.s-a.s);
+   $('m6list').innerHTML=sc.map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b style="font-weight:600">${x.t}</b><span class="pill">${x.s} of 3${x.s>=2?' · candidate':''}</span></div><div>${K.map((k,j)=>`<button class="chip" data-i="${x.i}" data-j="${j}" aria-pressed="${m[x.i][j]}">${k}</button>`).join('')}</div></div>`).join('')};
+  $('m6list').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;m[b.dataset.i][b.dataset.j]=!m[b.dataset.i][b.dataset.j];draw()};draw();}
+},
+{id:'m7',t:'Agents and automation',min:60,goals:['Describe the loop an AI agent runs','Pick the right level of autonomy for a task'],
+ html:`<p>An agent is an AI that plans steps and uses tools to reach a goal, checking results as it goes. Example goal: find overdue invoices and draft reminder emails.</p>
+ <div class="loop" id="m7loop"></div><p class="explain" id="m7e"></p><button id="m7n">Next step</button>
+ <h3 style="margin-top:16px">How much should it do alone?</h3>
+ <div class="field"><label for="m7a">Autonomy: <b id="m7av"></b></label><input type="range" id="m7a" min="0" max="3" value="2" style="padding:0"></div><p id="m7ad" style="font-size:15px"></p>`,
+ init(){const L=[['Goal','The person sets the goal and the limits: only invoices over 30 days, drafts only.'],['Plan','The agent breaks the goal into steps: query the finance system, group by customer, draft emails.'],['Act with tools','It calls the tools it is allowed: a read-only finance report and the email drafts folder.'],['Check result','It compares totals with the ledger and flags anything that does not match.'],['Ask a human','It hands the drafts to the credit controller, who approves or edits them.'],['Done','Approved emails go out; the agent logs what it did for audit.']];
+  const A=[['Suggest','It only recommends. Good for new or sensitive work.'],['Draft','It prepares work a person sends. Good for most customer-facing text.'],['Act with approval','It acts after a person clicks approve. Good for routine, reversible steps.'],['Act and report','It acts alone and reports after. Only for low-risk, easily undone tasks with monitoring.']];
+  let k=0;const draw=()=>{$('m7loop').innerHTML=L.map((l,i)=>`<span class="${i===k?'on':''}">${l[0]}</span>`).join('');$('m7e').textContent=L[k][1]};
+  $('m7n').onclick=()=>{k=(k+1)%L.length;draw()};draw();
+  const da=()=>{const a=A[+$('m7a').value];$('m7av').textContent=a[0];$('m7ad').textContent=a[1]};$('m7a').oninput=da;da();}
+},
+{id:'m8',t:'Measuring value',min:45,goals:['Estimate hours and money saved','Know why adoption matters more than licences'],
+ html:`<p>Value comes from people who actually use AI, not from licences bought. Change the inputs and watch the yearly value move.</p>
+ <div class="grid3"><div class="field"><label for="m8p">People trained</label><input type="number" id="m8p" value="100" min="0"></div><div class="field"><label for="m8h">Hours saved a week each</label><input type="number" id="m8h" value="2" min="0" step="0.5"></div><div class="field"><label for="m8a">Share actually using it (%)</label><input type="number" id="m8a" value="50" min="0" max="100"></div></div>
+ <div class="kpi"><b id="m8v"></b><span id="m8s"></span></div><div class="row" style="margin-top:10px"><a class="btn" href="#roi" style="text-decoration:none">Open the full ROI calculator</a></div>`,
+ init(){const d=()=>{const h=(+$('m8p').value||0)*(+$('m8h').value||0)*(+$('m8a').value||0)/100*46;$('m8v').textContent=money(h*S.org.rate,1);$('m8s').textContent=Math.round(h).toLocaleString('en')+' hours a year at '+money(S.org.rate)+' an hour, over 46 working weeks'};
+  ['m8p','m8h','m8a'].forEach(i=>$(i).oninput=d);d();}
+}];
+
+const QUIZ={
+m1:[['What does a language model do at each step of writing?',['Looks the answer up in a database','Scores possible next words and picks one','Copies a stored document','Runs a search engine'],1,'It predicts the next piece of text from chances. Facts come in only if it is connected to a source.'],
+ ['Why can the same prompt give two different answers?',['The model is broken','Picking the next word involves chance','Someone edited the model','The internet changed'],1,'Sampling from the chances, shaped by temperature, means outputs vary.'],
+ ['What does a low temperature setting do?',['Makes answers more creative','Makes the likeliest words far more likely','Makes the model faster','Turns off safety rules'],1,'Low temperature concentrates the chances on the top words, giving steadier answers.']],
+m2:[['Which two prompt parts usually add the most quality?',['Role and example','Task and context','Format and tone','Length and emoji'],1,'A clear task with the facts the model needs does most of the work.'],
+ ['A prompt says only “Write a reply.” What is missing most?',['A role','Context about the situation','A word count','An example'],1,'Without context the model has to guess the situation.'],
+ ['Why add constraints to a prompt?',['To make it longer','To stop the model going beyond what you allow','To change the model','To hide the prompt'],1,'Constraints set the limits, such as what not to promise.']],
+m3:[['A customer list with phone numbers is in which light?',['Green','Amber','Red'],2,'Personal data needs specific approval before any AI tool.'],
+ ['Internal meeting notes can go where?',['Any AI website','Only the company’s enterprise AI tool','Nowhere at all'],1,'Internal information stays in approved enterprise tools.'],
+ ['You are unsure whether a file is confidential. What do you do?',['Paste it in and see','Treat it as red and ask first','Remove the title and paste it'],1,'When in doubt, treat it as red and ask the data owner.']],
+m4:[['Which AI claim most needs checking?',['A well-known definition','An exact statistic with no source','A greeting','A summary of your own notes'],1,'Exact figures and named sources are the most often invented.'],
+ ['AI cites a report. What is the first check?',['Trust it if it sounds official','Open the report and find the passage','Ask the AI if it is sure'],1,'Asking the AI again is not a check. Go to the source.'],
+ ['Who is accountable for AI output you send?',['The AI vendor','You','Nobody'],1,'The person who sends it owns it.']],
+m5:[['How does bias get into a model?',['Only through bad code','From patterns in the data it learns from','It cannot'],1,'Skewed history produces skewed predictions.'],
+ ['Group A is selected 30% of the time, group B 18%. The ratio is 0.6. What does the four-fifths check say?',['It passes','It fails and needs investigating','It does not apply'],1,'0.6 is below 0.8, so investigate.'],
+ ['Which control best reduces bias risk before launch?',['A bigger model','Testing outcomes across groups','A faster server'],1,'Test outcomes across groups and fix what you find.']],
+m6:[['Which task is the best first candidate for AI?',['Negotiating a contract','Summarising long documents every week','Coaching a new joiner'],1,'Repetitive, text-heavy and rule-based work fits best.'],
+ ['What are the three gates for a use case?',['Budget, vendor, deadline','Data ready, named owner, 30-day pilot','Model, prompt, licence'],1,'All three yes means Go.'],
+ ['How much time should you assume AI saves on a task?',['All of it','About 30 to 50%','Under 5%'],1,'Plan on partial savings; people still review and finish the work.']],
+m7:[['What makes an agent different from a chat assistant?',['It is always right','It plans steps and uses tools toward a goal','It needs no limits'],1,'Agents act through tools, so limits and checks matter more.'],
+ ['Which autonomy level suits customer emails for most teams today?',['Act and report','Draft, with a person sending','No AI at all'],1,'Drafts keep a person accountable for what customers see.'],
+ ['Why should an agent log what it did?',['To use more storage','So people can audit and undo its actions','It should not'],1,'Logs make actions traceable and reversible.']],
+m8:[['What drives AI value most?',['Licences bought','People actually using it','Number of tools'],1,'Unused licences save nothing.'],
+ ['100 people save 2 hours a week, half use it, 46 weeks. Hours a year?',['9,200','4,600','920'],1,'100 × 2 × 0.5 × 46 = 4,600.'],
+ ['Before a pilot starts you should',['Skip measuring','Record a baseline','Buy more licences'],1,'Without a baseline you cannot show the gain.']]
+};
+
+function buildTr(){
+  $('trMods').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.tr.cur=b.dataset.m;changed();R.training();$('trBody').scrollIntoView({block:'nearest'})});
+  $('trQuiz').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-o]');const m=S.tr.cur;
+    if(e.target.id==='trRetry'){S.tr.ans[m]=[];changed();drawQuiz();return}
+    if(e.target.id==='trNext'){const i=MODS.findIndex(x=>x.id===m);S.tr.cur=MODS[(i+1)%MODS.length].id;changed();R.training();$('trBody').scrollIntoView({block:'nearest'});return}
+    if(!b)return;const a=S.tr.ans[m]=S.tr.ans[m]||[];const qi=+b.dataset.q;if(a[qi]!=null)return;
+    a[qi]=+b.dataset.o;
+    const sc=QUIZ[m].filter((q,i)=>a[i]===q[2]).length;
+    if(a.filter(x=>x!=null).length===3&&sc>=2)S.tr.done[m]=true;
+    changed();drawQuiz();drawMods();
+  });
+}
+let trShown=null;
+const perm=(seed,n)=>{let h=parseInt(fnv(seed+'quiz'),36)||1;const rnd=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296};const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+R.training=()=>{
+  drawMods();
+  const m=MODS.find(x=>x.id===S.tr.cur)||MODS[0];
+  if(trShown!==m.id){
+    $('trBody').innerHTML=`<span class="mute">Module ${MODS.indexOf(m)+1} · about ${m.min} minutes</span><h2 style="font-size:clamp(30px,3.6vw,40px)">${m.t}</h2><p class="note">You will be able to: ${m.goals.join('; ').toLowerCase()}.</p>`+m.html;
+    m.init();trShown=m.id;
+  }
+  drawQuiz();
+};
+function drawMods(){
+  const n=MODS.filter(m=>S.tr.done[m.id]).length;
+  $('trProg').textContent=`${n} of 8 modules complete`;$('trBar').style.width=(n/8*100)+'%';$('trPct').textContent=Math.round(n/8*100)+'%';
+  $('trMods').innerHTML=MODS.map((m,i)=>`<button class="mod" data-m="${m.id}" aria-current="${S.tr.cur===m.id}"><span class="st ${S.tr.done[m.id]?'go':'mute'}">${S.tr.done[m.id]?'Complete':'Module '+(i+1)}</span><span>${m.t}</span><small class="mute">${m.min} min</small></button>`).join('');
+}
+function drawQuiz(){
+  const m=S.tr.cur,qs=QUIZ[m],a=S.tr.ans[m]||[];
+  const answered=a.filter(x=>x!=null).length,sc=qs.filter((q,i)=>a[i]===q[2]).length;
+  $('trQuiz').innerHTML=`<h3>Check your understanding</h3>`+qs.map((q,qi)=>`<div class="q"><b style="font-weight:600">${qi+1}. ${q[0]}</b>${perm(m+qi,q[1].length).map(oi=>{const o=q[1][oi];let c='';if(a[qi]!=null){if(oi===q[2])c='right';else if(oi===a[qi])c='wrong'}return `<button class="opt ${c}" data-q="${qi}" data-o="${oi}" ${a[qi]!=null?'aria-disabled="true"':''}>${o}</button>`}).join('')}${a[qi]!=null?`<div class="explain">${a[qi]===q[2]?'Right. ':'Not quite. '}${q[3]}</div>`:''}</div>`).join('')+
+   (answered===3?`<p style="font-weight:700;margin-top:10px" class="${sc>=2?'go':'wait'}">${sc} of 3 right. ${sc>=2?'Module complete.':'Two right answers complete the module.'}</p><div class="row"><button id="trRetry" class="ghost">Retry quiz</button><button id="trNext" class="pri">Next module</button></div>`:'');
+}
+
+const BANK=[
+['A language model writes text by',['retrieving stored answers','predicting likely next words','searching the live web every time','copying its training data'],1,'It predicts the next piece of text from learned patterns.'],
+['An AI answer includes a precise statistic with no source. Best action?',['Use it, it sounds right','Find a primary source before using it','Ask the AI to repeat it','Round it off'],1,'Precise unsourced figures are the most common invented detail.'],
+['Which is a hallucination?',['A slow answer','A confident statement that is false','A refusal','A short answer'],1,'Fluent but false output is called a hallucination.'],
+['Raising temperature usually makes output',['more varied','more accurate','shorter','cheaper'],0,'Higher temperature spreads the chances across more words.'],
+['The strongest prompt for a customer reply includes',['only “write a reply”','the task, the facts of the case and the format wanted','a request to be creative','the customer’s password'],1,'Task plus context plus format gives the model what it needs.'],
+['Giving the model an example of a good answer is called',['fine-tuning','few-shot prompting','retrieval','temperature'],1,'Examples in the prompt guide style and structure.'],
+['Employee medical notes belong in which category?',['Green','Amber','Red'],2,'Health data is personal and sensitive.'],
+['A published press release belongs in which category?',['Green','Amber','Red'],0,'Public information can go into any approved tool.'],
+['Why use the company’s enterprise AI tool instead of a personal account?',['It is always smarter','Company data stays under contract and controls','It is free','It has no limits'],1,'Enterprise terms and controls protect company data.'],
+['You pasted client data into a personal AI account. First step?',['Delete the chat and say nothing','Report it to your data protection contact','Paste it again elsewhere','Wait and see'],1,'Report quickly so the company can respond.'],
+['A screening model selects 40% of group A and 28% of group B. Ratio?',['0.70, fails four-fifths','0.90, passes','1.4, passes','0.28'],0,'28 / 40 = 0.70, below 0.80.'],
+['Bias in a model mostly comes from',['the screen size','patterns in historical data','the font','the prompt length only'],1,'Models learn the patterns in their data.'],
+['Under the EU AI Act, AI used to screen job applicants is generally',['minimal risk','high risk','prohibited','not covered'],1,'Employment uses are listed as high risk.'],
+['A customer service chatbot must at least',['tell people they are talking to AI','never answer questions','be built in-house','be free'],0,'Transparency duties apply to systems that interact with people.'],
+['Which practice is prohibited under the EU AI Act?',['Drafting emails','Social scoring of people by public authorities or others','Summarising reports','Translating documents'],1,'Social scoring that leads to unjustified treatment is banned.'],
+['The four functions of the NIST AI Risk Management Framework are',['Plan, Build, Test, Run','Govern, Map, Measure, Manage','Identify, Protect, Detect, Respond','Assess, Train, Certify, Track'],1,'Govern, Map, Measure and Manage.'],
+['Prompt injection is',['typing too fast','hidden instructions in content that try to redirect an AI','a billing error','a model upgrade'],1,'Untrusted text can carry instructions; tools should treat it as data.'],
+['Which task suits AI best first?',['A one-off negotiation','A weekly, rules-based report drafted from data','A performance conversation','Firing decisions'],1,'Repetitive, text-heavy, rule-based work fits best.'],
+['The three gates for a Go use case are',['budget, vendor, deadline','data ready, named owner, pilot in 30 days','model, prompt, licence','legal, HR, IT'],1,'All three yes means Go.'],
+['Two ideas have equal value. The tiebreaker is',['the flashier one','faster time to value','the bigger vendor','the newest model'],1,'Speed to first result breaks ties.'],
+['Planning assumption for time saved on a task',['100%','30 to 50%','under 5%','200%'],1,'People still review and finish the work.'],
+['An AI agent differs from a chat assistant because it',['cannot make mistakes','plans steps and uses tools toward a goal','never needs approval','has no limits'],1,'Agents act through tools, so they need limits and logs.'],
+['For a new, sensitive task the safest autonomy level is',['act and report','suggest only','act with no log','full automation'],1,'Start with suggestions while trust is built.'],
+['Why keep an action log for agents?',['To slow them down','So actions can be audited and undone','For marketing','It is not needed'],1,'Logs make actions traceable.'],
+['ROI from AI literacy depends most on',['licences bought','people using AI in real work','number of slides','model size'],1,'Adoption drives value.'],
+['Before starting a pilot you should',['skip measurement','record a baseline','buy a year of licences','announce success'],1,'A baseline lets you prove the gain.'],
+['Payback month is when',['costs start','cumulative benefits first cover cumulative costs','training ends','the licence renews'],1,'It is the break-even point.'],
+['Who is accountable for AI-assisted work you send?',['The vendor','You','The AI','Nobody'],1,'The sender owns the output.'],
+['Which is a sign an AI-cited source may be invented?',['You can open it','The link fails and the title cannot be found','It is a government site','It has a date'],1,'If you cannot find it, do not use it.'],
+['A good response when AI output conflicts with your expert knowledge',['Trust the AI','Check a primary source and ask an expert','Average the two','Ignore both'],1,'Verify against evidence, not confidence.']
+];
+const PASS=0.8,NQ=20;
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fnv(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36).toUpperCase().padStart(7,'0').slice(-7)}
+
+function buildCert(){
+  $('certName').oninput=e=>{S.cert.name=e.target.value;changed();drawReqs();drawCert()};
+  $('certOrg').oninput=e=>{S.cert.org=e.target.value;changed();drawCert()};
+  $('exam').addEventListener('click',e=>{
+    const t=e.target;
+    if(t.id==='exStart'){S.cert.ses={qs:shuffle([...BANK.keys()]).slice(0,NQ).map(i=>({i,o:shuffle([...BANK[i][1].keys()])})),a:{},done:false};changed();drawExam();$('exam').scrollIntoView({block:'start'});return}
+    if(t.id==='exSubmit'){const s=S.cert.ses;s.done=true;const sc=s.qs.filter((q,k)=>s.a[k]===BANK[q.i][2]).length/NQ;s.score=sc;
+      if(sc>=PASS&&(!S.cert.best||sc>=S.cert.best.score)){const d=new Date();S.cert.best={score:sc,date:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}}
+      S.cert.attempts=(S.cert.attempts||0)+1;changed();drawExam();R.certify();$('exam').scrollIntoView({block:'start'});return}
+    const b=t.closest('button[data-k]');if(!b||S.cert.ses.done)return;
+    S.cert.ses.a[b.dataset.k]=+b.dataset.o;changed();drawExam();
+  });
+  $('certDl').onclick=async()=>{
+    const dl=await getDl();
+    if(!dl){$('certNote').textContent='Downloads are not available in this view. Take a screenshot of the certificate instead.';return}
+    $('cert').toBlob(async b=>{try{await dl.save({filename:`AI-Associate-${(S.cert.name||'certificate').replace(/[^\w-]+/g,'-')}.png`,data:b});$('certNote').textContent='Saved.'}catch(err){$('certNote').textContent=err?.code==='declined'?'Download cancelled.':'The download did not go through. Take a screenshot instead.'}},'image/png');
+  };
+}
+function certReqs(){
+  const mods=MODS.filter(m=>S.tr.done[m.id]).length;
+  return [
+    ['All eight training modules complete',mods===8,`${mods} of 8`],
+    ['Exam passed with 80% or more',!!S.cert.best,S.cert.best?`Best ${Math.round(S.cert.best.score*100)}%`:'Not yet'],
+    ['One use case of your own in the use case model',S.uc.some(u=>u.mine),S.uc.some(u=>u.mine)?'Recorded':'Add one under Use cases'],
+    ['Name entered',!!(S.cert.name||'').trim(),'']
+  ];
+}
+R.certify=()=>{
+  $('certName').value=S.cert.name||'';$('certOrg').value=S.cert.org||S.org.name||'';
+  drawReqs();drawExam();drawCert();
+};
+function drawReqs(){
+  $('certReq').innerHTML=certReqs().map(r=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${r[1]?'<span class="go">Done</span>':'<span class="wait">To do</span>'} · ${r[0]}</span><small class="mute">${r[2]}</small></div>`).join('');
+}
+function drawExam(){
+  const s=S.cert.ses;
+  if(!s){$('exam').innerHTML=`<h3>Certification exam</h3><p>${NQ} questions, no time limit, pass mark 80%. Questions and answer order change every attempt.</p>${S.cert.best?`<p class="go" style="font-weight:700">You passed with ${Math.round(S.cert.best.score*100)}% on ${S.cert.best.date}.</p>`:''}<button class="pri" id="exStart">Start the exam</button>`;return}
+  const n=Object.keys(s.a).length;
+  let head=s.done?`<h3>Result: ${Math.round(s.score*100)}%</h3><p class="${s.score>=PASS?'go':'wait'}" style="font-weight:700">${s.score>=PASS?'Passed. Your certificate is unlocked once every requirement is done.':'Not passed this time. Review the answers below and try again.'}</p><button class="pri" id="exStart">${s.score>=PASS?'Take it again':'Try again'}</button>`:`<div class="row" style="justify-content:space-between"><h3 style="margin:0">Exam</h3><span class="mute">${n} of ${NQ} answered</span></div><div class="bars"><div class="b" style="grid-template-columns:minmax(0,1fr)"><div class="t"><div class="f" style="width:${n/NQ*100}%;background:var(--aqua)"></div></div></div></div>`;
+  $('exam').innerHTML=head+s.qs.map((q,k)=>{const Q=BANK[q.i],a=s.a[k];
+    return `<div class="q"><b style="font-weight:600">${k+1}. ${Q[0]}</b>${q.o.map(oi=>{let c='';if(s.done){if(oi===Q[2])c='right';else if(oi===a)c='wrong'}return `<button class="opt ${c}" data-k="${k}" data-o="${oi}" aria-pressed="${a===oi}" style="${!s.done&&a===oi?'border-color:var(--aqua);background:#123a5a':''}">${Q[1][oi]}</button>`}).join('')}${s.done&&a!==Q[2]?`<div class="explain">${Q[3]}</div>`:''}</div>`}).join('')+
+   (s.done?'':`<button class="pri" id="exSubmit" ${n<NQ?'disabled':''} style="margin-top:12px">Submit answers</button>`);
+}
+function drawCert(){
+  const c=$('cert'),x=c.getContext('2d'),W=c.width,H=c.height;
+  const ok=certReqs().every(r=>r[1]);
+  const name=(S.cert.name||'').trim()||'Your name',org=(S.cert.org||S.org.name||'').trim()||'Your organisation';
+  const sc=S.cert.best?Math.round(S.cert.best.score*100):null,date=S.cert.best?.date||'';
+  const id=S.cert.best?'AIA-'+date.slice(0,4)+'-'+fnv(name+'|'+date+'|'+sc):'AIA-0000-PREVIEW';
+  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+  x.fillStyle='#0b0d12';x.fillRect(0,0,W,22);x.fillRect(0,H-22,W,22);
+  x.strokeStyle='#0b0d12';x.lineWidth=2;x.strokeRect(70,70,W-140,H-140);
+  x.strokeStyle='#2742f5';x.lineWidth=1;x.strokeRect(82,82,W-164,H-164);
+  // seal
+  x.fillStyle='#2742f5';x.beginPath();x.arc(W-260,H-280,90,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=2;x.beginPath();x.arc(W-260,H-280,76,0,7);x.stroke();
+  x.fillStyle='#fff';x.textAlign='center';x.font='400 46px "Instrument Serif",Georgia,serif';x.fillText('AI',W-260,H-280);x.font='600 18px Inter,sans-serif';x.fillText('Associate',W-260,H-250);
+  x.textAlign='center';x.fillStyle='#2742f5';x.font='600 26px Inter,sans-serif';x.fillText('Certificate of achievement',W/2,210);
+  x.fillStyle='#0b0d12';x.font='400 112px "Instrument Serif",Georgia,serif';x.fillText('AI Associate',W/2,330);
+  x.fillStyle='#596070';x.font='400 28px Inter,sans-serif';x.fillText('is awarded to',W/2,410);
+  x.fillStyle='#0b0d12';x.font='italic 400 88px "Instrument Serif",Georgia,serif';
+  let fs=88;while(x.measureText(name).width>W-360&&fs>40){fs-=4;x.font=`italic 400 ${fs}px "Instrument Serif",Georgia,serif`}
+  x.fillText(name,W/2,510);
+  x.fillStyle='#596070';x.font='400 26px Inter,sans-serif';
+  x.fillText('for completing the eight modules of the AI Literacy Module',W/2,590);
+  x.fillText(sc!=null?`and passing the certification exam with ${sc}%`:'and passing the certification exam',W/2,632);
+  x.textAlign='left';x.fillStyle='#596070';x.font='500 22px Inter,sans-serif';
+  x.fillText('Issued by',160,790);x.fillText('Date',160,880);x.fillText('Credential number',560,880);
+  x.font='600 28px Inter,sans-serif';x.fillStyle='#0b0d12';
+  let ofs=28;while(x.measureText(org).width>W-700&&ofs>18){ofs-=2;x.font=`600 ${ofs}px Inter,sans-serif`}
+  x.fillText(org,160,826);x.font='600 28px Inter,sans-serif';x.fillText(date||'–',160,916);x.fillText(id,560,916);
+  x.fillStyle='#8a90a0';x.font='400 20px Inter,sans-serif';x.fillText('Programme designed by Pawan Maheshwari',160,1000);
+  if(!ok){x.save();x.translate(W/2,H/2);x.rotate(-0.35);x.fillStyle='rgba(39,66,245,.12)';x.font='600 150px Inter,sans-serif';x.textAlign='center';x.fillText('PREVIEW',0,40);x.restore()}
+  $('certDl').hidden=!ok||!certDlOk;
+  $('certNote').textContent=ok?'':'Finish the requirements above to unlock the certificate.';
+}
+let certDlOk=false;
+
+const SCREEN={
+ prohibited:['Scores or ranks people on social behaviour in a way that leads to unfair treatment','Manipulates people with hidden techniques or exploits age, disability or hardship','Infers emotions of staff or students at work or school (outside medical or safety use)','Sorts people by biometrics to infer race, religion, politics or sexual orientation','Scrapes face images from the internet or CCTV to build recognition databases','Predicts that a person will commit a crime from profiling alone'],
+ high:['Hiring, promotion, task allocation or monitoring of workers','Access to education, grading or proctoring','Credit scoring or life and health insurance pricing','Access to essential public or private services and benefits','Biometric identification or categorisation','Safety component of critical infrastructure or a regulated product','Law enforcement, migration, border control, courts or elections'],
+ limited:['Chats or talks directly with people','Generates or edits images, audio, video or text shown to the public','Detects emotions or biometric categories where this is allowed']
+};
+const RISKS=[
+ ['priv','Privacy and data leakage',[['Enterprise tool with no training on our data','G'],['Personal data removed or masked before prompts','MG']]],
+ ['acc','Accuracy and hallucination',[['Answers grounded in an approved knowledge base','MP'],['Accuracy tested on a sample set before launch','ME'],['A person reviews output before it reaches customers','MA']]],
+ ['bias','Bias and unfair outcomes',[['Outcomes tested across groups','ME'],['Diverse review of design and data','G']]],
+ ['sec','Security and prompt injection',[['Tool permissions limited to what the task needs','MA'],['Red-team test before launch','ME']]],
+ ['ip','Intellectual property',[['Vendor contract covers IP and indemnity','G'],['Outputs checked for third-party material','MA']]],
+ ['trans','Transparency to users',[['Users told they are dealing with AI','MA'],['AI-generated content labelled','MA']]],
+ ['rely','Over-reliance and skills loss',[['Users trained on limits of the system','G'],['Easy route to a human','MA']]],
+ ['vendor','Vendor lock-in and continuity',[['Exit plan and fallback model agreed','G'],['Cost and usage monitored monthly','ME']]],
+ ['acct','Accountability and monitoring',[['Named system owner','G'],['Incident log and review process','MA'],['Live monitoring dashboard','ME']]]
+];
+const NIST={G:'Govern',MP:'Map',ME:'Measure',MA:'Manage'};
+const NL={...NIST,MG:'Manage, Govern'};
+function sampleRisk(){return{name:'Customer support reply assistant',purpose:'Drafts replies to customer emails; agents review and send',scr:{limited:[0]},sc:{priv:[3,4],acc:[4,4],bias:[2,3],sec:[3,4],ip:[2,2],trans:[3,3],rely:[3,3],vendor:[2,3],acct:[3,3]},ctl:{'priv-0':true,'acc-2':true,'trans-0':true,'acct-0':true}}}
+
+function tierOf(s){
+  const has=k=>(s.scr[k]||[]).length>0;
+  if(has('prohibited'))return['Unacceptable','crit','Prohibited practice. Do not build or use this system.'];
+  if(has('high'))return['High risk','serious','Needs a risk management system, data governance, logging, human oversight, accuracy testing, technical documentation and registration before use in the EU.'];
+  if(has('limited'))return['Limited risk','warn','Transparency duties: tell people they are dealing with AI and label generated content.'];
+  return['Minimal risk','good','No specific duties under the Act. Follow your AI policy and good practice.'];
+}
+function residual(s,r){const[l,i]=s.sc[r[0]]||[3,3];const n=r[2].filter((c,k)=>s.ctl[r[0]+'-'+k]).length;return{l,i,rl:Math.max(1,l-n),score:Math.max(1,l-n)*i,inh:l*i}}
+const STAT={good:['Low','#0aac23'],warn:['Moderate','#fbb315'],serious:['Serious','#f18a59'],crit:['Critical','#dc3c3d']};
+const lvlScore=v=>v>=15?'crit':v>=10?'serious':v>=5?'warn':'good';
+function statusHtml(k,label){const[c]=[STAT[k][1]];const shape={good:'<circle cx="8" cy="8" r="6"/>',warn:'<polygon points="8,2 14,14 2,14"/>',serious:'<rect x="2" y="2" width="12" height="12" transform="rotate(45 8 8)"/>',crit:'<rect x="2" y="2" width="12" height="12"/>'}[k];return `<span class="status"><svg width="16" height="16" fill="${c}">${shape}</svg>${esc(label||STAT[k][0])}</span>`}
+
+function curSys(){return S.risk.sys[S.risk.cur]||S.risk.sys[0]}
+function buildRisk(){
+  $('rkSel').onchange=e=>{S.risk.cur=+e.target.value;changed();R.risk()};
+  $('rkNew').onclick=()=>{S.risk.sys.push({name:'New AI system',purpose:'',scr:{},sc:{},ctl:{}});S.risk.cur=S.risk.sys.length-1;changed();R.risk();$('rkName').focus()};
+  $('rkDel').onclick=()=>{if(S.risk.sys.length<2)return;ask('Remove this AI system?',curSys().name,()=>{S.risk.sys.splice(S.risk.cur,1);S.risk.cur=0;changed();R.risk()})};
+  $('rkName').oninput=e=>{curSys().name=e.target.value;changed();$('rkSel').options[S.risk.cur].textContent=e.target.value||'Untitled'};
+  $('rkPurpose').oninput=e=>{curSys().purpose=e.target.value;changed()};
+  $('rkScreen').addEventListener('change',e=>{const t=e.target;if(!t.dataset.g)return;const s=curSys(),a=s.scr[t.dataset.g]=s.scr[t.dataset.g]||[];const k=+t.dataset.k;if(t.checked){if(!a.includes(k))a.push(k)}else s.scr[t.dataset.g]=a.filter(x=>x!==k);changed();drawRiskOut()});
+  $('rkRows').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;const s=curSys();const v=s.sc[b.dataset.r]=s.sc[b.dataset.r]||[3,3];v[+b.dataset.w]=+b.dataset.v;changed();drawRiskRows();drawRiskOut()});
+  $('rkRows').addEventListener('change',e=>{const t=e.target;if(!t.dataset.c)return;curSys().ctl[t.dataset.c]=t.checked;changed();drawRiskRows();drawRiskOut()});
+}
+R.risk=()=>{
+  if(!S.risk.sys.length)S.risk.sys.push(sampleRisk());
+  S.risk.cur=clamp(S.risk.cur,0,S.risk.sys.length-1);
+  $('rkSel').innerHTML=S.risk.sys.map((s,i)=>`<option value="${i}">${esc(s.name||'Untitled')}</option>`).join('');$('rkSel').value=S.risk.cur;
+  const s=curSys();$('rkName').value=s.name;$('rkPurpose').value=s.purpose;
+  const grp=(g,title)=>`<p style="margin:10px 0 4px;font-weight:600">${title}</p>`+SCREEN[g].map((t,k)=>`<label class="ctrl"><input type="checkbox" data-g="${g}" data-k="${k}" ${(s.scr[g]||[]).includes(k)?'checked':''}>${t}</label>`).join('');
+  $('rkScreen').innerHTML=grp('prohibited','Does it do any of these? (prohibited)')+grp('high','Is it used for any of these? (high risk)')+grp('limited','Does it do any of these? (transparency duties)');
+  drawRiskRows();drawRiskOut();
+};
+function drawRiskRows(){
+  const s=curSys();
+  $('rkRows').innerHTML=RISKS.map(r=>{const v=residual(s,r);
+   const seg=(w,cur)=>`<div class="seg">${[1,2,3,4,5].map(n=>`<button data-r="${r[0]}" data-w="${w}" data-v="${n}" aria-pressed="${cur===n}" aria-label="${w?'Impact':'Likelihood'} ${n}">${n}</button>`).join('')}</div>`;
+   return `<div class="riskrow"><div><b style="font-weight:600">${r[1]}</b><div style="margin-top:4px">${statusHtml(lvlScore(v.score),'Residual '+v.score+(v.score<v.inh?' (from '+v.inh+')':''))}</div>${r[2].map((c,k)=>`<label class="ctrl"><input type="checkbox" data-c="${r[0]}-${k}" ${s.ctl[r[0]+'-'+k]?'checked':''}>${c[0]} <small class="mute">${NL[c[1]]}</small></label>`).join('')}</div><div><label>Likelihood before controls</label>${seg(0,v.l)}</div><div><label>Impact</label>${seg(1,v.i)}</div></div>`}).join('');
+}
+function drawRiskOut(){
+  const s=curSys(),[t,k,txt]=tierOf(s);
+  $('rkTier').innerHTML=statusHtml(k,t);$('rkTierText').textContent=txt;
+  const res=RISKS.map((r,n)=>({r,n,...residual(s,r)}));
+  const worst=Math.max(...res.map(x=>x.score));
+  $('rkOverall').innerHTML=statusHtml(lvlScore(worst),STAT[lvlScore(worst)][0]+' · highest residual score '+worst+' of 25');
+  // heatmap: rows likelihood 5..1, cols impact 1..5
+  const cellCol=v=>v>=15?'rgba(220,60,61,.55)':v>=10?'rgba(241,138,89,.45)':v>=5?'rgba(251,179,21,.30)':'rgba(10,172,35,.28)';
+  let h='';for(let l=5;l>=1;l--){h+=`<div class="ax">${l}</div>`;for(let i=1;i<=5;i++){const here=res.filter(x=>x.rl===l&&x.i===i);h+=`<div class="c" style="background:${cellCol(l*i)}">${here.map(x=>`<span class="dot" tabindex="0" data-n="${x.n}" aria-label="${esc(x.r[1])}, likelihood ${l}, impact ${i}">${x.n+1}</span>`).join('')}</div>`}}
+  h+='<div></div>'+[1,2,3,4,5].map(i=>`<div class="ax">${i}</div>`).join('');
+  $('rkHeat').innerHTML=h;
+  $('rkHeat').querySelectorAll('.dot').forEach(d=>{const x=res[+d.dataset.n];bindTip(d,()=>`<b>${x.score}</b> residual · ${esc(x.r[1])}<div class="mute">Likelihood ${x.l} → ${x.rl}, impact ${x.i}</div>`)});
+  // NIST coverage
+  const cov={G:[0,0],MP:[0,0],ME:[0,0],MA:[0,0]};
+  RISKS.forEach(r=>r[2].forEach((c,k)=>{const fs=c[1]==='MG'?['MA','G']:[c[1]];fs.forEach(f=>{cov[f][1]++;if(s.ctl[r[0]+'-'+k])cov[f][0]++})}));
+  $('rkNist').innerHTML=Object.entries(cov).map(([f,[a,b]])=>`<div class="b"><span>${NIST[f]}</span><div class="t"><div class="f" style="width:${b?a/b*100:0}%;background:var(--s3)"></div></div><span class="n">${a} of ${b}</span></div>`).join('');
+  // actions
+  const acts=[];
+  if(k==='crit')acts.push('Stop. This use is prohibited; close the project and record the decision.');
+  if(k==='serious')acts.push('Treat as high risk: appoint an owner, document the system, set human oversight, log decisions and test accuracy and bias before use.');
+  if(k==='warn')acts.push('Add a clear notice that people are dealing with AI, and label generated content.');
+  res.filter(x=>x.score>=10).sort((a,b)=>b.score-a.score).forEach(x=>{const miss=x.r[2].filter((c,j)=>!s.ctl[x.r[0]+'-'+j]).map(c=>c[0].toLowerCase());acts.push(`${x.r[1]} is at ${x.score}: ${miss.length?'add '+miss.join(' and '):'all listed controls are in place, so lower impact by narrowing the use or adding a manual fallback'}.`)});
+  if(!acts.length)acts.push('No risk scores 10 or more. Record the assessment, name a reviewer and reassess in six months or when the system changes.');
+  acts.push(worst>=15?'Sign-off needed: executive owner and risk committee.':worst>=10?'Sign-off needed: system owner and risk lead.':'Sign-off needed: system owner.');
+  $('rkActions').innerHTML=acts.map(a=>`<li style="margin-bottom:6px">${esc(a)}</li>`).join('');
+}
+
+const ROI_IN=[
+ ['people','People in the programme',1,'Benefits'],
+ ['adopt','Share actively using AI after training (%)',1],
+ ['hours','Hours saved a week per active user',0.5],
+ ['weeks','Working weeks a year',1],
+ ['ramp','Months to reach full adoption',1],
+ ['rev','Other yearly gain, such as revenue or quality',1000],
+ ['train','Training cost per person, one-off',10,'Costs'],
+ ['lic','AI licence per person a month',1],
+ ['setup','Platform, content and change costs, one-off',1000],
+ ['admin','Running the programme, per year',1000],
+ ['disc','Discount rate (%)',1]
+];
+const ROI_P={
+ cons:{adopt:40,hours:1.5,ramp:9},
+ base:{adopt:60,hours:2.5,ramp:6},
+ amb:{adopt:75,hours:4,ramp:4}
+};
+const ROI_DEF={people:300,adopt:60,hours:2.5,weeks:46,ramp:6,rev:0,train:120,lic:30,setup:40000,admin:20000,disc:10,preset:'base'};
+
+function roiRun(p,rate){
+  const M=36,mon=[];let cum=0,npv=0,tb=0,tc=0,pay=null;
+  for(let m=0;m<=M;m++){
+    const ramp=m===0?0:Math.min(1,m/Math.max(1,p.ramp));
+    const ben=p.people*(p.adopt/100)*ramp*p.hours*(p.weeks/12)*rate+(p.rev/12)*ramp;
+    const cost=(m===0?p.people*p.train+p.setup:0)+(m>0?p.people*p.lic+p.admin/12:0);
+    const net=ben-cost;cum+=net;tb+=ben;tc+=cost;npv+=net/Math.pow(1+p.disc/100,m/12);
+    if(pay==null&&m>0&&cum>=0)pay=m;mon.push(cum);
+  }
+  return{mon,tb,tc,npv,pay,roi:(tb-tc)/tc,y1:mon[12]};
+}
+function buildRoi(){
+  $('roiForm').innerHTML=ROI_IN.map(f=>(f[3]?`<h3 style="${f[3]==='Costs'?'margin-top:12px':''}">${f[3]}</h3>`:'')+`<div class="field"><label for="roi_${f[0]}">${f[1]}</label><input type="number" id="roi_${f[0]}" min="0" step="${f[2]}"></div>`).join('')+'<p class="note">Hourly cost comes from the top of the page. Licences are counted for everyone in the programme.</p>';
+  $('roiForm').addEventListener('input',e=>{const k=e.target.id.replace('roi_','');if(!(k in ROI_DEF))return;S.roi[k]=Math.max(0,+e.target.value||0);S.roi.preset='';changed();drawRoi()});
+  $('roiPresets').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;Object.assign(S.roi,ROI_P[b.dataset.p]);S.roi.preset=b.dataset.p;changed();R.roi()};
+}
+R.roi=()=>{
+  ROI_IN.forEach(f=>{const el=$('roi_'+f[0]);if(document.activeElement!==el)el.value=S.roi[f[0]]});
+  drawRoi();
+};
+function drawRoi(){
+  document.querySelectorAll('#roiPresets [data-p]').forEach(b=>b.setAttribute('aria-pressed',S.roi.preset===b.dataset.p));
+  document.querySelectorAll('#roiPresets [data-p]').forEach(b=>b.classList.toggle('pri',S.roi.preset===b.dataset.p));
+  const r=roiRun(S.roi,S.org.rate);
+  $('roiKpis').innerHTML=`<div class="kpi"><b>${r.pay?'Month '+r.pay:'Over 36'}</b><span>Payback</span></div><div class="kpi"><b>${pct(r.roi)}</b><span>Three-year ROI</span></div><div class="kpi"><b>${money(r.npv,1)}</b><span>Net present value</span></div><div class="kpi"><b>${money(r.y1,1)}</b><span>Net after year one</span></div>`;
+  $('roiHead').textContent=r.pay?`Pays back in month ${r.pay}, then adds ${money((r.mon[36]-r.mon[r.pay])/(36-r.pay),1)} a month`:'Does not pay back within three years';
+  lineChart($('roiLine'),{labels:r.mon.map((v,i)=>i===0?'Start':'M'+i),series:[{name:'Cumulative net value',color:'var(--s1)',values:r.mon}],h:240,fmt:v=>money(v,1),zero:true,mark:r.pay?{i:r.pay,label:'Break-even'}:null});
+  // tornado
+  const drivers=[['adopt','Adoption'],['hours','Hours saved'],['rate','Hourly cost'],['lic','Licence cost'],['setup','One-off costs'],['ramp','Ramp-up time'],['people','People']];
+  const base=r.npv;
+  const rows=drivers.map(([k,n])=>{const f=m=>{const p={...S.roi};let rate=S.org.rate;if(k==='rate')rate*=m;else p[k]=S.roi[k]*m;return roiRun(p,rate).npv};return{n,lo:f(0.8),hi:f(1.2)}}).sort((a,b)=>Math.abs(b.hi-b.lo)-Math.abs(a.hi-a.lo));
+  const svg=$('roiTornado');const rowH=30,h=rows.length*rowH+28;const w=clearSvg(svg,h);const L=Math.min(120,w*.28),Rr=12;
+  const lo=Math.min(base,...rows.flatMap(x=>[x.lo,x.hi])),hi=Math.max(base,...rows.flatMap(x=>[x.lo,x.hi]));const pad=(hi-lo)*.05||1;
+  const X=v=>L+(w-L-Rr)*(v-(lo-pad))/((hi+pad)-(lo-pad));
+  svgEl('line',{x1:X(base),x2:X(base),y1:0,y2:h-22,stroke:'var(--mute)'},svg);
+  svgText(svg,X(base),h-6,'Base '+money(base,1),{'text-anchor':'middle'});
+  rows.forEach((x,i)=>{const y=i*rowH+4;svgText(svg,L-8,y+rowH/2+2,x.n,{'text-anchor':'end',class:'lab'});
+    [[x.lo,'var(--s2)','20% lower'],[x.hi,'var(--s1)','20% higher']].forEach(([v,c,lab])=>{const a=Math.min(X(v),X(base)),b=Math.max(X(v),X(base));
+      const rect=svgEl('rect',{x:a,y:y+4,width:Math.max(2,b-a),height:rowH-10,rx:3,fill:c,tabindex:0},svg);
+      bindTip(rect,()=>`<b>${money(v,1)}</b> NPV<div class="mute">${esc(x.n)} ${lab}</div>`)})});
+}
+
+const DB_COLS=['month','department','headcount','enrolled','completed','certified','avg_score','active_users','maturity'];
+const SERIES=[1,2,3,4,5,6,7,8].map(i=>`var(--s${i})`);
+function sampleDb(){
+  const depts=[['Finance',80,.9,.85],['HR',40,.95,.9],['Sales',120,.7,.6],['Operations',150,.55,.5],['IT',90,.95,.95],['Customer service',140,.8,.7]];
+  const months=['2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];const rows=[];
+  depts.forEach(([d,hc,eng,qual],di)=>{months.forEach((m,mi)=>{const t=(mi+1)/6;
+    const en=Math.round(hc*Math.min(.98,eng*(.35+.65*t)));const comp=Math.round(en*Math.min(.92,qual*(.1+.85*t*t)));const cert=Math.round(comp*Math.min(.9,.15+.75*t));
+    rows.push({month:m,department:d,headcount:hc,enrolled:en,completed:comp,certified:cert,avg_score:Math.round(68+12*qual+4*t+di%3),active_users:Math.round(hc*(.12+.5*t*eng)),maturity:+(1.6+qual*1.1*t+.3*di/5).toFixed(1)})})});
+  return rows;
+}
+function parseCsv(txt){
+  const lines=txt.trim().split(/\r?\n/).filter(l=>l.trim());if(lines.length<2)throw new Error('Add a header row and at least one data row.');
+  const split=l=>{const out=[];let cur='',q=false;for(const ch of l){if(ch==='"'){q=!q}else if(ch===','&&!q){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out.map(s=>s.trim())};
+  const head=split(lines[0]).map(h=>h.toLowerCase());
+  const miss=DB_COLS.filter(c=>!head.includes(c));if(miss.length)throw new Error('Missing columns: '+miss.join(', '));
+  return lines.slice(1).map((l,n)=>{const v=split(l);const r={};DB_COLS.forEach(c=>{const x=v[head.indexOf(c)]??'';r[c]=c==='month'||c==='department'?x.slice(0,60):+x});
+    if(!/^\d{4}-\d{2}$/.test(r.month))throw new Error(`Row ${n+2}: month should look like 2026-07.`);
+    if(DB_COLS.slice(2).some(c=>!isFinite(r[c])))throw new Error(`Row ${n+2}: numbers expected in the count columns.`);return r});
+}
+const toCsv=rows=>[DB_COLS.join(',')].concat(rows.map(r=>DB_COLS.map(c=>/[",]/.test(String(r[c]))?'"'+String(r[c]).replace(/"/g,'')+'"':r[c]).join(','))).join('\n');
+const dbRows=()=>S.db.rows||sampleDb();
+const monthName=m=>{const[y,mm]=m.split('-');return['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mm-1]+' '+y.slice(2)};
+
+function buildDb(){
+  $('dbDept').onchange=e=>{S.db.dept=e.target.value;changed();R.dashboard()};
+  $('dbRange').onchange=e=>{S.db.range=+e.target.value;changed();R.dashboard()};
+  const load=txt=>{try{const rows=parseCsv(txt);S.db.rows=rows;S.db.dept='All';changed();$('dbMsg').textContent=`Loaded ${rows.length} rows.`;R.dashboard()}catch(err){$('dbMsg').textContent=err.message}};
+  $('dbLoad').onclick=()=>load($('dbCsv').value);
+  $('dbFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$('dbCsv').value=t;load(t)});e.target.value=''};
+  $('dbSample').onclick=()=>{S.db.rows=null;S.db.dept='All';changed();$('dbMsg').textContent='Showing sample data.';R.dashboard()};
+  $('dbCopy').onclick=()=>{navigator.clipboard.writeText(toCsv(sampleDb())).then(()=>$('dbMsg').textContent='Sample CSV copied.',()=>{$('dbCsv').value=toCsv(sampleDb());$('dbMsg').textContent='Copy was blocked, so the sample is in the box above.'})};
+  $('dbTpl').onclick=async()=>{const dl=await getDl();if(!dl)return;try{await dl.save({filename:'ai-literacy-tracker-sample.csv',data:toCsv(sampleDb())});$('dbMsg').textContent='Saved.'}catch(err){$('dbMsg').textContent=err?.code==='declined'?'Download cancelled.':'The download did not go through.'}};
+}
+
+R.dashboard=()=>{
+  const all=dbRows();
+  const depts=[...new Set(all.map(r=>r.department))];
+  $('dbDept').innerHTML='<option value="All">All departments</option>'+depts.map(d=>`<option>${esc(d)}</option>`).join('');
+  if(S.db.dept!=='All'&&!depts.includes(S.db.dept))S.db.dept='All';
+  $('dbDept').value=S.db.dept;$('dbRange').value=String(S.db.range);
+  $('dbSrc').textContent=S.db.rows?`Your data · ${all.length} rows`:'Sample data for a 620-person company, July to December 2026. Load your own under the table.';
+  $('dbTitle').textContent=(S.org.name?S.org.name+' · ':'')+'Literacy programme tracker';
+  let months=[...new Set(all.map(r=>r.month))].sort();if(S.db.range)months=months.slice(-S.db.range);
+  const scope=all.filter(r=>months.includes(r.month)&&(S.db.dept==='All'||r.department===S.db.dept));
+  const agg=m=>{const rs=scope.filter(r=>r.month===m);const s=k=>rs.reduce((a,r)=>a+r[k],0);const hc=s('headcount');
+    return{hc,en:s('enrolled'),co:s('completed'),ce:s('certified'),act:s('active_users'),score:hc?rs.reduce((a,r)=>a+r.avg_score*r.headcount,0)/hc:0,mat:hc?rs.reduce((a,r)=>a+r.maturity*r.headcount,0)/hc:0}};
+  const series=months.map(agg),last=series[series.length-1],first=series[0];
+  if(!last){$('dbKpis').innerHTML='<p class="mute">No rows in this slice.</p>';return}
+  const d=(a,b,f)=>months.length>1?`<i>${a-b>=0?'+':''}${f(a-b)} since ${monthName(months[0])}</i>`:'';
+  $('dbKpis').innerHTML=[
+   [pct(last.en/last.hc),'Enrolled of headcount',d(last.en/last.hc,first.en/first.hc,v=>(v*100).toFixed(0)+' pts')],
+   [pct(last.en?last.co/last.en:0),'Completed of enrolled',d(last.en?last.co/last.en:0,first.en?first.co/first.en:0,v=>(v*100).toFixed(0)+' pts')],
+   [last.ce.toLocaleString('en'),'People certified',d(last.ce,first.ce,v=>v.toLocaleString('en'))],
+   [last.score.toFixed(0)+'%','Average quiz score',''],
+   [pct(last.act/last.hc),'Weekly AI users',d(last.act/last.hc,first.act/first.hc,v=>(v*100).toFixed(0)+' pts')],
+   [last.mat.toFixed(1),'Maturity index of 5',d(last.mat,first.mat,v=>v.toFixed(1))]
+  ].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span>${k[2]?'<br>'+k[2]:''}</div>`).join('');
+  // funnel
+  $('dbFunNote').textContent=(S.db.dept==='All'?'All departments':S.db.dept)+', '+monthName(months[months.length-1]);
+  const fun=[['Headcount',last.hc],['Enrolled',last.en],['Completed',last.co],['Certified',last.ce]];
+  $('dbFunnel').innerHTML=fun.map((f,i)=>`<div class="b" style="grid-template-columns:6.5em minmax(0,1fr) 7em"><span>${f[0]}</span><div class="t" style="height:26px"><div class="f" style="width:${last.hc?f[1]/last.hc*100:0}%;background:${['var(--q1)','var(--q2)','var(--q3)','var(--q4)'][i]}"></div></div><span class="n">${f[1].toLocaleString('en')} · ${pct(last.hc?f[1]/last.hc:0)}</span></div>`).join('');
+  // dept bars (latest month, all departments regardless of dept filter)
+  const lm=months[months.length-1];
+  const dr=depts.map((dp,i)=>{const r=all.find(x=>x.month===lm&&x.department===dp);return{dp,i,v:r&&r.enrolled?r.completed/r.enrolled:0}}).sort((a,b)=>b.v-a.v);
+  {const svg=$('dbDeptBars');const rowH=30,h=dr.length*rowH+26,w=clearSvg(svg,h),L=Math.min(130,w*.32),Rr=44;const X=v=>L+(w-L-Rr)*v;
+   dr.forEach((x,k)=>{const y=k*rowH+2;const sel=S.db.dept===x.dp||S.db.dept==='All';
+    svgText(svg,L-8,y+rowH/2+3,x.dp,{'text-anchor':'end',class:'lab'});
+    const rc=svgEl('rect',{x:L,y:y+5,width:Math.max(2,X(x.v)-L),height:rowH-12,rx:3,fill:'var(--s1)',opacity:sel?1:.35,tabindex:0},svg);
+    svgText(svg,X(x.v)+6,y+rowH/2+3,pct(x.v),{class:'lab'});
+    bindTip(rc,()=>`<b>${pct(x.v)}</b> completed<div class="mute">${esc(x.dp)}, ${monthName(lm)}</div>`)});
+   svgEl('line',{x1:X(.8),x2:X(.8),y1:0,y2:h-20,stroke:'var(--ink)','stroke-dasharray':'4 3'},svg);svgText(svg,X(.8),h-6,'Target 80%',{'text-anchor':'middle'});}
+  // certified over time
+  const labels=months.map(monthName);
+  const ds=S.db.dept==='All'?depts:[S.db.dept];
+  const cs=ds.map(dp=>({name:dp,color:SERIES[depts.indexOf(dp)%8],values:months.map(m=>{const r=all.find(x=>x.month===m&&x.department===dp);return r?r.certified:null})}));
+  lineChart($('dbCert'),{labels,series:cs,h:220,fmt:v=>Math.round(v).toLocaleString('en')});
+  $('dbCertLeg').innerHTML=cs.length>1?cs.map(s=>`<span><i class="ln" style="background:${s.color}"></i>${esc(s.name)}</span>`).join(''):'';
+  lineChart($('dbMat'),{labels,series:[{name:'Maturity index',color:'var(--s3)',values:series.map(s=>+s.mat.toFixed(2))}],h:150,yMin:1,yMax:5,fmt:v=>v.toFixed(1)});
+  lineChart($('dbUse'),{labels,series:[{name:'Weekly AI users',color:'var(--s4)',values:series.map(s=>s.hc?s.act/s.hc:0)}],h:150,yMin:0,yMax:1,fmt:v=>Math.round(v*100)+'%'});
+  // table
+  $('dbTable').innerHTML='<thead><tr>'+DB_COLS.map(c=>`<th${c==='month'||c==='department'?'':' class="n"'}>${c.replace('_',' ')}</th>`).join('')+'</tr></thead><tbody>'+scope.map(r=>'<tr>'+DB_COLS.map(c=>`<td${c==='month'||c==='department'?'':' class="n"'}>${esc(r[c])}</td>`).join('')+'</tr>').join('')+'</tbody>';
+};
+
+const PARTS=[
+ ['maturity','Maturity','Score six dimensions and get a 90-day roadmap for the widest gaps.'],
+ ['usecases','Use cases','Gate every idea on data, owner and a 30-day pilot, then rank by expected value.'],
+ ['training','Training','Eight hands-on modules for AI Associates, each with a visual and a quiz.'],
+ ['certify','Certification','A 20-question exam with an 80% pass mark and a downloadable certificate.'],
+ ['risk','Risk','EU AI Act tier screening, nine scored risks and NIST AI RMF control coverage.'],
+ ['roi','ROI','Payback, three-year ROI, NPV and which assumption moves the answer most.'],
+ ['dashboard','Dashboard','Enrolment, completion, certification, AI use and maturity by department.']
+];
+function partStatus(){
+  const ov=matOverall();const rk=ucRanked();const go=rk.filter(r=>r.go).length;
+  const mods=MODS.filter(m=>S.tr.done[m.id]).length;
+  const worst=S.risk.sys.length?Math.max(...S.risk.sys.map(s=>Math.max(...RISKS.map(r=>residual(s,r).score)))):0;
+  const r=roiRun(S.roi,S.org.rate);
+  const all=dbRows();const lm=[...new Set(all.map(x=>x.month))].sort().pop();const ls=all.filter(x=>x.month===lm);
+  const hc=ls.reduce((a,x)=>a+x.headcount,0),en=ls.reduce((a,x)=>a+x.enrolled,0);
+  return{
+   maturity:ov==null?'Not scored':ov.toFixed(1)+' · '+LEVELS[lvlOf(ov)-1],
+   usecases:S.uc.length?`${go} Go · ${rk.length-go} Wait`:'No ideas yet',
+   training:`${mods} of 8 modules`,
+   certify:S.cert.best?`Passed ${Math.round(S.cert.best.score*100)}%`:'Not yet passed',
+   risk:S.risk.sys.length?`${S.risk.sys.length} system${S.risk.sys.length>1?'s':''} · ${STAT[lvlScore(worst)][0]}`:'No systems',
+   roi:r.pay?`Payback month ${r.pay}`:'No payback in 3 years',
+   dashboard:hc?`${Math.round(en/hc*100)}% enrolled`:'No data'
+  };
+}
+function renderRing(){
+  const st=partStatus();
+  const ov=matOverall(),rk=ucRanked(),r=roiRun(S.roi,S.org.rate);
+  $('glance').innerHTML=[[ov==null?'–':ov.toFixed(1),'Maturity of 5'],[String(rk.filter(x=>x.go).length),'Use cases ready to go'],[r.pay?'Month '+r.pay:'Over 36','ROI payback']].map(g=>`<div><b>${esc(g[0])}</b><span>${g[1]}</span></div>`).join('');
+  const svg=$('ring');if(!svg||!svg.clientWidth)return;
+  const w=clearSvg(svg,460),h=460;
+  const cx=w/2,cy=h/2,rx=Math.min(w/2-70,175),ry=168,n=PARTS.length;
+  const P=i=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry,a]};
+  svgEl('ellipse',{cx,cy,rx,ry,fill:'none',stroke:'var(--line)','stroke-width':1.5},svg);
+  // progress arc segments between nodes
+  svgText(svg,cx,cy-8,'One cycle',{'text-anchor':'middle',style:'fill:var(--ink);font:700 28px var(--sans);letter-spacing:-.03em'});
+  svgText(svg,cx,cy+18,'repeated each quarter',{'text-anchor':'middle',style:'fill:var(--mute);font-size:13px'});
+  PARTS.forEach((p,i)=>{const[x,y,a]=P(i);
+    const g=svgEl('g',{class:'node',tabindex:0,role:'link','aria-label':`${i+1} ${p[1]}: ${st[p[0]]}`},svg);
+    svgEl('circle',{class:'bg',cx:x,cy:y,r:19,fill:i===0?'var(--pri)':'var(--solid)',stroke:i===0?'var(--pri)':'var(--line)','stroke-width':1.5},g);
+    svgText(g,x,y+5,String(i+1),{'text-anchor':'middle',style:`fill:${i===0?'#fff':'var(--ink)'};font:600 14px var(--sans)`});
+    const cs=Math.cos(a),sn=Math.sin(a);
+    let tx=x,ty,anc='middle';
+    if(Math.abs(cs)<.35){ty=sn<0?y-48:y+38}else{tx=x+(cs>0?30:-30);ty=y-2;anc=cs>0?'start':'end'}
+    if(Math.abs(cs)>=.35&&sn>0.5){tx=x;ty=y+38;anc='middle'}
+    svgText(g,tx,ty,p[1],{'text-anchor':anc,style:'fill:var(--ink);font-weight:600;font-size:14px'});
+    svgText(g,tx,ty+17,st[p[0]],{'text-anchor':anc,style:'fill:var(--pri);font-size:12px;font-weight:500'});
+    const go=()=>{location.hash=p[0]};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+}
+R.overview=()=>{
+  const st=partStatus();
+  $('ovCards').innerHTML=PARTS.map((p,i)=>`<a class="c7" href="#${p[0]}"><span class="n">${i+1}</span><h3>${p[1]}</h3><p>${p[2]}</p><div class="foot"><span class="pill accent">${esc(st[p[0]])}</span><span aria-hidden="true">Open →</span></div></a>`).join('');
+};
+const VNAMES={overview:'Overview',maturity:'Maturity assessment',usecases:'Use case selection',training:'Associate training',certify:'Certification',risk:'Risk assessment',roi:'ROI calculator',dashboard:'Tracking dashboard'};
+function buildVnav(){
+  VIEWS.forEach((v,i)=>{const w=$('v-'+v).querySelector('.wrap');const d=document.createElement('div');d.className='vnav';
+    const prev=VIEWS[i-1],next=VIEWS[i+1];
+    d.innerHTML=(prev?`<a href="#${prev}"><small>← Previous</small><b>${VNAMES[prev]}</b></a>`:'<span></span>')+(next?`<a href="#${next}"><small>Next →</small><b>${VNAMES[next]}</b></a>`:'');
+    w.appendChild(d)});
+}
+
+function defaults(blank){
+  return{v:1,org:{name:'',cur:'USD',rate:45},
+   mat:{a:blank?{}:{...SAMPLE_MAT},target:4,sample:!blank},
+   uc:blank?[]:SAMPLE_UC.map(u=>({...u})),
+   tr:{cur:'m1',done:{},ans:{}},
+   cert:{name:'',org:'',ses:null,best:null,attempts:0},
+   risk:{sys:[blank?{name:'New AI system',purpose:'',scr:{},sc:{},ctl:{}}:sampleRisk()],cur:0},
+   roi:{...ROI_DEF},db:{rows:null,dept:'All',range:6}};
+}
+const plainDl={save:({filename,data})=>new Promise((ok,no)=>{try{const b=data instanceof Blob?data:new Blob([data],{type:/\.csv$/.test(filename)?'text/csv':'application/octet-stream'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);ok({status:'saved'})}catch(e){no({code:'unavailable'})}})};
+function getDl(){return window.claude?.use?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(plainDl)}
+
+function refresh(){
+  $('orgName').value=S.org.name;$('orgCur').value=S.org.cur;$('orgRate').value=S.org.rate;
+  trShown=null;ucEdit=-1;ucResetForm();route();renderRing();
+}
+function start(data){
+  let st=data&&data.v?data:null;
+  if(!st){try{const t=localStorage.getItem(KEY);if(t)st=JSON.parse(t)}catch(e){}}
+  const d=defaults(false);
+  S=st&&st.v===1?{...d,...st,org:{...d.org,...st.org},roi:{...d.roi,...st.roi},db:{...d.db,...st.db},tr:{...d.tr,...st.tr},cert:{...d.cert,...st.cert},risk:st.risk&&st.risk.sys?st.risk:d.risk,mat:{...d.mat,...st.mat}}:d;
+  window.claude?.hot?.snapshot?.(()=>S);
+  buildVnav();buildMat();buildUc();buildTr();buildCert();buildRisk();buildRoi();buildDb();
+  $('orgName').value=S.org.name;$('orgCur').value=S.org.cur;$('orgRate').value=S.org.rate;
+  $('orgName').oninput=e=>{S.org.name=e.target.value;changed();R[curView]&&R[curView]()};
+  $('orgCur').onchange=e=>{S.org.cur=e.target.value;changed();R[curView]&&R[curView]()};
+  $('orgRate').oninput=e=>{S.org.rate=Math.max(0,+e.target.value||0);changed();R[curView]&&R[curView]()};
+  $('resetAll').onclick=()=>ask('Clear everything?','All answers, use cases, quiz results, the exam, risk systems and loaded data will be removed from this browser. You can bring the examples back with Restore the examples.',()=>{S=defaults(true);save();refresh()});
+  $('restoreAll').onclick=()=>ask('Restore the examples?','Your own entries will be replaced by the sample company.',()=>{S=defaults(false);save();refresh()});
+  route();renderRing();
+  ro.observe(document.body);
+  getDl().then(dl=>{certDlOk=!!dl;$('dbTpl').hidden=!dl;if(curView==='certify')drawCert()});
+  if(document.fonts)document.fonts.ready.then(()=>{if(curView==='certify')drawCert()});
+}
+
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body>
+</html>
