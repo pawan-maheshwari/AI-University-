@@ -265,6 +265,44 @@ body.inner .hero .kick{margin-bottom:2px;font-size:13px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.q .ends{flex-direction:column;gap:2px}.q .ends span:last-child{text-align:left}}
 
+/* back to top + coach chat */
+.totop,.cbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));z-index:35;color:var(--ink)}
+.totop{bottom:calc(88px + env(safe-area-inset-bottom,0px));width:50px;height:50px;padding:0;border-radius:50%;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.cbtn{bottom:calc(20px + env(safe-area-inset-bottom,0px));min-height:56px;padding:0 20px 0 16px;background:var(--pri);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -8px var(--pri)}
+.cbtn[aria-expanded=true]{background:var(--glass2);color:var(--ink);box-shadow:inset 0 1px 0 var(--hl),var(--shadow)}
+.cpanel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));height:min(600px,calc(100dvh - 120px));display:none;flex-direction:column;overflow:hidden;z-index:40;border-radius:26px;background:var(--glass2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl),var(--shadow2)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cpanel{background:var(--solid)}}
+.cpanel.open{display:flex}
+body.chat-open .totop{opacity:0;visibility:hidden}
+.chd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.chd b{font-size:17px}.chd small{display:block;font-size:12px;color:var(--mute);letter-spacing:0}
+.chd button{background:transparent;border:0;box-shadow:none;font-size:24px;min-width:44px;min-height:44px;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.clog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;padding:10px 13px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;letter-spacing:0}
+.msg.u{align-self:flex-end;background:var(--pri);color:#fff;border-bottom-right-radius:6px}
+.msg.b{align-self:flex-start;background:var(--soft);border-bottom-left-radius:6px}
+.msg .src{display:block;font-size:12px;color:var(--mute);margin-top:6px;white-space:normal}
+.msg.u .src{color:rgba(255,255,255,.8)}
+.msg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;white-space:normal}
+.msg .acts button{min-height:36px;padding:6px 12px;font-size:13px;border-radius:12px;text-align:left}
+.msg .acts button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--glass2))}
+.msg .acts button.wrong{border-color:var(--crit);background:color-mix(in srgb,var(--crit) 14%,var(--glass2))}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:36px;padding:6px 12px;font-size:13px}
+.cin{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.cin input{flex:1}
+.cin button{min-height:46px;padding:0 18px}
+@media(max-width:820px){
+ .cbtn{bottom:calc(88px + env(safe-area-inset-bottom,0px));width:54px;height:54px;min-height:0;padding:0;border-radius:50%}
+ .cbtn span{display:none}
+ .totop{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+ .cpanel{right:0;left:0;bottom:0;width:100%;height:84dvh;border-radius:26px 26px 0 0}
+ body.chat-open .cbtn{display:none}
+}
+@media print{.totop,.cbtn,.cpanel{display:none!important}}
+
 .brand{display:flex;align-items:center;gap:12px;margin:0 0 16px}.brand img{width:44px;height:44px;border-radius:50%;flex:none}.brand b{display:block;font-size:16px;line-height:1.2}.brand a{font-size:14px;color:var(--mute);text-decoration:none}
 body.inner .brand{margin-bottom:8px}
 
@@ -474,8 +512,16 @@ body.inner .brand{margin-bottom:8px}
 </div></section>
 </main>
 
-<footer class="band" style="padding-block:24px 32px"><div class="wrap row" style="justify-content:space-between"><span>AI Literacy Module · designed by Pawan Maheshwari</span><span>Sample answers and figures are illustrative.</span></div><div class="wrap" style="margin-top:8px"><span>Your answers stay in this browser and are not sent to AI Academia. See the Terms &amp; Conditions and Privacy Policy linked at the foot of the <a href="index.html">AI Academia home page</a>.</span></div></footer>
+<footer class="band" style="padding-block:24px 32px"><div class="wrap row" style="justify-content:space-between"><span>AI Literacy Module · designed by Pawan Maheshwari</span><span>Sample answers and figures are illustrative.</span></div><div class="wrap" style="margin-top:8px"><span>Your answers stay in this browser and are not sent to AI Academia. A question you choose to send to the AI tutor in the coach chat goes to an outside AI service. See the Terms &amp; Conditions and Privacy Policy linked at the foot of the <a href="index.html">AI Academia home page</a>.</span></div></footer>
 
+<button class="totop" id="totop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+<button class="cbtn" id="cbtn" type="button" aria-expanded="false" aria-controls="cpanel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span id="cbtnTxt">Ask the coach</span></button>
+<div class="cpanel" id="cpanel" role="dialog" aria-label="Module coach chat">
+ <div class="chd"><div><b>Module coach</b><small>Answers from this module</small></div><button type="button" id="cclose" aria-label="Close chat">×</button></div>
+ <div class="clog" id="clog" aria-live="polite"></div>
+ <div class="chips" id="cchips"></div>
+ <form class="cin" id="cform"><input id="cq" type="text" autocomplete="off" placeholder="Ask about any part of the module" aria-label="Your question"><button type="submit" class="pri">Send</button></form>
+</div>
 <div id="tip" role="status"></div>
 <div class="dlg" id="dlg"><div class="panel"><h3 id="dlgT"></h3><p id="dlgP"></p><div class="row"><button class="pri" id="dlgOk">Yes, clear it</button><button id="dlgNo">Keep it</button></div></div></div>
 
@@ -1414,6 +1460,90 @@ function start(data){
   getDl().then(dl=>{certDlOk=!!dl;$('dbTpl').hidden=!dl;if(curView==='certify')drawCert()});
   if(document.fonts)document.fonts.ready.then(()=>{if(curView==='certify')drawCert()});
 }
+
+/* ===== Back to top ===== */
+const tt=$('totop');
+const onScrollTop=()=>tt.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop)>500);
+addEventListener('scroll',onScrollTop,{passive:true});onScrollTop();
+tt.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})});
+
+/* ===== Module coach chat ===== */
+const cstrip=s=>String(s).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();
+const KB=[];
+const kb=(label,text,keys,hash)=>KB.push([label,text,keys,hash]);
+kb('Overview','The AI Literacy Module has seven connected tools: 1 Maturity assessment, 2 Use case selection, 3 AI Associate training, 4 Certification, 5 Risk assessment, 6 ROI calculator and 7 Tracking dashboard. Run it in about 90 days: assess and shortlist in weeks 1 to 2, train in weeks 3 to 8, certify in weeks 9 to 10, then review risk, ROI and the dashboard every month.','overview module seven parts tools start begin plan 90 days programme program how it works','#overview');
+PARTS.forEach((p,i)=>kb(`Part ${i+1}: ${p[1]}`,`${p[1]}: ${p[2]}`,p[0]+' '+p[1]+' part '+(i+1),'#'+p[0]));
+kb('Maturity levels',`Maturity is scored 1 to 5 across six dimensions: ${DIMS.map(d=>d.name).join(', ')}. The levels are 1 ${LEVELS[0]}, 2 ${LEVELS[1]}, 3 ${LEVELS[2]}, 4 ${LEVELS[3]} and 5 ${LEVELS[4]}. The overall score is the average of the dimensions, and the roadmap targets the three widest gaps to your target level.`,'maturity level levels score scale exploring experimenting operationalising scaling transforming radar target dimensions','#maturity');
+DIMS.forEach(d=>kb(`Maturity: ${d.name}`,`${d.name} is scored on three statements: ${d.qs.map(q=>q[1]).join('; ')}. A 1 means "${d.qs[0][2]}" and a 5 means "${d.qs[0][3]}". Typical first actions: ${ROAD[d.id][0].slice(0,2).join('; ')}.`,d.name+' maturity dimension','#maturity'));
+kb('Roadmap','The 90-day roadmap takes your three dimensions with the widest gap to your target level and lists actions for the first 30 days, days 31 to 60 and days 61 to 90. Low scores get foundation actions; mid scores get scaling actions.','roadmap 90 day plan actions gaps next steps','#maturity');
+kb('Three gates','Every use case passes three gates: is the data ready, is there a named owner who will drive it, and can one team pilot it in 30 days with tools you can buy. All three yes means Go; any no means Wait, with the blocker shown. Ownership is the real gate: a quick win with no owner dies in 90 days.','gate gates go wait data owner pilot 30 days blocker use case','#usecases');
+kb('Use case ranking','Ideas are ranked by expected yearly value, which is value times chance of success, with months to first result as the tiebreaker. Value is team hours a week times the share AI saves (assume 30 to 50%, not 100%) times 46 working weeks times the hourly cost, plus revenue gain, minus tool cost. The chance starts at 85% and drops when data is not ready (x0.6), there is no owner (x0.5), the pilot needs over 30 days (x0.8), the tier is high risk (x0.8) or the build is custom (x0.85).','rank ranking value expected probability chance tiebreak score formula calculate prioritise priority','#usecases');
+kb('Value vs feasibility matrix','The matrix puts value up the side and feasibility along the bottom. Quick wins sit top right, big bets top left, fill-ins bottom right and park bottom left. Dot size shows expected yearly value; blue dots are Go, orange are Wait.','matrix quadrant quick wins big bets fill-ins park feasibility scatter','#usecases');
+kb('Reuse across teams','When the same pattern, such as ticket triage, appears in two business units, one team proves it and the others copy the setup and share one vendor contract. That is usually the highest-leverage move.','reuse replay replays copy teams units pattern share vendor','#usecases');
+Object.values(PATTERNS).forEach(p=>p[0]!=='Other'&&kb(`Pattern: ${p[0]}`,`${p[0]} is a common first use case. A good first step: ${p[1]}.`,p[0]+' pattern use case idea example','#usecases'));
+kb('Training tiers','The AI Associate path has eight modules: '+MODS.map((m,i)=>(i+1)+' '+m.t).join(', ')+'. Training has three tiers. Foundation is for all staff, about 2 hours, modules 1, 3 and 4. AI Associate is for practitioners, about 10 hours: all eight modules, the exam and one real use case. AI Champion is one per team: Associate plus a delivered pilot, a team session and monthly use case reviews.','training tiers foundation associate champion path levels hours who modules eight number list','#training');
+MODS.forEach((m,i)=>kb(`Module ${i+1}: ${m.t}`,`${m.t} (about ${m.min} minutes). You will be able to: ${m.goals.join('; ').toLowerCase()}. ${cstrip(m.html).split('. ').slice(0,2).join('. ')}.`,m.t+' module '+(i+1),'#training'));
+Object.entries(QUIZ).forEach(([mid,qs])=>{const m=MODS.find(x=>x.id===mid);qs.forEach(q=>kb(`Quiz in ${m.t}`,`${q[0]} ${q[1][q[2]]}. ${q[3]}`,'','#training'))});
+kb('Module completion','Each module ends with three questions. Two right answers complete the module, and you can retry the quiz.','complete module pass quiz retry progress','#training');
+kb('Certification rules','The exam has 20 questions drawn at random from 30, with no time limit and an 80% pass mark. The certificate also needs all eight modules complete and one use case of your own in the use case model. Then enter your name and download the certificate as a PNG. The credential number is made in your browser; record it in your company\'s training register.','certificate certification exam pass mark 80 requirements download png credential number retake','#certify');
+BANK.forEach(q=>kb('Exam topic',`${q[0]} ${q[1][q[2]]}. ${q[3]}`,'','#certify'));
+kb('EU AI Act tiers','The risk model screens each AI system into an EU AI Act tier. Unacceptable: prohibited practices such as social scoring or emotion recognition at work, so do not build it. High risk: hiring, education, credit, essential services, biometrics, critical infrastructure, law enforcement, migration or justice; these need risk management, data governance, logging, human oversight, accuracy testing, documentation and registration. Limited risk: chatbots and generated content, which need transparency. Minimal risk: no specific duties. This is a screening guide, not legal advice.','eu ai act tier tiers high risk limited minimal prohibited unacceptable law legal','#risk');
+kb('Risk scoring','Each of nine risks gets likelihood and impact from 1 to 5. Every control you tick lowers likelihood by one step, down to 1. Residual score is likelihood after controls times impact: 15 or more is critical, 10 to 14 serious, 5 to 9 moderate, under 5 low. Sign-off grows with the highest score.','risk score likelihood impact residual heatmap control controls sign off critical serious moderate','#risk');
+RISKS.forEach(r=>kb(`Risk: ${r[1]}`,`${r[1]} controls: ${r[2].map(c=>c[0]+' ('+NL[c[1]]+')').join('; ')}.`,r[1]+' risk','#risk'));
+kb('NIST AI RMF','The NIST AI Risk Management Framework has four functions: Govern (policy, ownership, contracts), Map (context and data), Measure (testing and monitoring) and Manage (controls in operation). The risk model shows how many controls you have in place under each.','nist rmf framework govern map measure manage','#risk');
+kb('ROI calculation','Monthly benefit is people times adoption times ramp-up times hours saved a week times weeks per month times hourly cost, plus other yearly gain. Costs are training per person and one-off platform costs at the start, then licences for everyone and running costs each month. You get payback month, three-year ROI, net present value at your discount rate and net value after year one.','roi return investment calculate formula payback npv net present value cost benefit licence adoption','#roi');
+kb('ROI scenarios','Conservative assumes 40% adoption, 1.5 hours saved a week and 9 months to ramp up. Base assumes 60%, 2.5 hours and 6 months. Ambitious assumes 75%, 4 hours and 4 months. The sensitivity chart moves each input 20% down and up; the widest bar is the assumption to test first.','scenario conservative base ambitious sensitivity tornado assumption','#roi');
+kb('Dashboard data','The dashboard tracks enrolment, completion, certification, average quiz score, weekly AI users and the maturity index by department, with a department and period filter. To load your own data, use one row per department per month with the columns month (YYYY-MM), department, headcount, enrolled, completed, certified, avg_score, active_users and maturity, then paste or choose the CSV under Load your own data.','dashboard track tracking data csv upload load columns department kpi enrolment completion','#dashboard');
+kb('Your data','Everything you enter stays in your own browser and nothing is sent to AI Academia. The one exception is a question you choose to send to the AI tutor in this chat, which goes to an outside AI service. Use Clear everything on the overview to remove it, or Restore the examples to bring the sample company back.','privacy data stored saved browser clear reset restore delete','#overview');
+
+const STOP=new Set('the a an and or of to in on for is are be with what which how do does i my me can you your it this that about when should vs versus between difference tell explain please much many'.split(' '));
+const CSYN={roi:'roi',returns:'return',certificate:'certificate',certified:'certificate',certification:'certificate',cert:'certificate',risks:'risk',risky:'risk',tiers:'tier',gates:'gate',cases:'case',usecase:'use',modules:'module',quizzes:'quiz',level:'level',levels:'level',csv:'csv',upload:'load',import:'load',privacy:'data',hallucinations:'hallucination',agents:'agent',prompts:'prompt',prompting:'prompt',biased:'bias'};
+const ctoks=s=>s.toLowerCase().replace(/[^a-z0-9% ]+/g,' ').split(/\s+/).filter(w=>w.length>1&&!STOP.has(w)).map(w=>CSYN[w]||(w.length>4?w.replace(/ies$/,'y').replace(/(ing|ed|s)$/,''):w));
+const KT=KB.map(k=>new Set(ctoks(k[0]+' '+k[1]+' '+k[2]))),KK=KB.map(k=>new Set(ctoks(k[0]+' '+k[2])));
+const DF={};KT.forEach(s=>s.forEach(w=>DF[w]=(DF[w]||0)+1));
+const findKB=q=>{const qt=[...new Set(ctoks(q))];let best=-1,bs=0;KT.forEach((s,i)=>{let v=0;qt.forEach(w=>{if(s.has(w))v+=Math.log(1+KB.length/DF[w])*(KK[i].has(w)?2:1)});v=v/Math.sqrt(1+s.size/40);if(v>bs){bs=v;best=i}});return bs>=1.2?KB[best]:null};
+const clog=$('clog'),cpanel=$('cpanel'),cbtn=$('cbtn'),cq=$('cq');
+const AI_OK=/(^|\.)ai-university\.co\.in$/.test(location.hostname);
+const csay=(who,text,src,acts)=>{const m=document.createElement('div');m.className='msg '+who;m.textContent=text;
+ if(src){const s=document.createElement('span');s.className='src';const a=document.createElement('a');a.href=src[1];a.textContent='Open: '+src[0];a.addEventListener('click',()=>{if(matchMedia('(max-width:820px)').matches)ctoggle(false)});s.appendChild(a);m.appendChild(s)}
+ if(acts&&acts.length){const w=document.createElement('div');w.className='acts';acts.forEach(([l,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.addEventListener('click',()=>fn(b,w));w.appendChild(b)});m.appendChild(w)}
+ clog.appendChild(m);clog.scrollTop=clog.scrollHeight;return m};
+const AISYS='You are the coach for the AI Literacy Module on AI Academia, a programme any company can run, designed by Pawan Maheshwari. Its seven parts: 1 AI maturity assessment (six dimensions scored 1-5: strategy and leadership, data foundations, technology and tools, people and literacy, governance and risk, value delivery; levels Exploring, Experimenting, Operationalising, Scaling, Transforming; 90-day roadmap), 2 use case selection (three gates: data ready, named owner, pilot in 30 days; rank by value x chance of success; value vs feasibility matrix), 3 AI Associate training (eight modules: how generative AI works, prompting, data privacy and safe use, hallucinations and checking, responsible AI and bias, finding use cases, agents and automation, measuring value), 4 certification (20 of 30 questions, 80% pass, plus all modules and one own use case), 5 risk assessment (EU AI Act tiers, nine risks by likelihood and impact, controls mapped to NIST AI RMF Govern Map Measure Manage), 6 ROI calculator (payback, 3-year ROI, NPV, sensitivity), 7 tracking dashboard (enrolment, completion, certification, weekly AI use, maturity). Answer in plain English in under 120 words. Do not give legal advice; say to check the current law.';
+const askAI=async q=>{const th=csay('b','Asking the AI tutor…');
+ try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
+  const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({model:'openai',messages:[{role:'system',content:AISYS},{role:'user',content:q}]})});clearTimeout(to);
+  if(!r.ok)throw 0;const d=await r.json();const t=(d?.choices?.[0]?.message?.content||'').trim();if(!t)throw 0;
+  th.textContent=t;const s=document.createElement('span');s.className='src';s.textContent='AI tutor answer from an outside AI service: it can be wrong, so check it against the module.';th.appendChild(s)}
+ catch(e){th.textContent='The AI tutor isn\'t reachable right now. Try rewording, or tap a suggestion below.'}
+ clog.scrollTop=clog.scrollHeight};
+const cquiz=()=>{const i=Math.floor(Math.random()*BANK.length),q=BANK[i],ord=shuffle([...q[1].keys()]);
+ csay('b',`Practice question: ${q[0]}`,null,ord.map(j=>[q[1][j],(b,w)=>{if(w.dataset.done)return;w.dataset.done=1;
+  [...w.children].forEach((x,k)=>{if(ord[k]===q[2])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  csay('b',`${j===q[2]?'Correct.':'Not this time.'} ${q[3]}`,['Certification','#certify'],[['Another question',()=>{csay('u','Quiz me');cquiz()}]])}]))};
+const canswer=q=>{
+ if(/\b(quiz|test me|question me|practice question|ask me)\b/i.test(q)){cquiz();return}
+ if(/^(hi|hello|hey|namaste|thanks|thank you)\b/i.test(q.trim())){csay('b','Happy to help. Ask me about any part of the module, or say "quiz me".');return}
+ if(/\b(where|which part|what part)\b.*\b(i am|am i|my score|my result|stand)\b/i.test(q)){const st=partStatus();csay('b',`Here is where you are: maturity ${st.maturity}, use cases ${st.usecases}, training ${st.training}, certification ${st.certify}, risk ${st.risk}, ROI ${st.roi}, dashboard ${st.dashboard}.`,['Overview','#overview']);return}
+ if(/how many (modules|lessons)/i.test(q)){const k=KB.find(x=>x[0]==='Training tiers');csay('b',k[1],[k[0],k[3]]);return}
+ if(/how many (parts|tools)/i.test(q)){csay('b',KB[0][1],[KB[0][0],KB[0][3]]);return}
+ const k=findKB(q);
+ if(k)csay('b',k[1],[k[0],k[3]],AI_OK?[['Ask the AI tutor for more',()=>askAI(q)]]:[]);
+ else csay('b','I couldn\'t find that in this module. Try other words or tap a suggestion.'+(AI_OK?' You can also ask the AI tutor.':''),null,AI_OK?[['Ask the AI tutor',()=>askAI(q)]]:[]);
+};
+const CCHIPS=['Quiz me','Where do I start?','How are use cases ranked?','What are the three gates?','What does high risk mean?','How is ROI worked out?','How do I get certified?','Where am I up to?'];
+$('cchips').innerHTML=CCHIPS.map(c=>`<button type="button">${c}</button>`).join('');
+$('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent;csay('u',t);
+ if(t==='Where do I start?'){csay('b','Start with Part 1, the maturity assessment, to see where your company stands. Then shortlist use cases with the three gates, and enrol people in the training path.',['Maturity','#maturity']);return}
+ if(t==='Where am I up to?'){canswer('where am i my score');return}
+ canswer(t==='What does high risk mean?'?'eu ai act tier high risk':t)});
+$('cform').addEventListener('submit',e=>{e.preventDefault();const q=cq.value.trim();if(!q)return;cq.value='';csay('u',q);canswer(q)});
+let cgreeted=false;
+const ctoggle=open=>{cpanel.classList.toggle('open',open);document.body.classList.toggle('chat-open',open);cbtn.setAttribute('aria-expanded',open);$('cbtnTxt').textContent=open?'Close':'Ask the coach';
+ if(open&&!cgreeted){cgreeted=true;csay('b','Hi, I\'m the module coach. Ask me about any of the seven parts, how the scores work, or say "quiz me" for a practice exam question.')}
+ if(open&&!matchMedia('(pointer:coarse)').matches)cq.focus()};
+cbtn.addEventListener('click',()=>ctoggle(!cpanel.classList.contains('open')));
+$('cclose').addEventListener('click',()=>ctoggle(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cpanel.classList.contains('open'))ctoggle(false)});
 
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
