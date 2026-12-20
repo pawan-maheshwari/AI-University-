@@ -18,6 +18,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `AI Spark Quest Teachers.html` | 177 KB | 3063 | 1 |
 | `forecast-lab.html` | 165 KB | 3054 |  |
 | `communicating-with-impact-course.html` | 156 KB | 1848 |  |
+| `ai-literacy-module.html` | 155 KB | 1553 | 1 |
 | `horizon-strategy-simulator.html` | 149 KB | 2893 |  |
 | `ai-library.html` | 142 KB | 1307 | 2 |
 | `sap-migration-studio.html` | 138 KB | 1001 |  |
@@ -401,6 +402,60 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L1615 data `SUMMARY`
 - L1727 data `DIMS`
 - functions (40): esc@466, words@467, shuffle@468, draw@500, draw@548, draw@588, box@591, draw@644, draw@691, draw@720, draw@758, px@796, quad@797, draw@804, pos@825, upd@852, draw@872, render@922, band@968, down@1005, up@1006, upd@1027, upd@1054, upd@1082, labMarker@1468, paintLabs@1471, renderModules@1483, T@1522, MONO@1524, BX@1525, DOWN@1526, panel@1528, summarySVG@1609, renderCourseMap@1684, initToTop@1714, upd@1723, pt@1761, scores@1762, renderRadar@1769, paintMods@1807
+### `ai-literacy-module.html`
+- L13 style
+- L309 script
+- L318 h2 `AI Literacy Module`
+- L332 section `v-overview`
+- L333 h2 `Run it in about 90 days`
+- L353 section `v-maturity`
+- L354 h2 `Where does your company stand with AI?`
+- L367 h2 `90-day roadmap for your three widest gaps`
+- L373 section `v-usecases`
+- L374 h2 `Which AI use cases should go first?`
+- L389 h2 `Ranked shortlist`
+- L411 section `v-training`
+- L412 h2 `AI Associate training programme`
+- L427 section `v-certify`
+- L428 h2 `AI Associate certification`
+- L447 section `v-risk`
+- L448 h2 `AI risk assessment model`
+- L478 section `v-roi`
+- L479 h2 `AI literacy ROI calculator`
+- L492 section `v-dashboard`
+- L493 h2 `Literacy programme tracker`
+- L528 script
+- L533 data `SVGNS`
+- L534 data `KEY`
+- L648 data `VIEWS`
+- L663 data `LEVELS`
+- L664 data `DIMS`
+- L690 data `ROAD`
+- L710 data `SAMPLE_MAT`
+- L774 data `PATTERNS`
+- L786 data `SAMPLE_UC`
+- L880 data `MODS`
+- L959 data `QUIZ`
+- L1005 h2 `${m.t}`
+- L1022 data `BANK`
+- L1054 data `PASS`
+- L1136 data `SCREEN`
+- L1141 data `RISKS`
+- L1152 data `NIST`
+- L1164 data `STAT`
+- L1221 data `ROI_IN`
+- L1234 data `ROI_P`
+- L1239 data `ROI_DEF`
+- L1283 data `DB_COLS`
+- L1284 data `SERIES`
+- L1366 data `PARTS`
+- L1421 data `VNAMES`
+- L1499 data `STOP`
+- L1500 data `CSYN`
+- L1506 data `AI_OK`
+- L1511 data `AISYS`
+- L1533 data `CCHIPS`
+- functions (97): $@530, esc@531, clamp@532, cssv@537, money@539, pct@548, save@550, changed@554, showTip@558, hideTip@567, bindTip@568, svgEl@574, svgText@580, clearSvg@583, niceMax@588, lineChart@595, X@601, Y@602, at@627, ask@643, route@650, matDims@712, matOverall@718, lvlOf@722, buildMat@724, drawRadar@755, P@759, ucCalc@799, ucRanked@811, buildUc@814, g@817, ucResetForm@833, drawMatrix@855, vs@858, X@859, draw@888, draw@900, draw@910, draw@936, da@949, buildTr@986, perm@1000, drawMods@1010, drawQuiz@1015, shuffle@1056, fnv@1057, buildCert@1059, certReqs@1077, drawReqs@1090, drawExam@1093, drawCert@1102, sampleRisk@1154, tierOf@1156, has@1157, residual@1163, lvlScore@1165, statusHtml@1166, curSys@1168, buildRisk@1169, grp@1184, drawRiskRows@1188, seg@1191, drawRiskOut@1194, cellCol@1201, roiRun@1241, buildRoi@1252, drawRoi@1261, X@1274, sampleDb@1285, parseCsv@1293, split@1295, toCsv@1302, dbRows@1303, monthName@1304, buildDb@1306, load@1309, agg@1327, d@1331, partStatus@1375, renderRing@1392, P@1399, go@1414, buildVnav@1422, defaults@1429, getDl@1439, refresh@1441, start@1445, onScrollTop@1466, cstrip@1471, kb@1473, ctoks@1501, findKB@1504, csay@1507, askAI@1512, cquiz@1519, canswer@1523, ctoggle@1541
 ### `horizon-strategy-simulator.html`
 - L10 style
 - L439 h2 `Configure Your Simulation`
