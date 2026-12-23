@@ -9,7 +9,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | File | Size | Lines | Long lines |
 |---|---|---|---|
 | `thinking-shelf.html` | 3.2 MB | 416 | 13 |
-| `index.html` | 2.1 MB | 9796 | 85 |
+| `index.html` | 2.1 MB | 9803 | 85 |
 | `index_university.html` | 1.1 MB | 5758 | 38 |
 | `seven-lanterns.html` | 949 KB | 214 | 9 |
 | `kidswear-planner.html` | 449 KB | 680 | 1 |
@@ -154,59 +154,59 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L1933 data `RS_BLOCK_TABLE`
 - L2971 script
 - L2977 data `IMG`
-- L2995 data `ZONES`
-- L3016 data `COURSES`
-- L3043 data `EXCLUSIVE`
-- L3084 data `EXCLUSIVE_READING`
-- L3101 data `BLOGS`
-- L3112 data `TOOLS`
-- L3152 data `PAPERS`
-- L3164 data `POLICY`
-- L3174 data `TEAM`
-- L3179 data `CURRICULUM`
-- L5416 data `CBSE_KIDS_MODULES`
-- L5417 data `CBSE_TEENS_MODULES`
-- L5421 data `VIDS`
-- L5471 data `AIU_COUNT_URL`
-- L5472 data `AIU_COUNT_BASE`
-- L5504 data `QUIZBANK`
-- L5868 data `QUIZ_PER_LESSON`
-- L5888 data `EXAMBANK`
-- L5996 data `EXAMBANK_2`
-- L6188 data `CONTENT_REVIEWED`
-- L6190 data `ASSESS_KEY`
-- L6191 data `ASSESS_QUESTIONS`
-- L6192 data `ASSESS_PASS`
-- L6193 data `ASSESS_MINUTES`
-- L6194 data `ASSESS_ATTEMPTS`
-- L6195 data `ASSESS_RESIT_DAYS`
-- L6403 data `OB_BASE`
-- L6406 data `OB_CRC_TABLE`
-- L6595 data `GOLDC`
-- L7445 data `AIU_SPEAKING`
-- L7495 data `CBSE_PAL`
-- L8038 data `GOLDC`
-- L8039 data `CRIM`
-- L8256 data `KIDS_GAMES`
-- L8279 data `GAME_FILE`
-- L8588 data `AIU_PROGRESS_KEY`
-- L8589 data `AIU_CACHED_USER`
-- L8649 data `AIU_CERT_KEY`
-- L8652 data `AIU_VERIFY_BASE`
-- L8656 data `AIU_SUPABASE_URL`
-- L8657 data `AIU_SUPABASE_ANON_KEY`
-- L8658 data `CERT_FEE_INR`
-- L8713 data `RAZORPAY_SCRIPT`
-- L8720 data `AIU_PAYMENTS_LIVE`
-- L8996 data `PROGRAMS`
-- L9013 data `PROGRAM_COUNTRIES`
-- L9020 data `REGIONS`
-- L9032 data `WORLD_PATH`
-- L9205 data `EXAMPLES`
-- L9549 data `SECTIONS`
-- L9633 data `SECTIONS`
-- L9767 script
-- functions (182): init@144, detectPageName@305, addMsg@318, answer@322, navigate@332, ask@336, buildChips@366, openChat@373, closeChat@378, M@403, D@407, mb@439, oe@455, oj@462, y@502, Df@562, Id@590, Td@636, qrPolynomial@1862, toUTF8Array@2934, totalLessonCount@5380, totalLabCount@5386, fetchVisitorCount@5473, VisitorCounter@5486, shuffle@5863, lessonQuestionPool@5869, localQuiz@6128, QuizView@6142, gen@6145, getAssessments@6197, recordAttempt@6201, assessmentState@6218, assessmentPassed@6238, buildAssessment@6242, fmtClock@6260, AssessmentView@6266, finish@6280, obCrc32@6415, bakeOpenBadge@6426, readOpenBadge@6485, obAssertionUrl@6508, buildOpenBadge@6518, CertModal@6543, qrDataUrl@6574, drawSeal@6594, loadImg@6641, knockoutWhite@6649, buildCanvas@6663, buildOpenBadgeForZone@6757, downloadPNG@6788, downloadPDF@6796, asciiToBytes@6800, renderMarkdown@6975, inline@6980, LabFrame@7040, FlashcardLab@7048, SortLab@7067, place@7070, TrainLab@7114, loss@7119, px@7141, py@7142, TokensLab@7177, sample@7184, ScenarioLab@7215, WeighLab@7257, valueOf@7265, set@7279, WriteLab@7329, review@7337, downloadTakeaway@7396, TakeawayCard@7409, ToolCard@7428, speechAvailable@7446, stripMarkdown@7449, ReadAloud@7462, stop@7465, start@7466, cbseShape@7501, cbseHintBar@7527, PatternLab@7539, StepsLab@7587, add@7591, drop@7593, GridLab@7643, isWall@7648, cbseMini@7729, SpatialLab@7739, ChartLab@7779, bars@7786, line@7799, pie@7814, PredictLab@7871, plot@7877, LabView@7936, LessonView@7956, goTab@7963, zoneBadgeSVG@8037, clampHex@8040, shade@8041, escapeXml@8106, laurel@8107, bez@8114, dbez@8115, ZoneBadge@8135, svgToDataUrl@8142, downloadPNG@8143, shareNative@8163, shareTo@8168, BadgeModal@8193, downloadPNG@8202, shareTo@8222, LearnScreen@8264, toggle@8283, CurriculumPage@8480, WeeklyUpdates@8493, ResearchPage@8531, PolicyPage@8547, AboutPage@8561, getUser@8591, clearUser@8596, getProgress@8600, saveProgress@8603, markLessonComplete@8623, zoneCompletedCount@8630, zoneLessonTotal@8635, getCertLicences@8659, hasCertLicence@8662, certLicenceCode@8667, recordCertLicence@8671, syncCertLicences@8684, certPaymentsEnabled@8722, loadRazorpay@8726, fnUrl@8736, startCertCheckout@8738, done@8750, isZoneComplete@8825, AuthModal@8831, ready@8843, friendly@8847, submit@8855, resetPw@8881, onKey@8890, AIShortsFrame@8940, attachVideo@8946, EvolutionMap@9015, EvolutionPage@9084, analysePrompt@9126, add@9131, buildImprovedPrompt@9176, PracticeLabPage@9194, callLLM@9211, run@9230, askAiToImprove@9237, useImproved@9245, ExclusiveBand@9348, open@9350, card@9351, BlogBand@9381, card@9384, SkillsRail@9409, half@9422, wrap@9423, step@9431, hold@9448, release@9449, open@9451, card@9452, Home@9480, go@9484, TermsPage@9547, PrivacyPage@9631, AIUCopyright@9690, ToolsPage@9698, open@9699, PageShell@9721, App@9732, enter@9744, login@9745, logout@9746, toSiteUser@9771, apply@9781
+- L2996 data `ZONES`
+- L3017 data `COURSES`
+- L3044 data `EXCLUSIVE`
+- L3085 data `EXCLUSIVE_READING`
+- L3102 data `BLOGS`
+- L3119 data `TOOLS`
+- L3159 data `PAPERS`
+- L3171 data `POLICY`
+- L3181 data `TEAM`
+- L3186 data `CURRICULUM`
+- L5423 data `CBSE_KIDS_MODULES`
+- L5424 data `CBSE_TEENS_MODULES`
+- L5428 data `VIDS`
+- L5478 data `AIU_COUNT_URL`
+- L5479 data `AIU_COUNT_BASE`
+- L5511 data `QUIZBANK`
+- L5875 data `QUIZ_PER_LESSON`
+- L5895 data `EXAMBANK`
+- L6003 data `EXAMBANK_2`
+- L6195 data `CONTENT_REVIEWED`
+- L6197 data `ASSESS_KEY`
+- L6198 data `ASSESS_QUESTIONS`
+- L6199 data `ASSESS_PASS`
+- L6200 data `ASSESS_MINUTES`
+- L6201 data `ASSESS_ATTEMPTS`
+- L6202 data `ASSESS_RESIT_DAYS`
+- L6410 data `OB_BASE`
+- L6413 data `OB_CRC_TABLE`
+- L6602 data `GOLDC`
+- L7452 data `AIU_SPEAKING`
+- L7502 data `CBSE_PAL`
+- L8045 data `GOLDC`
+- L8046 data `CRIM`
+- L8263 data `KIDS_GAMES`
+- L8286 data `GAME_FILE`
+- L8595 data `AIU_PROGRESS_KEY`
+- L8596 data `AIU_CACHED_USER`
+- L8656 data `AIU_CERT_KEY`
+- L8659 data `AIU_VERIFY_BASE`
+- L8663 data `AIU_SUPABASE_URL`
+- L8664 data `AIU_SUPABASE_ANON_KEY`
+- L8665 data `CERT_FEE_INR`
+- L8720 data `RAZORPAY_SCRIPT`
+- L8727 data `AIU_PAYMENTS_LIVE`
+- L9003 data `PROGRAMS`
+- L9020 data `PROGRAM_COUNTRIES`
+- L9027 data `REGIONS`
+- L9039 data `WORLD_PATH`
+- L9212 data `EXAMPLES`
+- L9556 data `SECTIONS`
+- L9640 data `SECTIONS`
+- L9774 script
+- functions (182): init@144, detectPageName@305, addMsg@318, answer@322, navigate@332, ask@336, buildChips@366, openChat@373, closeChat@378, M@403, D@407, mb@439, oe@455, oj@462, y@502, Df@562, Id@590, Td@636, qrPolynomial@1862, toUTF8Array@2934, totalLessonCount@5387, totalLabCount@5393, fetchVisitorCount@5480, VisitorCounter@5493, shuffle@5870, lessonQuestionPool@5876, localQuiz@6135, QuizView@6149, gen@6152, getAssessments@6204, recordAttempt@6208, assessmentState@6225, assessmentPassed@6245, buildAssessment@6249, fmtClock@6267, AssessmentView@6273, finish@6287, obCrc32@6422, bakeOpenBadge@6433, readOpenBadge@6492, obAssertionUrl@6515, buildOpenBadge@6525, CertModal@6550, qrDataUrl@6581, drawSeal@6601, loadImg@6648, knockoutWhite@6656, buildCanvas@6670, buildOpenBadgeForZone@6764, downloadPNG@6795, downloadPDF@6803, asciiToBytes@6807, renderMarkdown@6982, inline@6987, LabFrame@7047, FlashcardLab@7055, SortLab@7074, place@7077, TrainLab@7121, loss@7126, px@7148, py@7149, TokensLab@7184, sample@7191, ScenarioLab@7222, WeighLab@7264, valueOf@7272, set@7286, WriteLab@7336, review@7344, downloadTakeaway@7403, TakeawayCard@7416, ToolCard@7435, speechAvailable@7453, stripMarkdown@7456, ReadAloud@7469, stop@7472, start@7473, cbseShape@7508, cbseHintBar@7534, PatternLab@7546, StepsLab@7594, add@7598, drop@7600, GridLab@7650, isWall@7655, cbseMini@7736, SpatialLab@7746, ChartLab@7786, bars@7793, line@7806, pie@7821, PredictLab@7878, plot@7884, LabView@7943, LessonView@7963, goTab@7970, zoneBadgeSVG@8044, clampHex@8047, shade@8048, escapeXml@8113, laurel@8114, bez@8121, dbez@8122, ZoneBadge@8142, svgToDataUrl@8149, downloadPNG@8150, shareNative@8170, shareTo@8175, BadgeModal@8200, downloadPNG@8209, shareTo@8229, LearnScreen@8271, toggle@8290, CurriculumPage@8487, WeeklyUpdates@8500, ResearchPage@8538, PolicyPage@8554, AboutPage@8568, getUser@8598, clearUser@8603, getProgress@8607, saveProgress@8610, markLessonComplete@8630, zoneCompletedCount@8637, zoneLessonTotal@8642, getCertLicences@8666, hasCertLicence@8669, certLicenceCode@8674, recordCertLicence@8678, syncCertLicences@8691, certPaymentsEnabled@8729, loadRazorpay@8733, fnUrl@8743, startCertCheckout@8745, done@8757, isZoneComplete@8832, AuthModal@8838, ready@8850, friendly@8854, submit@8862, resetPw@8888, onKey@8897, AIShortsFrame@8947, attachVideo@8953, EvolutionMap@9022, EvolutionPage@9091, analysePrompt@9133, add@9138, buildImprovedPrompt@9183, PracticeLabPage@9201, callLLM@9218, run@9237, askAiToImprove@9244, useImproved@9252, ExclusiveBand@9355, open@9357, card@9358, BlogBand@9388, card@9391, SkillsRail@9416, half@9429, wrap@9430, step@9438, hold@9455, release@9456, open@9458, card@9459, Home@9487, go@9491, TermsPage@9554, PrivacyPage@9638, AIUCopyright@9697, ToolsPage@9705, open@9706, PageShell@9728, App@9739, enter@9751, login@9752, logout@9753, toSiteUser@9778, apply@9788
 ### `index_university.html`
 - L9 style
 - L100 script
