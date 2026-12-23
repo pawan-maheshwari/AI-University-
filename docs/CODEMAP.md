@@ -32,6 +32,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `elder-companion.html` | 93 KB | 2051 |  |
 | `steer-framework.html` | 92 KB | 1243 |  |
 | `pm-prompt-library-v2.html` | 91 KB | 1951 |  |
+| `blogs/ai-innovation-paradox.html` | 76 KB | 822 |  |
 | `quest-lab.html` | 76 KB | 871 |  |
 | `ai-business-flight-simulator.html` | 73 KB | 1284 |  |
 | `catalyst-canvas.html` | 66 KB | 917 |  |
@@ -823,6 +824,53 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L1675 data `PERSONAS`
 - L1719 data `ROI_DATA`
 - functions (10): renderPrompts@1740, toggleCard@1795, copyPrompt@1803, renderPersonas@1817, jumpToPrompt@1841, renderROI@1861, animateBars@1887, switchTab@1894, filterAndRender@1918, countUp@1932
+### `blogs/ai-innovation-paradox.html`
+- L18 style
+- L274 section `top`
+- L278 h2 `The AI Innovation`
+- L298 section `story`
+- L301 h2 `Three rivals. One prompt. The same idea.`
+- L313 section `check`
+- L316 h2 `Does this sound like your company?`
+- L330 section `stages`
+- L333 h2 `AI speeds up the work. People become the bottleneck.`
+- L342 section `compression`
+- L345 h2 `More ideas. Fewer breakthroughs.`
+- L368 section `converge`
+- L371 h2 `Ask the same model, get the same market.`
+- L390 section `trap`
+- L406 section `game`
+- L409 h2 `The AI prisoner&rsquo;s dilemma`
+- L432 section `signal`
+- L435 h2 `When every pitch sounds like a winner, nobody can pick one.`
+- L447 section `stop`
+- L450 h2 `So should we just stop using AI?`
+- L468 section `rules`
+- L471 h2 `Five rules to escape the trap`
+- L481 section `map`
+- L484 h2 `Find yourself on the map`
+- L499 section `questions`
+- L502 h2 `Ten questions for your next leadership meeting`
+- L511 section `ending`
+- L514 h2 `Company C breaks away.`
+- L534 section `brief`
+- L537 h2 `Flip through all 18 pages`
+- L541 div# `page`
+- L555 section `sources`
+- L558 h2 `Where this comes from`
+- L583 script
+- L608 data `STAGES`
+- L620 data `LINE`
+- L661 data `CEN`
+- L662 data `FIRMS`
+- L692 data `CELLTXT`
+- L696 data `STEPTXT`
+- L736 data `QUAD`
+- L787 data `STOP`
+- L792 data `AI_OK`
+- L797 data `AISYS`
+- L807 data `CHIPS`
+- functions (34): el@589, txt@590, fmt@591, onScroll@595, updChk@602, setStage@615, pdf@621, tail@622, sx@625, drawCmp@627, sy@632, path@636, area@637, gauss@660, ease@670, drawCv@671, spread@678, mark@697, drawSg@704, X@706, animSg@715, setPol@717, drawMap@741, updQ@750, flash@753, copyText@754, src@760, go@762, toks@788, findKB@790, say@793, askAI@798, answer@802, toggle@812
 ### `quest-lab.html`
 - L13 style
 - L216 h2 `Discernment,`
