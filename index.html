@@ -269,6 +269,7 @@ em{font-style:italic}
     {k:["sap","s/4hana","s4hana","s/4","ecc","sap migration","brownfield","greenfield","abap","custom code","business partner","cvi","interface mapping","idoc","bapi","cutover","meridian"],page:"tools",a:"The SAP S/4HANA Migration Studio (Meridian) is in Tools & Utilities. Assess ECC readiness and get a recommended approach, scan ABAP for simplification items with confidence scores, profile Business Partner data, upload Excel field or interface lists to generate the S/4HANA mapping with nearest equivalents, and plan the roadmap, risks and cutover. Co-created by PlanetAI LLP; it runs entirely in your browser."},
     {k:["forecast","forecasting","forecast lab","demand forecast","sales forecast","predict sales","train test split","validation","wape","accuracy","kidswear"],page:"tools",a:"Forecast Lab is in Tools & Utilities. Upload a CSV of sales history; it splits the data by time into training, validation and test periods, compares five methods (seasonal naive baseline, moving average, Holt-Winters, gradient-boosted machine learning and an ensemble), forecasts ahead with a tested range, and gives a 0-100 confidence score with every check shown. You can later upload actuals to monitor drift. It runs entirely in your browser, and includes a Kidswear retail case study."},
     {k:["seven lanterns","harvard shelf","iliad","odyssey","aeneid","sappho","kafka","the trial","souls of black folk","du bois","kugel"],page:"home",a:"Seven Lanterns is an illustrated flipbook in the Exclusive reading section of the home page. It retells seven books from a Harvard humanities shelf (The Iliad, The Odyssey, The Aeneid, If Not, Winter, The Trial, How to Read the Bible and The Souls of Black Folk) with core messages, key extracts and a telling in the manner of Shakespeare."},
+    {k:["blog","blogs","article","articles","innovation paradox","ai innovation paradox","paradox","prisoner's dilemma","mean compression","executive brief","de freitas","hbs paper"],page:"home",a:"The Blogs section on the home page, below the skills courses, holds essays and executive briefs. The first post is The AI Innovation Paradox by Pawan Maheshwari: when every company asks the same AI for its next big idea, products converge and margins shrink. It builds on Harvard Business School Working Paper 26-094 and has interactive charts, five rules to escape the trap, ten leadership questions and the 18-page PDF to download."},
     {k:["thinking shelf","exclusive reading","flipbook","what should i read","reading list","game theory book","how to lie with statistics"],page:"home",a:"The Thinking Shelf is an interactive flipbook in the Exclusive reading section of the home page. It covers six subjects worth a month each (game theory, cognitive biases, philosophy, why nations diverge, art history and statistics), with a reading plan, key takeaways, AI-era habits and a hands-on experiment for each."},
     {k:["four futures","futures","datacenter","data centre","private cloud","hybrid cloud","on-prem","infrastructure strategy"],page:"home",a:"Four Futures is an exclusive simulation in the Exclusive courses section. You take a client's datacenter five years forward four ways (refresh on-premises, vendor cloud, private cloud or hybrid), make decisions along the way, and compare what each future really costs across 600 simulated runs."},
     {k:["research","paper","library","weekly brief","latest papers"],page:"research",a:"The Research Library opens with this week's most-discussed AI papers, refreshed every Monday with a downloadable weekly brief, followed by the foundational papers such as 'Attention Is All You Need' and Constitutional AI."},
@@ -2987,6 +2988,7 @@ var IMG = {
   ailiteracy:"img/ai-literacy-module.svg",
   catalyst:"img/catalyst-canvas.svg",
   sapmigration:"img/sap-migration-studio.svg",
+  blogParadox:"blogs/ai-innovation-paradox-card.webp",
   logoHero:document.getElementById('i7').src, logoCert:document.getElementById('i8').src, logoFull:document.getElementById('i9').src
 };
 
@@ -3092,6 +3094,17 @@ var EXCLUSIVE_READING = [
    tag:"Homer, Virgil, Sappho, Kafka, Kugel and Du Bois \u2014 seven books with their core messages, key extracts and illustrated plates, each told again in the manner of Shakespeare.",
    points:["7 illustrated plates","Key extracts","Shakespearean retellings","19 pages"],
    cta:"Open Book"}
+];
+
+// ===== Blogs =====
+// Articles and executive briefs (newest first). Each post is its own page in blogs/.
+var BLOGS = [
+  {id:"paradox", img:"blogParadox", file:"blogs/ai-innovation-paradox.html",
+   label:"The AI Innovation Paradox",
+   meta:"Executive brief \u00B7 Pawan Maheshwari \u00B7 December 2026",
+   tag:"When every company asks the same machine for its next big idea, everyone gets the same answer. The economics and game theory of generative AI in innovation, building on Harvard Business School Working Paper 26-094.",
+   points:["Mean compression simulator","The AI prisoner\u2019s dilemma","Five rules to escape","Ten leadership questions","18-page PDF"],
+   cta:"Read the post"}
 ];
 
 // ===== Tools & Utilities =====
@@ -9363,6 +9376,31 @@ function ExclusiveBand(){
       h("div",{className:"exc-grid"}, EXCLUSIVE_READING.map(card))):null);
 }
 
+// ===== Blogs band =====
+// Same card language as the exclusive band; posts open on their own page.
+function BlogBand(){
+  React.useEffect(function(){ if(location.hash==="#blogs"){ var el=document.getElementById("blogs"); if(el) setTimeout(function(){el.scrollIntoView();},60); } },[]);
+  if(!BLOGS.length) return null;
+  function card(c){
+    return h("a",{key:c.id,href:c.file,className:"exc-card",style:{textDecoration:"none"}},
+      h("div",{className:"exc-art"},
+        h("img",{src:IMG[c.img],className:"zone-img",alt:"",loading:"lazy"}),
+        h("div",{className:"exc-badge"},"Blog")),
+      h("div",{style:{padding:"18px 20px 20px"}},
+        h("div",{style:{fontSize:11,color:GOLD,fontWeight:600,letterSpacing:1,textTransform:"uppercase",marginBottom:6}},c.meta),
+        h("div",{style:{fontFamily:"EB Garamond,serif",fontSize:22,fontWeight:700,color:INK,lineHeight:1.2,marginBottom:8}},c.label),
+        h("p",{style:{fontSize:13,color:SLATE,lineHeight:1.6,marginBottom:14}},c.tag),
+        h("ul",{className:"exc-points"}, c.points.map(function(p){ return h("li",{key:p},p); })),
+        h("div",{className:"exc-cta"},c.cta+" \u2192")));
+  }
+  return h("div",{id:"blogs",style:{maxWidth:1200,margin:"0 auto",padding:"8px 24px 48px",scrollMarginTop:16}},
+    h("div",{className:"exc-head"},
+      h("h2",{style:{fontFamily:"EB Garamond,serif",fontSize:26,color:INK2,marginBottom:6}},"Blogs"),
+      h("p",{style:{fontSize:14,color:SLATE,lineHeight:1.6,maxWidth:660,marginBottom:20}},
+        "Essays and executive briefs from AI Academia, each with interactive charts you can try and a PDF to keep.")),
+    h("div",{className:"exc-grid"}, BLOGS.map(card)));
+}
+
 // ===== Skills-course rail =====
 // Standalone skills courses sit outside the age zones, so they get their own
 // band under the track grid. The list repeats until it is wider than the
@@ -9442,8 +9480,8 @@ function SkillsRail(){
 function Home(props){
   var m=useState(false);var menuOpen=m[0],setMenu=m[1];
   var c=useState(false);var showCert=c[0],setShowCert=c[1];
-  var navItems=[["curriculum","Curriculum"],["exclusive","Exclusive"],["practice","Practice Lab"],["evolution","AI Evolution"],["research","Research"],["tools","Tools & Utilities"],["ai-library","AI Library"],["policy","Policy Lab"],["quest","QUEST Lab"],["about","About"],["terms","Terms"],["privacy","Privacy"]];
-  function go(p){setMenu(false);if(p==="quest"){window.location.href="quest-lab.html";return;}if(p==="ai-library"){window.open("ai-library.html","_blank","noopener");return;}if(p==="exclusive"){var ex=document.getElementById("exclusive-courses");if(ex){ex.scrollIntoView({behavior:"smooth"});return;}}props.onNav(p);}
+  var navItems=[["curriculum","Curriculum"],["exclusive","Exclusive"],["practice","Practice Lab"],["evolution","AI Evolution"],["research","Research"],["blogs","Blogs"],["tools","Tools & Utilities"],["ai-library","AI Library"],["policy","Policy Lab"],["quest","QUEST Lab"],["about","About"],["terms","Terms"],["privacy","Privacy"]];
+  function go(p){setMenu(false);if(p==="quest"){window.location.href="quest-lab.html";return;}if(p==="ai-library"){window.open("ai-library.html","_blank","noopener");return;}if(p==="exclusive"){var ex=document.getElementById("exclusive-courses");if(ex){ex.scrollIntoView({behavior:"smooth"});return;}}if(p==="blogs"){var bl=document.getElementById("blogs");if(bl){bl.scrollIntoView({behavior:"smooth"});return;}}props.onNav(p);}
   return h("div",{style:{minHeight:"100vh",background:IVORY}},
     showCert?h(CertModal,{zone:null,onClose:function(){setShowCert(false);}}):null,
     // Nav
@@ -9493,6 +9531,7 @@ function Home(props){
         }))),
     h(ExclusiveBand,null),
     h(SkillsRail,null),
+    h(BlogBand,null),
     // Footer with visitor count
     h("div",{style:{background:INK,padding:"32px 24px",textAlign:"center"}},
       h("p",{style:{color:"rgba(255,255,255,0.5)",fontSize:12}},"2026 AI Academia \u00B7 Dean's Programme \u00B7 Open Access"),
