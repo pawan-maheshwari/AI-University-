@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Innovation Paradox · AI Academia Blog</title>
+<meta name="description" content="When every company asks the same machine for its next big idea, everyone gets the same answer. An executive brief by Pawan Maheshwari on the economics and game theory of generative AI in innovation, building on Harvard Business School Working Paper 26-094.">
+<link rel="canonical" href="https://ai-university.co.in/blogs/ai-innovation-paradox.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The AI Innovation Paradox">
+<meta property="og:description" content="AI lifts the average idea but trims the outliers. When rivals query the same models, products converge and margins thin. The exit is not less AI.">
+<meta property="og:image" content="https://ai-university.co.in/blogs/ai-innovation-paradox-poster.webp">
+<meta property="og:url" content="https://ai-university.co.in/blogs/ai-innovation-paradox.html">
+<meta name="author" content="Pawan Maheshwari">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#8C1515;--cr2:#A81A1A;--gold:#B8962E;--gold-ink:#7A6118;--ink:#1A1917;--ink2:#2C2A26;--ink3:#3D3933;--slate:#6B6560;--border:#E5E0D8;--ivory:#F9F7F4;--paper:#F4F1EC;
+--vio:#5B3DF5;--vio-soft:rgba(91,61,245,.12);--grey:#8A8F9C;--grey-soft:rgba(138,143,156,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,-apple-system,"Segoe UI",sans-serif;background:var(--ivory);color:var(--ink3);line-height:1.65;font-size:17px;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--cr)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.col{max-width:740px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:11.5px;letter-spacing:2.2px;text-transform:uppercase;font-weight:700;color:var(--gold)}
+h1,h2,h3{font-family:'EB Garamond',Georgia,serif;color:var(--ink);font-weight:700;line-height:1.12}
+h2{font-size:clamp(28px,4.4vw,38px);margin:8px 0 14px}
+h3{font-size:22px;margin:0 0 6px}
+p{margin:0 0 14px}
+.lede{font-size:19px;color:var(--ink2)}
+.note{font-size:13px;color:var(--slate);border-left:3px solid var(--border);padding:2px 0 2px 12px;margin-top:14px}
+/* progress + top bar */
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--vio));z-index:60}
+.bar{position:sticky;top:0;z-index:50;background:rgba(26,25,23,.96);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.bar a{color:#E8D9A8;text-decoration:none;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.bar .brand{font-family:'EB Garamond',serif;font-size:18px;color:#fff;font-weight:700}
+.bar .dl{background:var(--gold);color:var(--ink);border-radius:4px;padding:0 14px;font-weight:700;font-size:13px}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--ink) 0%,#2a2350 60%,#3b2a8a 100%);color:#fff;padding:44px 0 52px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(40px,6.4vw,66px);margin:10px 0 14px;font-weight:700;letter-spacing:-.5px}
+.hero h1 em{color:#C4B5FF;font-style:italic}
+.hero .sub{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(20px,2.6vw,25px);color:#DCD6EE;line-height:1.35;margin-bottom:20px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#C9C4BB;margin-bottom:22px}
+.byline b{color:#fff;font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:5px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid transparent}
+.btn.pri{background:var(--cr);color:#fff}.btn.pri:hover{background:var(--cr2)}
+.btn.gh{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}.btn.gh:hover{background:rgba(255,255,255,.14)}
+.btn.ln{border-color:var(--border);color:var(--ink2);background:#fff}.btn.ln:hover{border-color:var(--gold)}
+.poster{border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);max-width:420px;margin-left:auto;aspect-ratio:4/5;background:#1d2240}
+.poster img{width:100%;height:100%;object-fit:cover}
+.credit{margin-top:18px;font-size:12.5px;color:#B9B2D6;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+/* contents */
+.toc{background:#fff;border-bottom:1px solid var(--border)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+.toc .wrap::-webkit-scrollbar{display:none}
+.toc a{flex:none;font-size:13px;color:var(--ink2);text-decoration:none;border:1px solid var(--border);border-radius:16px;padding:6px 12px;background:var(--paper)}
+.toc a:hover{border-color:var(--gold)}
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--border)}
+section.alt{background:#fff}
+.part{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--vio);background:var(--vio-soft);border-radius:3px;padding:3px 8px;margin-bottom:6px}
+.pull{font-family:'EB Garamond',serif;font-size:clamp(24px,3.4vw,31px);line-height:1.3;color:var(--ink);border-left:4px solid var(--vio);padding:4px 0 4px 18px;margin:22px 0}
+.card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:20px 22px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+section.alt .card{background:var(--ivory)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+/* story */
+.rivals{display:flex;gap:10px;margin:18px 0}
+.rival{flex:1;text-align:center;border:1px solid var(--border);border-radius:8px;padding:12px 8px;background:#fff;font-size:13px;color:var(--slate)}
+.rival b{display:block;font-family:'EB Garamond',serif;font-size:26px;color:var(--ink)}
+.rival.c{border-color:var(--vio);background:var(--vio-soft)}
+.rival.c b{color:var(--vio)}
+/* checklist */
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chk label{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 14px;cursor:pointer;font-size:15.5px;line-height:1.45;min-height:48px}
+.chk input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--vio)}
+.chk label:has(input:checked){border-color:var(--vio);background:var(--vio-soft)}
+.verdict{margin-top:14px;padding:14px 16px;border-radius:8px;background:var(--paper);font-weight:500;color:var(--ink2)}
+.verdict.hit{background:var(--ink);color:#fff}
+/* stages */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 12px}
+.stage{border:1px solid var(--border);background:#fff;border-radius:8px;padding:12px 10px;text-align:left;min-height:64px}
+.stage span{display:block;font-size:11px;color:var(--slate);font-weight:700;letter-spacing:1px}
+.stage b{font-size:15px;color:var(--ink)}
+.stage[aria-selected=true]{border-color:var(--ink);background:var(--ink)}
+.stage[aria-selected=true] b,.stage[aria-selected=true] span{color:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.split .card h3{font-family:Inter,sans-serif;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+.split .help h3{color:#1f7a3a}.split .risk h3{color:var(--cr)}
+/* charts */
+.chart{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;margin:18px 0}
+.chart svg{width:100%;height:auto;display:block}
+.ctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 18px;margin-top:12px}
+.ctl label{font-size:13px;color:var(--slate);display:flex;flex-direction:column;gap:2px}
+.ctl output{font-weight:700;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--vio);min-height:32px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--paper);border-radius:8px;padding:12px}
+.stat b{display:block;font-family:'EB Garamond',serif;font-size:28px;line-height:1.05;color:var(--ink)}
+.stat.v b{color:var(--vio)}
+.stat small{font-size:12.5px;color:var(--slate);line-height:1.35;display:block;margin-top:3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--slate);margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.reset{background:none;border:0;color:var(--cr);font-size:13px;font-weight:600;padding:8px 0;min-height:40px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin-top:10px}
+.chain span{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:4px 10px}
+.chain span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chain i{color:var(--slate);font-style:normal}
+/* automation trap */
+.trapviz{display:flex;flex-wrap:wrap;gap:34px 40px;justify-content:center;align-items:center;padding:30px 16px}
+.tc{position:relative;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;font-size:13.5px;line-height:1.35}
+.tc b{font-size:14.5px;color:var(--ink2)}
+.tc span{color:var(--slate)}
+.tc small{position:absolute;bottom:-26px;left:0;right:0;font-size:12px;color:var(--slate)}
+.tc.shared{width:230px;height:230px;padding:30px;border:2px solid var(--grey);background:var(--grey-soft)}
+.tc.shared::before,.tc.shared::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--grey);opacity:.55;transform:translate(9px,-6px);pointer-events:none}
+.tc.shared::after{opacity:.35;transform:translate(-7px,8px)}
+.tc.own{width:190px;height:190px;padding:24px;border:2px solid var(--vio);background:var(--vio-soft)}
+.tc.own b{color:var(--vio)}.tc.own span{color:var(--ink3)}
+/* game */
+.matrix{display:grid;grid-template-columns:110px 1fr 1fr;gap:6px;margin:16px 0}
+.matrix .hd{font-size:12.5px;color:var(--slate);font-weight:600;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:6px}
+.matrix .rh{font-size:12.5px;color:var(--slate);font-weight:600;display:flex;align-items:center;padding:6px;line-height:1.3}
+.cell{border:1px solid var(--border);border-radius:8px;background:#fff;padding:12px;text-align:left;min-height:118px;position:relative;transition:border-color .2s,background .2s,transform .2s}
+.cell .pay{font-family:'EB Garamond',serif;font-size:30px;color:var(--ink);font-weight:700;line-height:1}
+.cell .pay small{font-family:Inter,sans-serif;font-size:11px;color:var(--slate);font-weight:500;display:block;margin-top:2px}
+.cell .t{font-size:13px;font-weight:700;color:var(--ink2);margin-top:8px;display:block}
+.cell .d{font-size:12.5px;color:var(--slate);line-height:1.4;display:block}
+.cell.sel{border-color:var(--vio);box-shadow:0 0 0 2px var(--vio) inset;transform:translateY(-2px)}
+.cell.nash::after{content:"Nash equilibrium";position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;background:var(--cr);color:#fff;border-radius:3px;padding:3px 6px}
+.cell.best::after{content:"Best together";position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;background:#1f7a3a;color:#fff;border-radius:3px;padding:3px 6px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.steps button{border:1px solid var(--border);background:#fff;border-radius:18px;padding:8px 14px;font-size:13px;min-height:40px}
+.steps button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gametxt{background:var(--paper);border-radius:8px;padding:14px 16px;min-height:72px;font-size:15.5px}
+/* toggle */
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:22px;padding:3px;background:#fff;margin-bottom:10px}
+.seg button{border:0;background:none;border-radius:18px;padding:8px 16px;font-size:13.5px;font-weight:600;color:var(--slate);min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* options */
+.opt{border-top:4px solid var(--grey)}
+.opt.good{border-top-color:var(--vio)}
+.opt .pay{font-size:12px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+.opt.good .pay{color:var(--vio)}
+/* rules */
+details.rule{background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:8px}
+details.rule summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;min-height:56px}
+details.rule summary::-webkit-details-marker{display:none}
+details.rule summary .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--vio);color:#fff;display:grid;place-items:center;font-weight:700}
+details.rule summary b{font-size:17px;color:var(--ink);flex:1}
+details.rule summary em{font-style:normal;font-size:11.5px;color:var(--slate);border:1px solid var(--border);border-radius:12px;padding:2px 8px;white-space:nowrap}
+details.rule summary::after{content:"+";font-size:22px;color:var(--slate);margin-left:4px}
+details.rule[open] summary::after{content:"\2212"}
+details.rule p{padding:0 16px 14px 64px;margin:0;color:var(--ink2)}
+/* map */
+.mapbox{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+.quad{font-weight:700;color:var(--ink);font-size:18px;font-family:'EB Garamond',serif}
+/* questions */
+.qs{list-style:none;margin:0;padding:0;counter-reset:q}
+.qs li{counter-increment:q}
+.qs label{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--border);cursor:pointer;font-size:16px;line-height:1.45;min-height:48px}
+.qs label::before{content:counter(q);flex:none;width:26px;font-family:'EB Garamond',serif;font-size:22px;color:var(--gold);line-height:1.05;font-weight:700}
+.qs input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--vio);order:2;margin-left:auto}
+.qs label span{flex:1}
+.qmeter{height:10px;background:var(--paper);border-radius:6px;overflow:hidden;margin:12px 0 6px}
+.qmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--vio));transition:width .3s}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;position:relative}
+.tl .card{border-top:4px solid var(--gold)}
+.tl small{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold-ink);font-weight:700}
+/* closing */
+.closing{background:linear-gradient(135deg,var(--ink) 0%,#2a2350 100%);color:#fff;text-align:center;padding:64px 0}
+.closing blockquote{margin:0 auto;max-width:760px;font-family:'EB Garamond',serif;font-size:clamp(26px,4vw,38px);line-height:1.25}
+.closing blockquote em{color:#C4B5FF}
+.closing cite{display:block;margin-top:16px;font-style:normal;font-size:14px;color:#C9C4BB}
+/* reader */
+.reader{display:grid;grid-template-columns:minmax(0,580px) 280px;gap:28px;align-items:start;justify-content:center}
+.page{position:relative;background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(26,25,23,.35);aspect-ratio:760/1075;touch-action:pan-y}
+.page img{width:100%;height:100%;object-fit:contain;transition:opacity .2s}
+.pnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.pnav button{border:1px solid var(--border);background:#fff;border-radius:5px;min-height:44px;min-width:96px;font-weight:600;color:var(--ink2)}
+.pnav button:disabled{opacity:.4;cursor:default}
+.pnav span{font-size:14px;color:var(--slate)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:640px;overflow-y:auto;padding:2px}
+.thumbs button{border:2px solid transparent;border-radius:5px;padding:0;background:#fff;aspect-ratio:760/1075;overflow:hidden}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-current=true]{border-color:var(--vio)}
+.side .btn{width:100%;margin-bottom:8px}
+/* sources */
+.src li{margin-bottom:10px;font-size:15px}
+footer{background:var(--ink);color:rgba(255,255,255,.6);font-size:13px;padding:30px 0 110px;text-align:center}
+footer a{color:#E8D9A8}
+/* back to top + chat */
+.totop,.cbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));z-index:45}
+.totop{bottom:calc(88px + env(safe-area-inset-bottom,0px));width:50px;height:50px;border-radius:50%;border:1px solid var(--border);background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(26,25,23,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.cbtn{bottom:calc(20px + env(safe-area-inset-bottom,0px));min-height:56px;padding:0 20px 0 16px;border-radius:28px;border:0;background:var(--cr);color:#fff;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;box-shadow:0 10px 24px -8px rgba(140,21,21,.6)}
+.cbtn[aria-expanded=true]{background:var(--ink)}
+.cpanel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100vw - 32px));height:min(580px,calc(100dvh - 120px));display:none;flex-direction:column;overflow:hidden;z-index:55;border-radius:14px;background:#fff;border:1px solid var(--border);box-shadow:0 24px 60px -20px rgba(26,25,23,.45)}
+.cpanel.open{display:flex}
+body.chat-open .totop{opacity:0;visibility:hidden}
+.chd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:var(--ink);color:#fff}
+.chd b{font-family:'EB Garamond',serif;font-size:19px}.chd small{display:block;font-size:12px;color:#C9C4BB}
+.chd button{background:none;border:0;color:#fff;font-size:26px;min-width:44px;min-height:44px}
+.clog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--ivory)}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.45;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:var(--cr);color:#fff;border-bottom-right-radius:4px}
+.msg.b{align-self:flex-start;background:#fff;border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg .src{display:block;font-size:12px;color:var(--slate);margin-top:6px;white-space:normal}
+.msg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;white-space:normal}
+.msg .acts button{border:1px solid var(--border);background:var(--paper);border-radius:12px;padding:6px 12px;font-size:13px;min-height:36px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;border-top:1px solid var(--border)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--border);background:var(--paper);border-radius:16px;padding:6px 12px;font-size:13px;min-height:36px}
+.cin{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border)}
+.cin input{flex:1;border:1px solid var(--border);border-radius:6px;padding:0 12px;font-size:16px;min-height:46px}
+.cin button{border:0;background:var(--cr);color:#fff;border-radius:6px;padding:0 16px;font-weight:600;min-height:46px}
+:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:1fr;gap:28px}
+ .poster{margin:0 auto;max-width:360px}
+ .reader{grid-template-columns:1fr}
+ .thumbs{grid-template-columns:repeat(6,1fr);max-height:none}
+ .mapbox{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+ .cbtn{width:54px;height:54px;min-height:0;padding:0;justify-content:center;border-radius:50%}
+ .cbtn span{display:none}
+ .cpanel{right:0;left:0;bottom:0;width:100%;height:84dvh;border-radius:14px 14px 0 0}
+ body.chat-open .cbtn{display:none}
+}
+@media(max-width:640px){
+ body{font-size:16.5px}
+ section{padding:44px 0}
+ .grid2,.grid3,.split,.tl{grid-template-columns:1fr}
+ .stages{grid-template-columns:1fr 1fr}
+ .ctl{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .stats .stat:last-child{grid-column:1/-1}
+ .matrix{grid-template-columns:1fr 1fr;gap:6px}
+ .matrix .corner{display:none}
+ .matrix .rh{grid-column:1/-1;padding:8px 2px 0;font-size:13px;color:var(--ink2)}
+ .cell{min-height:0;padding:10px}
+ .cell .d{display:none}
+ .cell.nash::after,.cell.best::after{position:static;display:inline-block;margin-top:6px}
+ .thumbs{grid-template-columns:repeat(6,1fr)}
+ .chart svg text{font-size:21px}
+ #mapSvg text{font-size:14px}
+ .stat b{font-size:23px}
+ details.rule p{padding-left:16px}
+ details.rule summary em{display:none}
+ .bar .brand{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.bar,.toc,.prog,.totop,.cbtn,.cpanel,.reader{display:none!important}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<div class="bar"><div class="wrap">
+  <a href="../index.html#blogs" aria-label="Back to AI Academia blogs"><span aria-hidden="true">&larr;</span> AI Academia</a>
+  <span class="brand">AI Academia Blog</span>
+  <a class="dl" href="ai-innovation-paradox.pdf" download="The AI Innovation Paradox - Pawan Maheshwari.pdf">Download PDF</a>
+</div></div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">AI Academia Blog &middot; Executive brief</div>
+      <h1>The AI Innovation <em>Paradox</em></h1>
+      <p class="sub">When every company asks the same machine for its next big idea, everyone gets the same answer.</p>
+      <div class="byline"><span>By <b>Pawan Maheshwari</b></span><span>December 2026</span><span>12 min read &middot; 18-page brief</span></div>
+      <div class="cta-row">
+        <a class="btn pri" href="ai-innovation-paradox.pdf" download="The AI Innovation Paradox - Pawan Maheshwari.pdf">Download the 18-page brief (PDF)</a>
+        <a class="btn gh" href="#brief">Flip through it here</a>
+      </div>
+      <p class="credit">This post builds on De Freitas, Israeli, Nave, Timoshenko and Toubia, <i>Innovating with Generative AI: A Human Bottleneck Framework</i>, Harvard Business School Working Paper 26-094 (June 2026).</p>
+    </div>
+    <figure class="poster" style="margin-block:0">
+      <img src="ai-innovation-paradox-poster.webp" srcset="ai-innovation-paradox-poster-540.webp 540w, ai-innovation-paradox-poster.webp 1080w" sizes="(max-width:900px) 360px, 420px" width="1080" height="1350" alt="Poster: a school of grey fish swimming together while one violet fish breaks away, under the title The AI Innovation Paradox">
+    </figure>
+  </div>
+</header>
+
+<nav class="toc" aria-label="In this post"><div class="wrap">
+  <a href="#story">The story</a><a href="#check">Does this sound like you?</a><a href="#stages">Four stages</a><a href="#compression">Fewer breakthroughs</a><a href="#converge">Same market</a><a href="#trap">Automation trap</a><a href="#game">The game</a><a href="#signal">Pitches</a><a href="#stop">Stop using AI?</a><a href="#rules">Five rules</a><a href="#map">Where are you?</a><a href="#questions">Ten questions</a><a href="#ending">A different ending</a><a href="#brief">The full brief</a>
+</div></nav>
+
+<main>
+<section id="story">
+  <div class="col">
+    <div class="eyebrow">A story you may already be living</div>
+    <h2>Three rivals. One prompt. The same idea.</h2>
+    <div class="rivals" aria-hidden="true"><div class="rival"><b>A</b>same tools</div><div class="rival"><b>B</b>same tools</div><div class="rival"><b>C</b>same tools</div></div>
+    <p class="lede">Picture three competitors in the same market. Call them A, B and C. Each innovation team is under pressure to move faster, and each has just rolled out the same generative AI tools.</p>
+    <p>On Monday morning all three teams type nearly the same request: give us fifty new product ideas for our customers. The answers arrive in seconds. They are fluent, well structured and, read side by side, remarkably alike.</p>
+    <p>By Friday each team has a shortlist, screened by AI scoring, tested on synthetic &ldquo;digital twin&rdquo; customers and written up in polished AI prose. Each leadership team approves its favourite with confidence.</p>
+    <p>Twelve months later, three very similar products reach the market in the same quarter. Customers see little reason to pick one over another, so they pick on price.</p>
+    <p class="pull">Everyone moved faster. Nobody won.</p>
+    <p>Generative AI speeds up routine innovation but deepens the human bottlenecks. Seen through economics and game theory, it becomes an equilibrium trap: when every firm uses the same AI tools to cut R&amp;D costs, products converge, differentiation vanishes and industry margins shrink.</p>
+    <p class="note">The scenario is illustrative, not a case study. The rest of this post explains the mechanism behind it.</p>
+  </div>
+</section>
+
+<section id="check" class="alt">
+  <div class="col">
+    <div class="eyebrow">Before you read on</div>
+    <h2>Does this sound like your company?</h2>
+    <p>Tick each line that is true today.</p>
+    <ul class="chk" id="chk">
+      <li><label><input type="checkbox"><span>Our teams use the same off-the-shelf AI models as our competitors.</span></label></li>
+      <li><label><input type="checkbox"><span>More of our new ideas start from a prompt than from time spent with a customer.</span></label></li>
+      <li><label><input type="checkbox"><span>Pitches have become more polished, and harder to tell apart.</span></label></li>
+      <li><label><input type="checkbox"><span>We read AI summaries of customer feedback more often than the feedback itself.</span></label></li>
+      <li><label><input type="checkbox"><span>We test concepts on synthetic customers before, or instead of, real ones.</span></label></li>
+      <li><label><input type="checkbox"><span>Our latest launches look a lot like our rivals&rsquo; latest launches.</span></label></li>
+    </ul>
+    <div class="verdict" id="verdict" aria-live="polite">Tick the lines that apply to see where you stand.</div>
+  </div>
+</section>
+
+<section id="stages">
+  <div class="col">
+    <div class="eyebrow">The research</div>
+    <h2>AI speeds up the work. People become the bottleneck.</h2>
+    <p>In June 2026 a team led by Harvard Business School&rsquo;s Julian De Freitas proposed a &ldquo;human bottleneck&rdquo; view of innovation. Many limits on innovation are cognitive and social: they come from how people generate ideas, judge novelty and talk to each other. Generative AI does not act on all of them the same way. At each stage it eases some bottlenecks and deepens others.</p>
+    <p><b>Tap a stage</b> to see both sides.</p>
+    <div class="stages" role="tablist" aria-label="Innovation stages" id="stageTabs"></div>
+    <div class="split" id="stagePanel" role="tabpanel" aria-live="polite"></div>
+    <p class="note">Stage names and the help-versus-risk split follow the brief&rsquo;s reading of the paper. The paper itself frames the four stages as ideation; screening and testing; preference measurement and consumer insight; and diffusion and market learning.</p>
+  </div>
+</section>
+
+<section id="compression" class="alt">
+  <div class="col">
+    <span class="part">Part two &middot; The economics</span>
+    <h2>More ideas. Fewer breakthroughs.</h2>
+    <p>Breakthrough value does not come from twenty good ideas. It comes from one extreme outlier. Innovation payoffs follow a power law: a tiny share of ideas creates most of the value.</p>
+    <p>AI raises the average quality of ideas while shrinking their variance. That is <i>mean compression</i>. Adding more average ideas runs into sharply diminishing returns, because the outliers you need live in the tail that compression cuts off.</p>
+    <div class="chart">
+      <div class="legend"><span><i style="background:var(--ink)"></i>Human-led ideas</span><span><i style="background:var(--grey)"></i>AI-assisted ideas</span><span><i style="background:var(--vio)"></i>Breakthrough zone</span></div>
+      <svg id="cmpSvg" viewBox="0 0 640 300" role="img" aria-label="Two bell curves: human-led ideas spread wide, AI-assisted ideas sit higher on average but narrower, so fewer reach the breakthrough zone"></svg>
+      <div class="ctl">
+        <label>AI lifts the average by <output id="oMu"></output><input type="range" id="rMu" min="0" max="1.2" step="0.05" value="0.5"></label>
+        <label>AI idea spread <output id="oSd"></output><input type="range" id="rSd" min="0.3" max="1.2" step="0.05" value="0.55"></label>
+        <label>AI ideas for each human idea <output id="oVol"></output><input type="range" id="rVol" min="1" max="20" step="1" value="1"></label>
+      </div>
+      <div class="stats">
+        <div class="stat v"><b id="sHum"></b><small>human-led ideas past the breakthrough line</small></div>
+        <div class="stat"><b id="sAi"></b><small>AI-assisted ideas past the line</small></div>
+        <div class="stat"><b id="sRatio"></b><small id="sRatioT"></small></div>
+      </div>
+      <button class="reset" type="button" id="cmpReset">Reset to the brief&rsquo;s example</button>
+    </div>
+    <p>Try it. Push the AI volume to ten and you still expect about <b>4.5 times fewer</b> breakthroughs than the human-led set, even though every AI idea is better on average. Widen the AI spread and the gap closes: the problem is not AI, it is the narrowing.</p>
+    <p class="note">Illustrative model, not measured data. Human-led idea quality is a normal curve with mean 0 and spread 1; the AI-assisted default is mean 0.5 and spread 0.55; the breakthrough line sits at 2.5. The shape of the argument is the brief&rsquo;s; the numbers only make it visible.</p>
+  </div>
+</section>
+
+<section id="converge">
+  <div class="col">
+    <span class="part">The economics, part two</span>
+    <h2>Ask the same model, get the same market.</h2>
+    <p>When rivals query similar foundation models, their product concepts become correlated. No single firm intends it. It is an <i>externality</i>: each firm&rsquo;s choice quietly makes every other firm&rsquo;s ideas look more like its own.</p>
+    <div class="chart">
+      <div class="legend"><span><i style="background:var(--vio)"></i>Your product concepts</span><span><i style="background:var(--grey)"></i>Four rivals&rsquo; concepts</span></div>
+      <svg id="cvSvg" viewBox="0 0 640 340" role="img" aria-label="Scatter of product concepts from five firms that drift together as they rely on the same models"></svg>
+      <div class="ctl" style="grid-template-columns:1fr">
+        <label>How much every firm leans on the same models <output id="oCv"></output><input type="range" id="rCv" min="0" max="100" step="1" value="0"></label>
+      </div>
+      <div class="stats">
+        <div class="stat v"><b id="sDiff"></b><small>difference left between firms</small></div>
+        <div class="stat"><b id="sOverlap"></b><small>of your concepts sit inside a rival&rsquo;s patch</small></div>
+        <div class="stat"><b id="sMood"></b><small>what customers choose on</small></div>
+      </div>
+      <div class="chain" id="chain"><span>Shared models</span><i>&rarr;</i><span>Correlated ideas</span><i>&rarr;</i><span>Less difference</span><i>&rarr;</i><span>Price competition</span><i>&rarr;</i><span>Thinner margins</span></div>
+    </div>
+    <p class="note">A simulated illustration of the correlation effect, not data from any market.</p>
+  </div>
+</section>
+
+<section id="trap" class="alt">
+  <div class="col">
+    <span class="part">The economics, part three</span>
+    <h2>The automation trap: trading what only you know for what everyone knows.</h2>
+    <p>Over-relying on codified text pulls talent away from firsthand customer observation. Over time that erodes the human instincts needed to invent genuinely new categories.</p>
+    <div class="chart trapviz" role="img" aria-label="Four companies drawing from almost one shared circle of public knowledge, beside a smaller circle of what only you can see">
+      <div class="tc shared"><b>What every rival can query</b><span>codified text, public data, the same foundation models</span><small>Four companies, almost one circle</small></div>
+      <div class="tc own"><b>What only you can see</b><span>time with real customers, their odd workarounds, your lead users</span></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Why it compounds</h3><p style="margin:0">Every hour spent reading AI summaries is an hour not spent watching a customer struggle with a product. The summaries are cheaper and faster. They are also exactly what your competitors are reading.</p></div>
+      <div class="card"><h3>Why it is hard to see</h3><p style="margin:0">Nothing breaks. Reports get better, dashboards fill up, cycle times fall. The cost only shows up later, as a shortage of people who can spot a need nobody has written down yet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="game">
+  <div class="col">
+    <span class="part">Part three &middot; The game</span>
+    <h2>The AI prisoner&rsquo;s dilemma</h2>
+    <p>For any single firm, full AI automation looks irresistible: lower R&amp;D costs and faster launches. Yet when both competitors choose it, they land in a worse Nash equilibrium of commoditised products. <b>Individually rational. Collectively a trap.</b></p>
+    <div class="steps" id="gameSteps">
+      <button type="button" data-step="1" aria-pressed="false">1 &middot; If Firm 2 explores</button>
+      <button type="button" data-step="2" aria-pressed="false">2 &middot; If Firm 2 automates</button>
+      <button type="button" data-step="3" aria-pressed="false">3 &middot; Where both end up</button>
+    </div>
+    <div class="matrix" id="matrix">
+      <div class="hd corner"></div>
+      <div class="hd">Firm 2 explores<br>(human-led)</div>
+      <div class="hd">Firm 2 exploits<br>(full AI automation)</div>
+      <div class="rh">Firm 1 explores (human-led)</div>
+      <button class="cell" type="button" data-r="0" data-c="0"><span class="pay">3, 3<small>Firm 1, Firm 2</small></span><span class="t">High cost, high margin</span><span class="d">A differentiated duopoly. The best collective outcome, if both hold their nerve.</span></button>
+      <button class="cell" type="button" data-r="0" data-c="1"><span class="pay">1, 4<small>Firm 1, Firm 2</small></span><span class="t">High loss for Firm 1</span><span class="d">The slower explorer is beaten to market by its AI-automating rival.</span></button>
+      <div class="rh">Firm 1 exploits (full AI automation)</div>
+      <button class="cell" type="button" data-r="1" data-c="0"><span class="pay">4, 1<small>Firm 1, Firm 2</small></span><span class="t">Fast win for Firm 1</span><span class="d">The AI adopter cuts costs and captures the speed advantage.</span></button>
+      <button class="cell" type="button" data-r="1" data-c="1"><span class="pay">2, 2<small>Firm 1, Firm 2</small></span><span class="t">Low cost, thin margin</span><span class="d">Homogeneous products and eroded rents. Where both firms end up.</span></button>
+    </div>
+    <div class="gametxt" id="gameTxt" aria-live="polite">Tap a cell, or walk through the three steps above, to see why both firms automate.</div>
+    <p class="note">Payoffs are ranked from 1 (worst) to 4 (best) to illustrate the brief&rsquo;s matrix; they are not estimates.</p>
+  </div>
+</section>
+
+<section id="signal" class="alt">
+  <div class="col">
+    <span class="part">Inside the company</span>
+    <h2>When every pitch sounds like a winner, nobody can pick one.</h2>
+    <p>AI lowers the cost of writing a persuasive pitch to near zero. Decision-makers now face <i>adverse selection</i>: it gets hard to tell a genuinely novel concept from AI-polished fluff.</p>
+    <div class="chart">
+      <div class="seg" role="group" aria-label="Switch view"><button type="button" id="polEff" aria-pressed="true">When polish took effort</button><button type="button" id="polFree" aria-pressed="false">When polish is free</button></div>
+      <div class="legend"><span><i style="background:var(--vio)"></i>Genuinely novel ideas</span><span><i style="background:var(--grey)"></i>Weak ideas</span></div>
+      <svg id="sgSvg" viewBox="0 0 640 240" role="img" aria-label="Persuasiveness curves for novel and weak pitches"></svg>
+      <p id="sgTxt" style="margin:8px 0 0;font-size:15px" aria-live="polite"></p>
+    </div>
+    <p class="note">Curves are illustrative of the adverse-selection argument, not measurements.</p>
+  </div>
+</section>
+
+<section id="stop">
+  <div class="col">
+    <span class="part">Part four &middot; What next</span>
+    <h2>So should we just stop using AI?</h2>
+    <p class="lede">No. Look again at the matrix. The firm that refuses AI while its rival automates takes the worst payoff of all. Opting out is not an exit. It is the other losing cell.</p>
+    <div class="grid3">
+      <div class="card opt"><h3>Abstain</h3><p style="margin:0;font-size:15px">Keep innovation fully human-led while rivals automate.</p><div class="pay">Beaten to market &middot; payoff 1 of 4</div></div>
+      <div class="card opt"><h3>Automate everything</h3><p style="margin:0;font-size:15px">Let AI generate, screen, test and summarise end to end.</p><div class="pay">Fast, cheap and the same &middot; payoff 2 of 4</div></div>
+      <div class="card opt good"><h3>Augment the divergence</h3><p style="margin:0;font-size:15px">Use AI for speed, but feed it inputs only you have and keep the judgment human.</p><div class="pay">Changes the game itself</div></div>
+    </div>
+    <h3 style="margin-top:28px">What next, if not more AI? Invest in what AI makes scarce.</h3>
+    <div class="grid2" style="margin-top:10px">
+      <div class="card"><b>Firsthand observation</b><br><span style="font-size:15px">Time with live customers builds information moats that no rival can query.</span></div>
+      <div class="card"><b>Weak signals</b><br><span style="font-size:15px">Rare lead-user workarounds and odd complaints, not the loud average.</span></div>
+      <div class="card"><b>Human judgment</b><br><span style="font-size:15px">The final call on what to back, made by people who own the decision.</span></div>
+      <div class="card"><b>Divergent taste</b><br><span style="font-size:15px">The willingness to push toward the extremes that models avoid.</span></div>
+    </div>
+    <p class="pull">You rarely escape a prisoner&rsquo;s dilemma by playing the same move better. You escape by changing the payoffs.</p>
+  </div>
+</section>
+
+<section id="rules" class="alt">
+  <div class="col">
+    <div class="eyebrow">Changing the payoffs</div>
+    <h2>Five rules to escape the trap</h2>
+    <p>Each rule makes exploration cheaper or makes your inputs harder to copy. Either one moves your firm out of the Nash cell without giving up AI&rsquo;s speed.</p>
+    <details class="rule" open><summary><span class="n">1</span><b>Force divergence</b><em>Ideation</em></summary><p>Prompt multiple extreme personas and run iterative drafts to escape the typical AI answer.</p></details>
+    <details class="rule"><summary><span class="n">2</span><b>Blind the screening</b><em>Screening</em></summary><p>Strip author labels and rewrite all pitches in a neutral, plain style before judging.</p></details>
+    <details class="rule"><summary><span class="n">3</span><b>Filter, don&rsquo;t decide</b><em>Screening</em></summary><p>Let AI narrow the funnel, but withhold its persuasive rationales so humans own the final call.</p></details>
+    <details class="rule"><summary><span class="n">4</span><b>Protect real-world research</b><em>Measurement</em></summary><p>Keep observing live customers directly to build information moats rivals cannot copy.</p></details>
+    <details class="rule"><summary><span class="n">5</span><b>Hunt weak signals</b><em>Market learning</em></summary><p>Use AI to flag rare, unexpected user workarounds instead of summarising loud complaints.</p></details>
+  </div>
+</section>
+
+<section id="map">
+  <div class="col">
+    <div class="eyebrow">Where is your company?</div>
+    <h2>Find yourself on the map</h2>
+    <div class="mapbox">
+      <div class="chart" style="margin:0">
+        <svg id="mapSvg" viewBox="0 0 400 400" role="img" aria-label="Two by two map: how much you use AI against how proprietary your inputs are"></svg>
+      </div>
+      <div>
+        <label style="display:block;font-size:14px;color:var(--slate);margin-bottom:10px">How much you use AI <output id="oX" style="font-weight:700;color:var(--ink)"></output><input type="range" id="rX" min="0" max="100" value="75"></label>
+        <label style="display:block;font-size:14px;color:var(--slate);margin-bottom:14px">How proprietary your inputs are <output id="oY" style="font-weight:700;color:var(--ink)"></output><input type="range" id="rY" min="0" max="100" value="25"></label>
+        <div class="card"><div class="quad" id="quadName"></div><p id="quadTxt" style="margin:6px 0 0;font-size:15px"></p></div>
+      </div>
+    </div>
+    <p style="margin-top:18px">Most firms are drifting into the bottom-right corner: fast, efficient and increasingly the same. The goal is not to slow down. It is to move up, by feeding the same speed with inputs only you have.</p>
+  </div>
+</section>
+
+<section id="questions" class="alt">
+  <div class="col">
+    <div class="eyebrow">Self-diagnostic</div>
+    <h2>Ten questions for your next leadership meeting</h2>
+    <p>Tick each question your team can answer with confidence today.</p>
+    <div class="qmeter" aria-hidden="true"><i id="qbar"></i></div>
+    <p id="qscore" style="font-size:14px;color:var(--slate)" aria-live="polite"></p>
+    <ol class="qs" id="qs"></ol>
+    <div class="cta-row" style="margin-top:16px"><button class="btn ln" type="button" id="qcopy">Copy the ten questions</button></div>
+  </div>
+</section>
+
+<section id="ending">
+  <div class="col">
+    <div class="eyebrow">The same Monday, a different ending</div>
+    <h2>Company C breaks away.</h2>
+    <div class="rivals" aria-hidden="true"><div class="rival"><b>A</b>fights on price</div><div class="rival"><b>B</b>fights on price</div><div class="rival c"><b>C</b>sells something new</div></div>
+    <p>Same market, same tools, same deadline. But this time Company C does three things differently. Before prompting, it sends its designers to spend a week with twelve of its oddest customers. It asks the AI for concepts from five extreme personas rather than one sensible one.</p>
+    <p>And it judges every pitch blind, in plain text, with the AI&rsquo;s scores hidden until the humans have voted. A strange idea from a single customer workaround makes the cut. Twelve months later, A and B fight on price. C sells something nobody else thought to make.</p>
+    <p class="note">Again illustrative. The point is the moves, not the company.</p>
+    <h3 style="margin-top:26px">Three moves for this quarter</h3>
+    <div class="tl">
+      <div class="card"><small>First 30 days</small><h3 style="margin-top:4px">Audit the inputs</h3><p style="margin:0;font-size:15px">List where your ideas, screens and customer insight now come from. Mark which inputs a rival could get from the same model.</p></div>
+      <div class="card"><small>Days 31 to 60</small><h3 style="margin-top:4px">Re-wire one decision</h3><p style="margin:0;font-size:15px">Pick one funding or stage-gate decision and run it blind, with AI rationales withheld until humans decide.</p></div>
+      <div class="card"><small>Days 61 to 90</small><h3 style="margin-top:4px">Fund one moat</h3><p style="margin:0;font-size:15px">Protect a standing budget and calendar for direct customer observation and weak-signal hunting.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  <div class="wrap">
+    <blockquote>The question is not whether to use AI. It is whether you will use it to become <em>more like everyone else.</em><cite>Pawan Maheshwari, The AI Innovation Paradox, December 2026</cite></blockquote>
+  </div>
+</div>
+
+<section id="brief" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Read the full brief</div>
+    <h2>Flip through all 18 pages</h2>
+    <p style="max-width:720px">The designed brief carries the full charts, illustrations and notes. Page through it here, or download the PDF to keep or share.</p>
+    <div class="reader">
+      <div>
+        <div class="page" id="page" tabindex="0" aria-label="Brief page viewer. Use the left and right arrow keys to turn pages."><img id="pageImg" src="ai-innovation-paradox-pages/page-01.webp" alt="Page 1 of The AI Innovation Paradox brief" width="760" height="1075"></div>
+        <div class="pnav"><button type="button" id="pPrev">&larr; Previous</button><span id="pCount" aria-live="polite">Page 1 of 18</span><button type="button" id="pNext">Next &rarr;</button></div>
+      </div>
+      <div class="side">
+        <a class="btn pri" href="ai-innovation-paradox.pdf" download="The AI Innovation Paradox - Pawan Maheshwari.pdf">Download the PDF (2.7 MB)</a>
+        <a class="btn ln" href="ai-innovation-paradox.pdf" target="_blank" rel="noopener">Open the PDF in a new tab</a>
+        <a class="btn ln" id="shareLi" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fai-university.co.in%2Fblogs%2Fai-innovation-paradox.html" target="_blank" rel="noopener">Share on LinkedIn</a>
+        <button class="btn ln" type="button" id="copyLink" style="width:100%">Copy link to this post</button>
+        <div class="thumbs" id="thumbs" aria-label="Pages"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="col">
+    <div class="eyebrow">Sources and notes</div>
+    <h2>Where this comes from</h2>
+    <ul class="src">
+      <li>De Freitas, J., Israeli, A., Nave, G., Timoshenko, A., and Toubia, O. (2026). <i>Innovating with Generative AI: A Human Bottleneck Framework.</i> Harvard Business School Working Paper No. 26-094, June 2026. Also arXiv:2608.07504, licensed CC BY 4.0.</li>
+      <li>Harvard Business School Working Knowledge (December 2026). <i>Can AI Make Companies Less Innovative?</i></li>
+      <li>Cockburn, I. M., Henderson, R., and Stern, S. (2018). <i>The Impact of Artificial Intelligence on Innovation.</i> NBER Working Paper No. 24449.</li>
+    </ul>
+    <p style="font-size:15px">The argument, the four-stage table, the economic mechanisms, the payoff matrix and the five rules come from Pawan Maheshwari&rsquo;s executive brief, <i>The AI Innovation Paradox</i> (December 2026). The stage framework is drawn from De Freitas et al. (2026). All charts, simulators and pictures on this page are original illustrations; none reports measured market data.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>AI Academia Blog &middot; <a href="../index.html#blogs">More posts</a> &middot; <a href="../index.html">AI Academia home</a></p>
+  <p style="margin-top:6px">Your ticks and slider settings stay in this browser. A question you choose to send to the AI tutor in the chat goes to an outside AI service. See the Terms &amp; Conditions and Privacy Policy at the foot of the <a href="../index.html">AI Academia home page</a>.</p>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+<button class="cbtn" id="cbtn" type="button" aria-expanded="false" aria-controls="cpanel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span id="cbtnTxt">Ask about this brief</span></button>
+<div class="cpanel" id="cpanel" role="dialog" aria-label="Brief guide chat">
+  <div class="chd"><div><b>Brief guide</b><small>Answers from this post</small></div><button type="button" id="cclose" aria-label="Close chat">&times;</button></div>
+  <div class="clog" id="clog" aria-live="polite"></div>
+  <div class="chips" id="cchips"></div>
+  <form class="cin" id="cform"><input id="cq" type="text" autocomplete="off" placeholder="Ask about the paradox" aria-label="Your question"><button type="submit">Send</button></form>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var NS="http://www.w3.org/2000/svg";
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(parent,x,y,s,attrs){var a={x:x,y:y,"font-family":"Inter,sans-serif","font-size":12,fill:"#6B6560"};for(var k in attrs)a[k]=attrs[k];var t=el("text",a,parent);t.textContent=s;return t;}
+function fmt(n){return Math.round(n).toLocaleString("en-IN");}
+
+/* ===== Reading progress ===== */
+var prog=$("prog");
+function onScroll(){var d=document.documentElement,max=d.scrollHeight-d.clientHeight;prog.style.width=(max>0?(d.scrollTop/max*100):0)+"%";tt.classList.toggle("show",d.scrollTop>600);}
+var tt=$("totop");
+addEventListener("scroll",onScroll,{passive:true});
+tt.addEventListener("click",function(){window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});});
+
+/* ===== Checklist ===== */
+var chk=$("chk"),verdict=$("verdict");
+function updChk(){var n=chk.querySelectorAll("input:checked").length;
+  verdict.classList.toggle("hit",n>=2);
+  verdict.textContent=n===0?"Tick the lines that apply to see where you stand.":n===1?"One tick. Keep an eye on it: the paradox starts quietly.":n+" ticks. The paradox is already at work inside your company. The good news: it is a trap with known exits. Read on.";}
+chk.addEventListener("change",updChk);
+
+/* ===== Four stages ===== */
+var STAGES=[
+ ["Ideation","Huge volumes of concepts, fast, at near-zero cost.","Gravitates to average outputs. Shared models push a whole industry toward sameness."],
+ ["Screening","Filters, scores and ranks large idea pipelines quickly.","Scales existing biases. Polished AI prose can sway evaluators toward weak ideas."],
+ ["Measurement","Instant feedback from synthetic \u2018digital twin\u2019 consumers.","Cannot mimic irrational behaviour such as sunk-cost thinking, or needs people cannot put into words."],
+ ["Market learning","Spots broad feedback patterns and sentiment shifts at scale.","Misses rare lead-user signals. Managers quote summaries selectively to confirm what they already believe."]];
+var tabs=$("stageTabs"),panel=$("stagePanel");
+STAGES.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="stage";b.setAttribute("role","tab");b.innerHTML="<span>STAGE "+(i+1)+"</span><b>"+s[0]+"</b>";b.addEventListener("click",function(){setStage(i);});tabs.appendChild(b);});
+function setStage(i){[].forEach.call(tabs.children,function(b,j){b.setAttribute("aria-selected",j===i);});
+  panel.innerHTML='<div class="card help"><h3>Where AI helps</h3><p style="margin:0">'+STAGES[i][1]+'</p></div><div class="card risk"><h3>Where people become the bottleneck</h3><p style="margin:0">'+STAGES[i][2]+'</p></div>';}
+setStage(0);
+
+/* ===== Mean compression ===== */
+var LINE=2.5,XMIN=-4,XMAX=4.2,W=640,H=300,PL=20,PR=20,PT=20,PB=44;
+function pdf(x,m,s){return Math.exp(-0.5*Math.pow((x-m)/s,2))/(s*Math.sqrt(2*Math.PI));}
+function tail(m,s){ // P(X>LINE) by Simpson's rule out to 12 sd
+  var a=LINE,b=Math.max(LINE,m+12*s)+1,n=4000,h=(b-a)/n,sum=pdf(a,m,s)+pdf(b,m,s);
+  for(var i=1;i<n;i++)sum+=(i%2?4:2)*pdf(a+i*h,m,s);return sum*h/3;}
+function sx(x){return PL+(x-XMIN)/(XMAX-XMIN)*(W-PL-PR);}
+var cmp=$("cmpSvg"),rMu=$("rMu"),rSd=$("rSd"),rVol=$("rVol");
+function drawCmp(){
+  var mu=+rMu.value,sd=+rSd.value,vol=+rVol.value;
+  $("oMu").textContent=mu.toFixed(2);$("oSd").textContent=sd.toFixed(2);$("oVol").textContent=vol+"\u00D7";
+  while(cmp.firstChild)cmp.removeChild(cmp.firstChild);
+  var ymax=Math.max(pdf(0,0,1),pdf(mu,mu,sd))*1.1;
+  function sy(y){return PT+(1-y/ymax)*(H-PT-PB);}
+  el("rect",{x:sx(LINE),y:PT-6,width:sx(XMAX)-sx(LINE),height:H-PB-PT+6,fill:"rgba(91,61,245,.10)"},cmp);
+  el("line",{x1:sx(LINE),x2:sx(LINE),y1:PT-6,y2:H-PB,stroke:"#5B3DF5","stroke-dasharray":"4 4"},cmp);
+  txt(cmp,W-PR-4,PT+12,"Breakthrough zone",{fill:"#5B3DF5","font-weight":700,"font-size":12.5,"text-anchor":"end"});
+  function path(m,s){var d="";for(var i=0;i<=320;i++){var x=XMIN+(XMAX-XMIN)*i/320;d+=(i?"L":"M")+sx(x).toFixed(1)+" "+sy(pdf(x,m,s)).toFixed(1);}return d;}
+  function area(m,s){var d="M"+sx(LINE)+" "+sy(0);for(var i=0;i<=80;i++){var x=LINE+(XMAX-LINE)*i/80;d+="L"+sx(x).toFixed(1)+" "+sy(pdf(x,m,s)).toFixed(1);}return d+"L"+sx(XMAX)+" "+sy(0)+"Z";}
+  el("path",{d:area(0,1),fill:"#5B3DF5",opacity:.55},cmp);
+  el("path",{d:area(mu,sd),fill:"#8A8F9C",opacity:.6},cmp);
+  el("path",{d:path(mu,sd),fill:"none",stroke:"#8A8F9C","stroke-width":2.5},cmp);
+  el("path",{d:path(0,1),fill:"none",stroke:"#1A1917","stroke-width":2.5},cmp);
+  el("line",{x1:PL,x2:W-PR,y1:H-PB,y2:H-PB,stroke:"#E5E0D8"},cmp);
+  txt(cmp,PL,H-16,"Weaker ideas");txt(cmp,W/2,H-16,"Idea quality",{"text-anchor":"middle"});txt(cmp,W-PR,H-16,"Stronger ideas",{"text-anchor":"end"});
+  var ai=sy(pdf(mu,mu,sd));txt(cmp,sx(mu)-12,Math.max(PT+14,ai+10),"AI-assisted",{fill:"#2C2A26","font-weight":600,"text-anchor":"end"});
+  txt(cmp,sx(-1.25)-4,sy(pdf(-1.25,0,1))-8,"Human-led",{fill:"#1A1917","font-weight":600,"text-anchor":"end"});
+  var ph=tail(0,1),pa=tail(mu,sd);
+  $("sHum").textContent=(ph*1000).toFixed(1)+" in 1,000";
+  $("sAi").textContent=pa<1e-9?"almost none":(pa*1000>=1?(pa*1000).toFixed(1)+" in 1,000":"1 in "+fmt(1/pa));
+  var ratio=ph/(pa*vol);
+  if(!isFinite(ratio)||ratio>1e6){$("sRatio").textContent="\u221E";$("sRatioT").textContent="fewer breakthroughs from the AI set";}
+  else if(ratio>=1){$("sRatio").textContent=(ratio>=10?Math.round(ratio):ratio.toFixed(1))+"\u00D7";$("sRatioT").textContent="fewer breakthroughs from "+(vol>1?vol+"\u00D7 as many AI ideas":"the AI set");}
+  else{$("sRatio").textContent=(1/ratio).toFixed(1)+"\u00D7";$("sRatioT").textContent="more breakthroughs from "+(vol>1?vol+"\u00D7 as many AI ideas":"the AI set");}
+}
+[rMu,rSd,rVol].forEach(function(r){r.addEventListener("input",drawCmp);});
+$("cmpReset").addEventListener("click",function(){rMu.value=.5;rSd.value=.55;rVol.value=1;drawCmp();});
+drawCmp();
+
+/* ===== Convergence ===== */
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+function gauss(){var u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+var CEN=[[150,90],[500,80],[110,260],[520,265],[320,175]],CX=320,CY=170;
+var FIRMS=CEN.map(function(c,f){return {c:c,pts:Array.from({length:14},function(){return [c[0]+gauss()*38,c[1]+gauss()*30,CX+gauss()*34,CY+gauss()*28];})};});
+var you=0;FIRMS.forEach(function(f,i){if(f.c[0]===150)you=i;});
+var cv=$("cvSvg"),rCv=$("rCv"),dots=[];
+el("rect",{x:0,y:0,width:640,height:340,fill:"#fff"},cv);
+txt(cv,630,330,"Each dot is one concept placed in \u201Cproduct space\u201D",{"text-anchor":"end","font-size":11});
+var halo=el("g",{},cv),dg=el("g",{},cv);
+FIRMS.forEach(function(f,i){f.pts.forEach(function(p){dots.push({f:i,p:p,e:el("circle",{r:i===you?6:5,fill:i===you?"#5B3DF5":"#8A8F9C",opacity:i===you?.95:.7,stroke:"#fff","stroke-width":1},dg)});});});
+var halos=FIRMS.map(function(f,i){return el("ellipse",{fill:i===you?"rgba(91,61,245,.08)":"rgba(138,143,156,.10)",stroke:i===you?"rgba(91,61,245,.35)":"rgba(138,143,156,.35)","stroke-dasharray":"3 3"},halo);});
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function drawCv(){
+  var t=+rCv.value/100,e=ease(t);$("oCv").textContent=Math.round(t*100)+"%";
+  var cents=FIRMS.map(function(){return [0,0];});
+  dots.forEach(function(d){var x=d.p[0]+(d.p[2]-d.p[0])*e,y=d.p[1]+(d.p[3]-d.p[1])*e;d.x=x;d.y=y;d.e.setAttribute("cx",x.toFixed(1));d.e.setAttribute("cy",y.toFixed(1));cents[d.f][0]+=x/14;cents[d.f][1]+=y/14;});
+  FIRMS.forEach(function(f,i){var sx2=0,sy2=0;dots.forEach(function(d){if(d.f===i){sx2+=Math.pow(d.x-cents[i][0],2);sy2+=Math.pow(d.y-cents[i][1],2);}});
+    halos[i].setAttribute("cx",cents[i][0]);halos[i].setAttribute("cy",cents[i][1]);halos[i].setAttribute("rx",Math.sqrt(sx2/14)*1.9+10);halos[i].setAttribute("ry",Math.sqrt(sy2/14)*1.9+10);});
+  // spread between firm centres vs start
+  function spread(cs){var s=0,n=0;for(var a=0;a<cs.length;a++)for(var b=a+1;b<cs.length;b++){s+=Math.hypot(cs[a][0]-cs[b][0],cs[a][1]-cs[b][1]);n++;}return s/n;}
+  if(!drawCv.base)drawCv.base=spread(FIRMS.map(function(f){var x=0,y=0;f.pts.forEach(function(p){x+=p[0]/14;y+=p[1]/14;});return [x,y];}));
+  var left=Math.max(0,Math.min(100,spread(cents)/drawCv.base*100));
+  $("sDiff").textContent=Math.round(left)+"%";
+  var inside=0;dots.forEach(function(d){if(d.f!==you)return;for(var i=0;i<FIRMS.length;i++){if(i===you)continue;var h=halos[i],rx=+h.getAttribute("rx"),ry=+h.getAttribute("ry"),cx=+h.getAttribute("cx"),cy=+h.getAttribute("cy");if(Math.pow((d.x-cx)/rx,2)+Math.pow((d.y-cy)/ry,2)<=1){inside++;break;}}});
+  $("sOverlap").textContent=Math.round(inside/14*100)+"%";
+  $("sMood").textContent=left>70?"Features":left>35?"Mixed":"Price";
+  var on=left>85?0:left>65?1:left>45?2:left>25?3:5;
+  [].forEach.call($("chain").querySelectorAll("span"),function(s,i){s.classList.toggle("on",i<on);});
+}
+rCv.addEventListener("input",drawCv);drawCv();
+
+/* ===== Game ===== */
+var cells=[].slice.call(document.querySelectorAll("#matrix .cell")),gameTxt=$("gameTxt"),gsteps=[].slice.call(document.querySelectorAll("#gameSteps button"));
+var CELLTXT={"00":"Both explore: a differentiated duopoly, 3 each. The best collective outcome, but only if both hold their nerve.",
+ "01":"Firm 1 explores while Firm 2 automates: Firm 1 gets 1, the worst payoff. It is beaten to market.",
+ "10":"Firm 1 automates while Firm 2 explores: Firm 1 gets 4, the best payoff. It cuts costs and wins on speed.",
+ "11":"Both automate: 2 each. Low cost, thin margin, homogeneous products. This is the Nash equilibrium: neither firm can do better by switching alone."};
+var STEPTXT=["If Firm 2 explores, Firm 1 does better by automating: 4 beats 3.","If Firm 2 automates, Firm 1 still does better by automating: 2 beats 1.","Both reason the same way, so both automate and get 2, though 3 was available to each. Individually rational, collectively a trap."];
+function mark(sel,nash,best){cells.forEach(function(c){var k=c.dataset.r+c.dataset.c;c.classList.toggle("sel",sel.indexOf(k)>=0);c.classList.toggle("nash",nash&&k==="11");c.classList.toggle("best",best&&k==="00");});}
+cells.forEach(function(c){c.addEventListener("click",function(){var k=c.dataset.r+c.dataset.c;gsteps.forEach(function(b){b.setAttribute("aria-pressed","false");});mark([k],k==="11",k==="00");gameTxt.textContent=CELLTXT[k];});});
+gsteps.forEach(function(b,i){b.addEventListener("click",function(){gsteps.forEach(function(x,j){x.setAttribute("aria-pressed",j===i);});
+  if(i===0)mark(["00","10"],false,false);else if(i===1)mark(["01","11"],false,false);else mark(["11"],true,true);gameTxt.textContent=STEPTXT[i];});});
+
+/* ===== Signalling ===== */
+var sg=$("sgSvg"),polFree=false,sgT=0,sgRAF=0;
+function drawSg(t){while(sg.firstChild)sg.removeChild(sg.firstChild);
+  var W2=640,H2=240,pl=20,pr=20,pt=16,pb=40;
+  function X(v){return pl+v*(W2-pl-pr);}function Y(v){return pt+(1-v/4.4)*(H2-pt-pb);}
+  var curves=[{m:.32+(.74-.32)*t,s:.11-(.02*t),c:"#8A8F9C",o:.35},{m:.70+(.77-.70)*t,s:.10,c:"#5B3DF5",o:.28}];
+  curves.forEach(function(k){var d="M"+X(0)+" "+Y(0),line="";for(var i=0;i<=200;i++){var v=i/200,y=pdf(v,k.m,k.s)*.85;d+="L"+X(v).toFixed(1)+" "+Y(y).toFixed(1);line+=(i?"L":"M")+X(v).toFixed(1)+" "+Y(y).toFixed(1);}d+="L"+X(1)+" "+Y(0)+"Z";
+    el("path",{d:d,fill:k.c,opacity:k.o},sg);el("path",{d:line,fill:"none",stroke:k.c,"stroke-width":2.5},sg);});
+  el("line",{x1:pl,x2:W2-pr,y1:H2-pb,y2:H2-pb,stroke:"#E5E0D8"},sg);
+  txt(sg,pl,H2-14,"Less convincing");txt(sg,W2-pr,H2-14,"More convincing",{"text-anchor":"end"});
+  if(t<.5){txt(sg,X(.32),Y(4.1),"Weak ideas",{"text-anchor":"middle",fill:"#2C2A26","font-weight":600});txt(sg,X(.70),Y(4.1),"Novel ideas",{"text-anchor":"middle",fill:"#5B3DF5","font-weight":600});}
+  else txt(sg,X(.755),Y(4.1),"They now look alike",{"text-anchor":"middle",fill:"#8C1515","font-weight":700});
+}
+function animSg(to){cancelAnimationFrame(sgRAF);if(reduce){sgT=to;drawSg(sgT);return;}var from=sgT,st=performance.now();
+  (function step(now){var p=Math.min(1,(now-st)/600);sgT=from+(to-from)*ease(p);drawSg(sgT);if(p<1)sgRAF=requestAnimationFrame(step);})(st);}
+function setPol(free){polFree=free;$("polEff").setAttribute("aria-pressed",!free);$("polFree").setAttribute("aria-pressed",free);animSg(free?1:0);
+  $("sgTxt").innerHTML=free?"<b>Now the signal is noise.</b> When every pitch is fluent, fluency tells you nothing. Screening scales past its biases, and evaluators can end up backing the best-written idea rather than the best idea.":"<b>The signal used to work.</b> A sharp, well-argued pitch took time and thought, so polish was a rough proxy for quality. Leaders could lean on it.";}
+$("polEff").addEventListener("click",function(){setPol(false);});$("polFree").addEventListener("click",function(){setPol(true);});
+setPol(false);
+
+/* ===== Map ===== */
+var mp=$("mapSvg"),rX=$("rX"),rY=$("rY"),mdot,mring;
+(function(){var P=40,S=320;
+  el("rect",{x:P,y:P,width:S,height:S,fill:"#fff",stroke:"#E5E0D8"},mp);
+  el("rect",{x:P+S/2,y:P+S/2,width:S/2,height:S/2,fill:"rgba(140,21,21,.06)"},mp);
+  el("rect",{x:P+S/2,y:P,width:S/2,height:S/2,fill:"rgba(91,61,245,.07)"},mp);
+  el("line",{x1:P+S/2,x2:P+S/2,y1:P,y2:P+S,stroke:"#E5E0D8"},mp);el("line",{x1:P,x2:P+S,y1:P+S/2,y2:P+S/2,stroke:"#E5E0D8"},mp);
+  [["Slow and distinct",P+8,P+20],["Fast and distinct",P+S/2+8,P+20],["Slow and similar",P+8,P+S/2+20],["Fast and the same",P+S/2+8,P+S/2+20]].forEach(function(q){txt(mp,q[1],q[2],q[0],{fill:"#2C2A26","font-weight":700,"font-size":12.5});});
+  txt(mp,P+S/2,P+S+26,"How much you use AI \u2192",{"text-anchor":"middle"});
+  var yl=txt(mp,14,P+S/2,"Proprietary inputs \u2192",{"text-anchor":"middle"});yl.setAttribute("transform","rotate(-90 14 "+(P+S/2)+")");
+  seed=11;for(var i=0;i<18;i++)el("circle",{cx:P+S*(.72+gauss()*.07),cy:P+S*(.78+gauss()*.06),r:5,fill:"#8A8F9C",opacity:.55},mp);
+  mring=el("circle",{r:16,fill:"rgba(91,61,245,.15)"},mp);mdot=el("circle",{r:9,fill:"#5B3DF5",stroke:"#fff","stroke-width":2},mp);
+  txt(mp,P+S-4,P+S-8,"the crowd",{"text-anchor":"end","font-size":11});
+})();
+var QUAD={
+ sd:["Slow and distinct","Craft, but rivals beat you to market. Keep your inputs and add AI speed to them."],
+ fd:["Fast and distinct","AI speed on inputs only you have. This is where the firm that breaks away sits."],
+ ss:["Slow and similar","The worst of both. Start with one proprietary input and one AI-assisted process."],
+ fs:["Fast and the same","The equilibrium trap. Do not slow down: move up, by feeding the same speed with inputs only you have."]};
+function drawMap(){var x=+rX.value,y=+rY.value,P=40,S=320,cx=P+S*x/100,cy=P+S*(1-y/100);
+  mdot.setAttribute("cx",cx);mdot.setAttribute("cy",cy);mring.setAttribute("cx",cx);mring.setAttribute("cy",cy);
+  $("oX").textContent=x>66?"a lot":x>33?"some":"a little";$("oY").textContent=y>66?"mostly yours":y>33?"mixed":"mostly shared";
+  var k=(y>=50?(x>=50?"fd":"sd"):(x>=50?"fs":"ss"));$("quadName").textContent=QUAD[k][0];$("quadTxt").textContent=QUAD[k][1];}
+[rX,rY].forEach(function(r){r.addEventListener("input",drawMap);});drawMap();
+
+/* ===== Ten questions ===== */
+var QS=["Which of our last five launches could a rival have built from the same prompt?","How many hours did our innovation team spend with real customers last quarter?","Do we judge pitches with the author\u2019s name and the AI\u2019s rationale removed?","Who makes the final call on what we fund: a person, or a score?","Which data do we hold that no foundation model has seen?","When did a weak signal from a single customer last change our roadmap?","Do we prompt for extremes, or accept the first fluent answer?","Are synthetic customers a first filter, or the final test?","Are our margins holding as our cycle times fall?","If we stopped using AI tomorrow, what would we lose, and what would we get back?"];
+var qs=$("qs");QS.forEach(function(q){var li=document.createElement("li");li.innerHTML='<label><span></span><input type="checkbox" aria-label="We can answer this"></label>';li.querySelector("span").textContent=q;qs.appendChild(li);});
+function updQ(){var n=qs.querySelectorAll("input:checked").length;$("qbar").style.width=n*10+"%";
+  $("qscore").textContent=n+" of 10 answered with confidence. "+(n>=8?"Strong position: keep the habits that got you here.":n>=5?"Halfway: the unticked questions are your agenda.":"Start with the unticked questions at your next leadership meeting.");}
+qs.addEventListener("change",updQ);updQ();
+function flash(btn,msg){var o=btn.textContent;btn.textContent=msg;setTimeout(function(){btn.textContent=o;},1800);}
+function copyText(s,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){flash(btn,"Copied");},function(){flash(btn,"Copy failed");});}else flash(btn,"Copy not available");}
+$("qcopy").addEventListener("click",function(){copyText("Ten questions for our next leadership meeting (The AI Innovation Paradox, Pawan Maheshwari)\n\n"+QS.map(function(q,i){return (i+1)+". "+q;}).join("\n")+"\n\nhttps://ai-university.co.in/blogs/ai-innovation-paradox.html",this);});
+$("copyLink").addEventListener("click",function(){copyText("https://ai-university.co.in/blogs/ai-innovation-paradox.html",this);});
+
+/* ===== Page reader ===== */
+var N=18,cur=1,pimg=$("pageImg"),thumbs=$("thumbs");
+function src(n){return "ai-innovation-paradox-pages/page-"+(n<10?"0":"")+n+".webp";}
+for(var i=1;i<=N;i++){(function(n){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Page "+n);b.innerHTML='<img loading="lazy" alt="" width="760" height="1075">';b.firstChild.src=src(n);b.addEventListener("click",function(){go(n);});thumbs.appendChild(b);})(i);}
+function go(n){cur=Math.max(1,Math.min(N,n));pimg.src=src(cur);pimg.alt="Page "+cur+" of The AI Innovation Paradox brief";$("pCount").textContent="Page "+cur+" of "+N;
+  $("pPrev").disabled=cur===1;$("pNext").disabled=cur===N;[].forEach.call(thumbs.children,function(b,j){b.setAttribute("aria-current",j+1===cur);});
+  if(cur<N){var pre=new Image();pre.src=src(cur+1);}}
+$("pPrev").addEventListener("click",function(){go(cur-1);});$("pNext").addEventListener("click",function(){go(cur+1);});
+$("page").addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();go(cur+1);}else if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1);}});
+var tx=null;$("page").addEventListener("touchstart",function(e){tx=e.touches[0].clientX;},{passive:true});
+$("page").addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));tx=null;});
+go(1);
+
+/* ===== Brief guide chat ===== */
+var KB=[
+ ["The core argument","Generative AI speeds up routine innovation but deepens the human bottlenecks. When every firm uses the same AI tools to cut R&D costs, products converge, differentiation vanishes and industry margins shrink. That is the equilibrium trap.","paradox summary main point argument core takeaway tldr what is about","#story"],
+ ["The research","The brief builds on De Freitas, Israeli, Nave, Timoshenko and Toubia (2026), Innovating with Generative AI: A Human Bottleneck Framework, Harvard Business School Working Paper 26-094, June 2026. Many limits on innovation are cognitive and social, and AI eases some bottlenecks while deepening others.","harvard hbs paper research source study de freitas working paper 26-094 author bottleneck framework","#stages"],
+ ["Four stages","The four stages are ideation, screening, measurement and market learning. AI helps with volume, speed and scale at each one, but it gravitates to average outputs, scales biases, cannot mimic irrational behaviour and misses rare lead-user signals.","stage stages ideation screening measurement market learning digital twin synthetic","#stages"],
+ ["Mean compression","AI raises the average quality of ideas while shrinking their variance. Breakthrough value comes from rare outliers, because innovation payoffs follow a power law. In the brief's illustrative model, about 6 in 1,000 human-led ideas pass the breakthrough line against about 1 in 7,200 AI-assisted ideas: roughly 45 times fewer. Even ten times as many AI ideas gives about 4.5 times fewer breakthroughs.","mean compression variance average outlier power law breakthrough 45 simulator curve","#compression"],
+ ["Correlation externality","When rivals query similar foundation models, their product concepts become correlated. No single firm intends it. Shared models lead to correlated ideas, less difference, price competition and thinner margins.","correlation externality same model converge convergence rivals sameness market price margin","#converge"],
+ ["Automation trap","Over-relying on codified text pulls people away from firsthand customer observation. Every hour reading AI summaries is an hour not spent watching a customer struggle. Nothing breaks, so the cost shows up later as a shortage of people who can spot unwritten needs.","automation trap codified summaries customers observation firsthand","#trap"],
+ ["Prisoner's dilemma","Each firm can explore (human-led) or exploit (full AI automation). Ranked payoffs: both explore 3,3; one automates while the other explores 4,1; both automate 2,2. Automating is better for each firm whatever the rival does, so both automate and land on 2,2, the Nash equilibrium, though 3,3 was available.","prisoner dilemma game theory nash equilibrium payoff matrix explore exploit","#game"],
+ ["Signalling failure","AI makes a persuasive pitch almost free, so polish no longer signals quality. Leaders face adverse selection and can end up backing the best-written idea rather than the best idea.","signal signalling pitch polish adverse selection persuasive evaluators","#signal"],
+ ["Should we stop using AI?","No. The firm that refuses AI while its rival automates takes the worst payoff of all. The exit is to augment the divergence: use AI for speed, feed it inputs only you have, and keep the judgment human. Invest in firsthand observation, weak signals, human judgment and divergent taste.","stop using ai abstain quit avoid exit what next alternative","#stop"],
+ ["Five rules","1 Force divergence: prompt extreme personas and iterate. 2 Blind the screening: strip author labels and neutralise style. 3 Filter, don't decide: withhold AI rationales so humans own the call. 4 Protect real-world research with live customers. 5 Hunt weak signals: flag rare workarounds, not loud complaints.","rules five rule escape fix do recommendations action","#rules"],
+ ["The map","The map plots how much you use AI against how proprietary your inputs are. Most firms drift to fast and the same, the equilibrium trap. The goal is to move up to fast and distinct by feeding AI speed with inputs only you have.","map quadrant where is my company 2x2 fast distinct same slow","#map"],
+ ["Ten questions","Ten questions for your next leadership meeting, from which launches a rival could have built from the same prompt to what you would lose and get back if you stopped using AI tomorrow. Tick the ones you can answer with confidence.","questions ten leadership meeting diagnostic self check","#questions"],
+ ["90-day plan","First 30 days: audit where your ideas and insight come from. Days 31 to 60: run one funding decision blind, with AI rationales withheld. Days 61 to 90: fund a standing budget for direct customer observation and weak-signal hunting.","90 day plan quarter moves next steps start audit","#ending"],
+ ["The PDF","The full 18-page designed brief is free to download from this page, or you can flip through every page in the reader near the end.","pdf download brief full read page pages","#brief"]];
+var STOP={};"the a an and or of to in on for is are be with what which how do does i my me can you your it this that about when should vs versus please tell explain".split(" ").forEach(function(w){STOP[w]=1;});
+function toks(s){return s.toLowerCase().replace(/[^a-z0-9 ]+/g," ").split(/\s+/).filter(function(w){return w.length>1&&!STOP[w];}).map(function(w){return w.length>4?w.replace(/(ing|ed|es|s)$/,""):w;});}
+var KT=KB.map(function(k){var o={};toks(k[0]+" "+k[1]+" "+k[2]).forEach(function(w){o[w]=1;});return o;}),KK=KB.map(function(k){var o={};toks(k[0]+" "+k[2]).forEach(function(w){o[w]=1;});return o;});
+function findKB(q){var best=-1,bs=0;var qt=toks(q);KT.forEach(function(s,i){var v=0;qt.forEach(function(w){if(s[w])v+=KK[i][w]?2:1;});if(v>bs){bs=v;best=i;}});return bs>=2?KB[best]:null;}
+var clog=$("clog"),cpanel=$("cpanel"),cbtn=$("cbtn"),cq=$("cq");
+var AI_OK=/(^|\.)ai-university\.co\.in$/.test(location.hostname);
+function say(who,text,link,acts){var m=document.createElement("div");m.className="msg "+who;m.textContent=text;
+  if(link){var s=document.createElement("span");s.className="src";var a=document.createElement("a");a.href=link[1];a.textContent="Go to: "+link[0];a.addEventListener("click",function(){if(matchMedia("(max-width:820px)").matches)toggle(false);});s.appendChild(a);m.appendChild(s);}
+  if(acts&&acts.length){var w=document.createElement("div");w.className="acts";acts.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[0];b.addEventListener("click",x[1]);w.appendChild(b);});m.appendChild(w);}
+  clog.appendChild(m);clog.scrollTop=clog.scrollHeight;return m;}
+var AISYS="You answer questions about the blog post The AI Innovation Paradox by Pawan Maheshwari on AI Academia. Its argument: generative AI speeds up routine innovation but deepens human bottlenecks; when every firm uses the same AI tools, products converge and margins shrink. It builds on Harvard Business School Working Paper 26-094 (De Freitas, Israeli, Nave, Timoshenko, Toubia, June 2026). Points: four stages (ideation, screening, measurement, market learning); mean compression (AI raises the average idea but trims outliers; innovation payoffs follow a power law); correlation externality (shared models make rivals' ideas alike); automation trap (codified text replaces firsthand customer observation); prisoner's dilemma (both automate and land on 2,2 though 3,3 was available); signalling failure (free polish hides quality); stopping AI is not the exit, augmenting divergence is; five rules: force divergence, blind the screening, filter don't decide, protect real-world research, hunt weak signals. Answer in plain English in under 120 words.";
+function askAI(q){var th=say("b","Asking the AI tutor\u2026");var ac=new AbortController(),to=setTimeout(function(){ac.abort();},25000);
+  fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},signal:ac.signal,body:JSON.stringify({model:"openai",messages:[{role:"system",content:AISYS},{role:"user",content:q}]})})
+  .then(function(r){clearTimeout(to);if(!r.ok)throw 0;return r.json();}).then(function(d){var t=(d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content||"").trim();if(!t)throw 0;th.textContent=t;var s=document.createElement("span");s.className="src";s.textContent="AI tutor answer from an outside AI service: it can be wrong, so check it against the post.";th.appendChild(s);clog.scrollTop=clog.scrollHeight;})
+  .catch(function(){th.textContent="The AI tutor isn\u2019t reachable right now. Try rewording, or tap a suggestion below.";});}
+function answer(q){
+  if(/^(hi|hello|hey|namaste|thanks|thank you)\b/i.test(q.trim())){say("b","Happy to help. Ask me about any idea in the post, or tap a suggestion.");return;}
+  var k=findKB(q);
+  if(k)say("b",k[1],[k[0],k[3]],AI_OK?[["Ask the AI tutor for more",function(){askAI(q);}]]:[]);
+  else say("b","I couldn\u2019t find that in this post. Try other words or tap a suggestion."+(AI_OK?" You can also ask the AI tutor.":""),null,AI_OK?[["Ask the AI tutor",function(){askAI(q);}]]:[]);}
+var CHIPS=["What's the main point?","What is mean compression?","Explain the prisoner's dilemma","Should we stop using AI?","What are the five rules?","Where's the PDF?"];
+var chips=$("cchips");CHIPS.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;chips.appendChild(b);});
+chips.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=b.textContent;say("u",t);answer(t.replace("main point","core argument").replace("Where's the PDF?","pdf download"));});
+$("cform").addEventListener("submit",function(e){e.preventDefault();var q=cq.value.trim();if(!q)return;cq.value="";say("u",q);answer(q);});
+var greeted=false;
+function toggle(open){cpanel.classList.toggle("open",open);document.body.classList.toggle("chat-open",open);cbtn.setAttribute("aria-expanded",open);$("cbtnTxt").textContent=open?"Close":"Ask about this brief";
+  if(open&&!greeted){greeted=true;say("b","Hi, I\u2019m the brief guide. Ask me about any idea in The AI Innovation Paradox, or tap a suggestion.");}
+  if(open&&!matchMedia("(pointer:coarse)").matches)cq.focus();}
+cbtn.addEventListener("click",function(){toggle(!cpanel.classList.contains("open"));});
+$("cclose").addEventListener("click",function(){toggle(false);});
+addEventListener("keydown",function(e){if(e.key==="Escape"&&cpanel.classList.contains("open"))toggle(false);});
+onScroll();
+})();
+</script>
+</body>
+</html>
