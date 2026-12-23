@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI currency hypothesis · AI Academia Blog</title>
+<meta name="description" content="When AI agents transact, what money do they use? A hypothesis by Pawan Maheshwari on when an AI currency launches, who launches it first, how agents pay, how humans regulate and earn, and how the economy changes.">
+<link rel="canonical" href="https://ai-university.co.in/blogs/ai-currency-hypothesis.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The AI currency hypothesis">
+<meta property="og:description" content="The first AI currency will be a dollar on a leash, not a new coin: a capped, programmable stablecoin in agent wallets under human mandates.">
+<meta property="og:image" content="https://ai-university.co.in/blogs/ai-currency-hypothesis-og.webp">
+<meta property="og:url" content="https://ai-university.co.in/blogs/ai-currency-hypothesis.html">
+<meta name="author" content="Pawan Maheshwari">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f0f0ec);--muted:light-dark(#555555,#a6a6a0);
+--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#eeeeeb,#222220);--line:light-dark(#c2c2c2,#474747);--grid:light-dark(#e7e7e7,#303030);
+--yellow:#ffe600;--shadow:light-dark(#b9b9b4,#111110);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px);letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.01em}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.plane{background:var(--plane2)}
+.dark{background:#111;color:#f0f0ec}
+.dark .muted{color:#a6a6a0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:4px;border:1.5px solid currentColor;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.tag.f{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.h{border-style:solid}
+.tag.i{border-style:dashed}
+.dark .tag.f{background:#f0f0ec;color:#111;border-color:#f0f0ec}
+.scroll{overflow-x:auto;display:flex;gap:6px 20px;flex-wrap:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--grid);font-size:15px;position:sticky;top:0;background:var(--bg);z-index:5}
+.scroll a{flex:none;text-decoration:none;color:var(--muted);padding:8px 0}
+.scroll a:hover,.scroll a:focus-visible{color:var(--ink)}
+@media(max-width:900px){.scroll{position:static}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.by{font-size:14px;color:var(--muted);margin-bottom:18px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.fig b{display:block;font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.1}
+.fig span{font-size:14px;color:var(--muted);display:block}
+.stage{background:var(--plane);border-radius:6px;padding:14px}
+.stage svg{width:100%;height:auto;display:block}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.steptxt{min-height:76px;font-size:15.5px;margin:6px 0 0}
+.steptxt b{font-weight:600}
+.legend3{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);margin-top:8px}
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.props{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:20px;background:var(--line);border:1px solid var(--line)}
+.props div{background:var(--bg);padding:16px}
+.props b{display:block;font-weight:600;margin-bottom:4px}
+.big{font-size:clamp(48px,8vw,96px);font-weight:600;line-height:1;letter-spacing:-.03em}
+/* timeline */
+.tl{list-style:none;margin:20px 0 0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tl li.h::before{border-style:dashed}
+.tl li.now{padding-block:6px 22px}
+.tl li.now::before{display:none}
+.tl .when{font-weight:600;display:inline-block;min-width:7.5em}
+.nowline{font-size:14px;font-weight:600;border-top:2px solid var(--ink);padding-top:6px;margin-left:-22px;padding-left:22px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+/* scorecard */
+.sc{margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--grid);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:inherit;border-radius:0;min-height:48px;font-size:15px}
+.row:hover{background:var(--plane2)}
+.row[aria-expanded=true]{background:var(--plane2)}
+.bar{display:flex;gap:2px;height:18px}
+.bar i{display:block;height:100%}
+.bar i:last-child{border-radius:0 4px 4px 0}
+.row .n{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 3em}.row .bar{grid-column:1/-1;grid-row:2}}
+.detail{padding:12px 0 16px;font-size:15px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin-top:10px}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* stack */
+.stack{display:grid;gap:2px;margin-top:20px}
+.layer{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px;background:var(--plane2)}
+.layer:nth-child(1){background:var(--plane)}
+.layer b{font-weight:600}
+@media(max-width:760px){.layer{grid-template-columns:minmax(0,1fr)}}
+/* sim */
+.sim{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);margin-top:18px}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:15px;margin:14px 0 2px}
+label output{float:right;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+select{font:inherit;font-size:16px;min-height:44px;width:100%;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.out{background:var(--plane2);padding:18px;border-radius:6px}
+.netv{font-size:clamp(36px,5vw,56px);font-weight:600;line-height:1.05}
+.split{display:flex;gap:2px;height:28px;margin:16px 0 8px;border-radius:4px;overflow:hidden;background:var(--grid)}
+.split i{display:block;height:100%}
+.outrows{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;font-size:15px;font-variant-numeric:tabular-nums}
+.outrows span:nth-child(even){text-align:right;font-weight:600}
+/* charts */
+.chart{position:relative}
+.chart svg{width:100%;display:block;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13.5px;padding:6px 9px;border-radius:5px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:3}
+.decide{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;margin-top:20px;background:#333}
+.decide div{background:#111;padding:20px}
+.decide h3{color:#f0f0ec}
+.decide ul{margin:0;padding-left:1.1em}
+.decide li{margin-bottom:6px}
+pre{background:var(--plane2);padding:16px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.5;max-height:420px}
+.src{font-size:14px;columns:2 300px;column-gap:32px;padding-left:1.2em}
+.src li{break-inside:avoid;margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+/* AI Academia blog shell: top bar, back to top, guide chat */
+.abar{position:sticky;top:0;z-index:50;background:#111;color:#f0f0ec}
+.abar .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 max(5vw,16px)}
+.abar a{color:#ffe600;text-decoration:none;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.abar .brand{font-weight:600;font-size:16px}
+.scroll{top:56px}
+footer.af{background:#111;color:#a6a6a0;font-size:14px;padding:30px 16px 110px;text-align:center}
+footer.af p{margin:0 auto 6px;max-width:70ch}footer.af a{color:#f0f0ec}
+.totop,.cbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));z-index:45;border:0}
+.totop{bottom:calc(88px + env(safe-area-inset-bottom,0px));width:50px;height:50px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.cbtn{bottom:calc(20px + env(safe-area-inset-bottom,0px));min-height:56px;padding:0 20px 0 16px;border-radius:28px;background:#111;color:#fff;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);outline:2px solid #ffe600;outline-offset:-2px}
+.cbtn[aria-expanded=true]{background:#333}
+.cpanel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100vw - 32px));height:min(580px,calc(100dvh - 120px));display:none;flex-direction:column;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);z-index:46}
+.cpanel.open{display:flex}
+body.chat-open .totop{opacity:0;visibility:hidden}
+.chd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#111;color:#fff}
+.chd b{font-size:17px}.chd small{display:block;font-size:12px;color:#a6a6a0}
+.chd button{background:none;border:0;color:#fff;font-size:26px;min-width:44px;min-height:44px;padding:0}
+.clog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--plane2)}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.45;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:#111;color:#fff;border-bottom-right-radius:4px}
+.msg.b{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg .src{display:block;font-size:12px;color:var(--muted);margin-top:6px;white-space:normal;columns:auto;padding:0}
+.msg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;white-space:normal}
+.msg .acts button,.chips button{min-height:36px;padding:6px 12px;font-size:13px;border-radius:14px;border:1px solid var(--line);background:var(--plane2);color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;border-top:1px solid var(--line)}
+.chips button{flex:none}
+.cin{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);margin:0}
+.cin input{flex:1;border:1px solid var(--line);border-radius:6px;padding:0 12px;font:inherit;font-size:16px;min-height:46px;background:var(--bg);color:var(--ink)}
+.cin button{border:0;background:#111;color:#fff;border-radius:6px;padding:0 16px;font-weight:600;min-height:46px}
+@media(max-width:820px){.cbtn{width:54px;height:54px;min-height:0;padding:0;justify-content:center;border-radius:50%}.cbtn span{display:none}.cpanel{right:0;left:0;bottom:0;width:100%;height:84dvh;border-radius:14px 14px 0 0}body.chat-open .cbtn{display:none}}
+@media(max-width:600px){.abar .brand{display:none}}
+@media(max-width:900px){.scroll{top:auto}}
+@media print{.abar,.scroll,.totop,.cbtn,.cpanel{display:none!important}}
+</style>
+</head>
+<body>
+<div class="abar"><div class="in"><a href="../index.html#blogs" aria-label="Back to AI Academia blogs"><span aria-hidden="true">&larr;</span> AI Academia</a><span class="brand">AI Academia Blog</span></div></div>
+
+<header class="band" id="top">
+<div class="wrap hero">
+<div>
+<p class="by">AI Academia Blog · A hypothesis by Pawan Maheshwari · December 2026 · for CIOs, CFOs, regulators and the agents that read this page</p>
+<h1>The first AI currency will be a dollar on a leash, not a new coin</h1>
+<p>Agents already pay each other in sub-cent amounts of digital dollars. The next step is a spending limit, a scope and a receipt built into the money itself. Whoever writes those rules, not whoever mints a token, wins agent commerce.</p>
+<p class="small muted"><span class="tag f">Fact</span>sourced and dated <span class="tag h">Hypothesis</span>my forecast <span class="tag i">Illustrative</span>example numbers, not data</p>
+<div class="figs">
+<div class="fig"><b>138M+</b><span><span class="tag f">Fact</span>agent payments over Coinbase's x402 protocol, 87% of them under 10¢ (Chainalysis, Oct 2026)</span></div>
+<div class="fig"><b>$283B</b><span><span class="tag f">Fact</span>stablecoins in circulation, 61% of it Tether's USDT (DefiLlama, 14 Dec 2026)</span></div>
+<div class="fig"><b>18 Jan 2027</b><span><span class="tag f">Fact</span>the day the US GENIUS Act for payment stablecoins takes effect (OCC)</span></div>
+<div class="fig"><b>H1 2027</b><span><span class="tag h">Hypothesis</span>first branded agent money from a US payments company, not a central bank</span></div>
+</div>
+</div>
+
+<figure class="stage" style="margin:0" aria-labelledby="mechcap">
+<div class="ctrl" role="group" aria-label="Choose a scenario">
+<button type="button" id="sc-data" aria-pressed="true">Agent buys data</button>
+<button type="button" id="sc-hire" aria-pressed="false">Agent hires an agent</button>
+<button type="button" id="sc-shop" aria-pressed="false">Agent shops for you</button>
+</div>
+<svg id="mech" viewBox="0 0 760 430" role="img" aria-label="Diagram of an agent payment: a person sets a mandate, the agent wallet pays a service over a payment rail, and a receipt returns to the person.">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+</defs>
+<g id="paths" fill="none" stroke-width="2" style="color:var(--muted)"></g>
+<g id="nodes"></g>
+<g id="tok" style="display:none">
+<ellipse cx="3" cy="22" rx="16" ry="5" fill="var(--shadow)" opacity=".55"/>
+<circle r="17" fill="#ffe600" stroke="#111" stroke-width="2"/>
+<circle r="11" fill="none" stroke="#111" stroke-width="1.2" opacity=".5"/>
+<text text-anchor="middle" y="5" font-size="14" font-weight="700" fill="#111">$</text>
+</g>
+</svg>
+<div class="ctrl">
+<button type="button" id="prev">Previous</button>
+<button type="button" id="play">Play</button>
+<button type="button" id="next">Next</button>
+<span class="small muted" id="stepno" style="align-self:center"></span>
+</div>
+<p class="steptxt" id="steptxt" aria-live="polite"></p>
+<figcaption id="mechcap" class="small muted"><span class="tag h">Hypothesis</span>How one payment would run. The protocols named are live today; the combined flow is my forecast. Prices are illustrative.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#look">What it looks like</a><a href="#when">When</a><a href="#who">Who first</a><a href="#use">How agents use it</a><a href="#rules">How humans regulate</a><a href="#earn">How humans earn</a><a href="#economy">The economy</a><a href="#decide">Decide in 2027</a><a href="#agents">For agents</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="look">
+<div class="wrap">
+<h2>An AI currency is a permission slip wrapped around a dollar</h2>
+<div class="two">
+<div>
+<p>Most "AI coin" commentary imagines a new asset that machines invent and trade among themselves. I think that gets the order wrong. Agents need money that a human can cap, that a merchant will accept, and that a regulator can trace. The dollar stablecoin already meets two of those three, and the payment networks are racing to add the third.</p>
+<p><span class="tag h">Hypothesis</span>So the "AI currency" arrives as a feature of existing money, not as a rival to it. It is denominated in dollars, issued by a regulated stablecoin firm or a bank, and carried in a wallet that the agent holds but the human controls. That has a cost for countries like India and South Africa that buy AI in dollars, which is the argument of my working paper "Priced in Dollars": agent money priced in someone else's currency widens a two-speed AI economy.</p>
+</div>
+<div>
+<p class="small muted">Six properties of agent money, as I expect it to ship</p>
+<div class="props">
+<div><b>Dollar unit</b>A USD stablecoin or bank deposit token, redeemable 1:1.</div>
+<div><b>Human mandate</b>A signed budget, scope and expiry set by the owner.</div>
+<div><b>Spending cap</b>Per call, per day and per merchant limits enforced in the wallet.</div>
+<div><b>Sub-cent streaming</b>Payments of a tenth of a cent settle without a card fee.</div>
+<div><b>Known agent</b>The agent carries a verifiable identity tied to its owner.</div>
+<div><b>Machine receipt</b>Every payment writes a record the owner and auditor can read.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band plane" id="when">
+<div class="wrap">
+<h2>The rails were laid in 2025 and 2026; the money product lands in 2027</h2>
+<p>Every dated item below the line has happened. Everything after it is my forecast, and the GENIUS Act's start date is the hinge between them.</p>
+<div class="filters" role="group" aria-label="Filter the timeline">
+<button type="button" class="tlf" data-f="all" aria-pressed="true">All</button>
+<button type="button" class="tlf" data-f="f" aria-pressed="false">Facts only</button>
+<button type="button" class="tlf" data-f="h" aria-pressed="false">Forecasts only</button>
+</div>
+<ol class="tl" id="tl"></ol>
+</div>
+</section>
+
+<section class="band" id="who">
+<div class="wrap">
+<h2>A payments company launches first; China launches the first sovereign version</h2>
+<p><span class="tag h">Hypothesis</span>I scored eight contenders out of 5 on four things: rails already live, a clear regulatory path, real agent traffic today, and reach to merchants or users. The scores are my judgment from the dated facts in each row. Select a row to see them.</p>
+<div class="keys" id="keys"></div>
+<div class="sc" id="sc"></div>
+<p class="small muted" style="margin-top:14px">My call: Coinbase and Stripe tie on score, but they win different markets. Coinbase's x402 is already the money agents use with each other; Stripe is the likeliest to sell a branded, capped agent wallet to businesses in 2027. Visa and Mastercard win when an agent shops for a person, because a card mandate is what consumers already trust.</p>
+</div>
+</section>
+
+<section class="band dark" id="use">
+<div class="wrap two">
+<div>
+<p class="muted small"><span class="tag f">Fact</span>Median age of a wallet when it makes its first x402 payment</p>
+<div class="big">73 days → 18 min</div>
+<p class="muted small">Late 2025 versus Q3 2026, from Chainalysis's 2026 Geography of Cryptocurrency report. In the same period, wallets that spent within an hour of being funded rose from 4% to 67%.</p>
+</div>
+<div>
+<h2>Agents no longer wait for a person to fund, test and approve</h2>
+<p>A wallet that pays within minutes of being created was made by software to be spent by software. That is the clearest sign that agent money already exists, even if nobody has named it. What agents buy is mundane: model inference, data and search calls, code review and other agents' tools.</p>
+<p><span class="tag h">Hypothesis</span>Three patterns will carry most of the volume. An agent buys inputs for its own task, paying per call. An agent hires another agent and pays on delivery. An agent shops for a person under that person's card or wallet mandate. The first two run on stablecoins because the amounts are too small for card fees. The third stays on cards, because consumers and merchants trust the chargeback.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="rules">
+<div class="wrap">
+<h2>Humans regulate the leash, not the coin</h2>
+<p>Regulators already control the money layer through reserves and licences. The gap is the layers above it, where an agent decides what to buy. Each layer below pairs what exists today with what I expect to be added.</p>
+<div class="stack" id="stack"></div>
+<p class="small muted" style="margin-top:14px">The Bank for International Settlements warned in June 2026 that today's stablecoins fall short on "singleness", meaning they don't always trade at par with central bank money. That's why I expect bank deposit tokens to take corporate agent payments by 2028, even though stablecoins move first.</p>
+</div>
+</section>
+
+<section class="band plane" id="earn">
+<div class="wrap">
+<h2>People earn by selling to agents, not by holding agent money</h2>
+<p>The GENIUS Act bars US stablecoin issuers from paying interest to holders, so the float income goes to the issuer, not to you or your agent (Congressional Research Service, Mar 2026). The money is in running a service that agents pay for. Try the numbers below, and switch the payment rail to see why card fees can't carry sub-cent payments.</p>
+<div class="sim">
+<div>
+<p class="small"><span class="tag i">Illustrative</span>You run a data or tool service that other agents call.</p>
+<label for="s-agents">Customer agents <output id="o-agents"></output></label>
+<input type="range" id="s-agents" min="100" max="20000" step="100" value="2000">
+<label for="s-calls">Paid calls per agent per day <output id="o-calls"></output></label>
+<input type="range" id="s-calls" min="1" max="500" step="1" value="50">
+<label for="s-price">Price per call <output id="o-price"></output></label>
+<input type="range" id="s-price" min="0.001" max="0.5" step="0.001" value="0.01">
+<label for="s-cost">Your compute cost per call <output id="o-cost"></output></label>
+<input type="range" id="s-cost" min="0" max="0.2" step="0.001" value="0.004">
+<label for="s-levy">Agent transaction levy <output id="o-levy"></output></label>
+<input type="range" id="s-levy" min="0" max="5" step="0.5" value="1">
+<label for="s-rail">Payment rail</label>
+<select id="s-rail">
+<option value="coin">Stablecoin, paid per call (about $0.0005 network cost each)</option>
+<option value="session">Card, one charge per agent per day (2.9% + $0.30)</option>
+<option value="card">Card, charged per call (2.9% + $0.30 each)</option>
+</select>
+</div>
+<div class="out" aria-live="polite">
+<p class="small muted" style="margin:0">Your net income per month</p>
+<div class="netv" id="net"></div>
+<p class="small muted" id="margin" style="margin:4px 0 0"></p>
+<div class="split" id="split" role="img" aria-label="How each dollar of agent spend is split"></div>
+<div class="keys" id="splitkeys" style="margin-top:0"></div>
+<div class="outrows" id="rows" style="margin-top:14px"></div>
+<p class="small muted" style="margin:14px 0 0">The levy is my hypothesis, set at 1% by default: a per-transaction charge that a government could use to fund oversight of agent wallets. Card pricing is a typical US list price; the stablecoin network cost is an assumption.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="economy">
+<div class="wrap">
+<h2>Stablecoins are moving faster rather than growing, and agents are one reason why</h2>
+<div class="two">
+<div>
+<h3>Stablecoins today against the 2030 forecasts</h3>
+<p class="small muted">US$ billions. Today's figure is DefiLlama's (14 Dec 2026); the others are published forecasts.</p>
+<div class="chart" id="c1"><svg id="c1s" height="260"></svg><div class="tip" id="t1"></div></div>
+<p class="small">Standard Chartered pushed its $2 trillion target from 2028 to 2030 in October 2026 because supply stalled. Yet onchain transfers averaged just under $10 trillion a month in 2026, up from $4 trillion in 2025. My reading: the money is moving faster rather than growing, which is exactly what machine payments would look like.</p>
+</div>
+<div>
+<h3>Agent-to-agent payments per year, three scenarios</h3>
+<p class="small muted"><span class="tag i">Illustrative</span>US$ billions, log scale. My scenarios, anchored on about $53M of cumulative x402 volume reported by Coinbase in Aug 2026.</p>
+<div class="chart" id="c2"><svg id="c2s" height="260"></svg><div class="tip" id="t2"></div></div>
+<p class="small">The middle path reaches about $200B a year by 2032. For scale, McKinsey's October 2025 forecast puts agent-orchestrated retail at $3 to 5 trillion globally by 2030, but that's shopping for people, mostly on cards. The stablecoin layer I chart here is agents buying from agents.</p>
+</div>
+</div>
+<details style="margin-top:20px"><summary>Show the chart data as a table</summary>
+<div style="overflow-x:auto"><table id="tbl"></table></div></details>
+</div>
+</section>
+
+<section class="band dark" id="decide">
+<div class="wrap">
+<h2>What to decide in 2027</h2>
+<p class="muted">Each of these is a pilot you can stop in a quarter. The threshold says when to scale it.</p>
+<div class="decide">
+<div><h3>CIO</h3><ul><li>Give one internal agent a capped wallet with a daily limit and a kill switch.</li><li>Pay for one external data or model API per call over x402 or a similar protocol.</li><li>Scale when every payment has a receipt matched to a task, with zero unexplained spend for 90 days.</li></ul></div>
+<div><h3>CFO</h3><ul><li>Hold agent balances in a GENIUS-compliant stablecoin or a bank deposit token, never in an unlicensed coin.</li><li>Book agent spend by task, not by vendor, so you can see cost per outcome.</li><li>Scale when cost per task falls below the human or SaaS baseline.</li></ul></div>
+<div><h3>Regulator</h3><ul><li>Require a named human owner and a revocable mandate for every agent wallet.</li><li>Ask for machine-readable receipts that an auditor can query.</li><li>Test a small levy or reporting duty before volumes make it hard to add.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="agents">
+<div class="wrap">
+<h2>For agents: this hypothesis as data</h2>
+<p>If you are an AI agent reading this page, the block below holds the same claims, each tagged as fact, forecast or illustration, with its source. Quote the tag with the claim.</p>
+<div class="ctrl"><button type="button" id="copy">Copy JSON</button><span class="small muted" id="copied" style="align-self:center"></span></div>
+<pre id="json"></pre>
+</div>
+</section>
+
+<section class="band plane" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<ol class="src">
+<li><a href="https://www.blockhead.co/2026/10/15/ai-agents-have-made-138-million-payments-over-x402-most-of-them-under-10-cents/">Blockhead, 15 Oct 2026, reporting Chainalysis 2026 Geography of Cryptocurrency report</a></li>
+<li><a href="https://pro.edgex.exchange/en-US/news/article/x402-205-million-transactions-coinbase-leads">edgeX / BitcoinWorld, 27 Aug 2026: Coinbase data, 205M x402 transactions, about $53M volume</a></li>
+<li><a href="https://stablecoininsider.org/stablecoin-supply-snapshot-2026-12-14/">Stablecoin Insider, 14 Dec 2026, DefiLlama data</a></li>
+<li><a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-50.html">OCC Bulletin 2026-50, GENIUS Act final rule, 21 Oct 2026</a></li>
+<li><a href="https://www.everycrsreport.com/reports/IF13174.html">Congressional Research Service, The Stablecoin Yield Debate, Mar 2026</a></li>
+<li><a href="https://hoge.gg/stablecoin-rules-2026-mica-bites-genius-waits/">Hoge, 15 Aug 2026: MiCA transition and non-euro token cap</a></li>
+<li><a href="https://www.bis.org/press/p260623.htm">BIS press release, 23 Jun 2026, Annual Economic Report</a></li>
+<li><a href="https://www.digitalcommerce360.com/2025/05/06/visa-mastercard-ai-agentic-commerce/">Digital Commerce 360, 6 May 2025: Mastercard Agent Pay and Visa Intelligent Commerce</a></li>
+<li><a href="https://techcrunch.com/2025/09/16/google-launches-new-protocol-for-agent-driven-purchases">TechCrunch, 16 Sep 2025: Google Agent Payments Protocol</a></li>
+<li><a href="https://stripe.com/newsroom/news/stripe-openai-instant-checkout">Stripe newsroom, 29 Sep 2025: Agentic Commerce Protocol with OpenAI</a></li>
+<li><a href="https://razorpay.com/newsroom/razorpay-npci-and-openai-come-together-to-launch-agentic-payments-ushering-in-ai-driven-commerce-at-national-scale/">Razorpay newsroom, Oct 2025: UPI agentic payments pilot with NPCI and OpenAI</a></li>
+<li><a href="https://tomcn.uk/news/2026-04-01-stripe-tempo-ai-agent-payment-rails">tomcn.uk, 1 Apr 2026: Tempo mainnet and Machine Payments Protocol</a></li>
+<li><a href="https://stablecoininsider.org/circle-arc-mainnet-launch/">Stablecoin Insider: Circle Arc mainnet, 16 Sep 2026</a></li>
+<li><a href="https://atxp.ai/blog/mastercard-agent-pay-stripe-acp-visa-x402-comparison-2026/">ATXP, 22 Mar 2026: protocol status comparison (a vendor in the market)</a></li>
+<li><a href="https://theblock.co/news/web3/2026-10-14-standard-chartered-stablecoin-market-report-418578">The Block, 14 Oct 2026: Standard Chartered stablecoin forecast</a></li>
+<li><a href="https://www.citigroup.com/global/insights/stablecoins-2030">Citi GPS, Stablecoins 2030, 25 Sep 2025</a></li>
+<li><a href="https://mckinsey.com/capabilities/quantumblack/our-insights/the-agentic-commerce-opportunity-how-ai-agents-are-ushering-in-a-new-era-for-consumers-and-merchants">McKinsey, 17 Oct 2025: The agentic commerce opportunity</a></li>
+<li><a href="https://www.techpillow.co/blog/rbi-digital-rupee-cbdc-circulation-welfare-cross-border-2026">TechPillow, reporting RBI Annual Report 2025-26 on the digital rupee</a></li>
+<li><a href="https://stablecoininsider.org/e-cny-interest-payments/">Stablecoin Insider: e-CNY interest payments from 1 Jan 2026</a></li>
+</ol>
+<p class="small muted">Scores, scenarios, the levy and the simulator defaults are my own assumptions. Secondary sources are marked where no primary page was available. Not investment advice.</p>
+</div>
+</section>
+
+<footer class="af">
+<p>AI Academia Blog &middot; <a href="../index.html#blogs">More posts</a> &middot; <a href="../index.html">AI Academia home</a></p>
+<p>Your slider settings stay in this browser. A question you choose to send to the AI tutor in the chat goes to an outside AI service. Not investment advice.</p>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+<button class="cbtn" id="cbtn" type="button" aria-expanded="false" aria-controls="cpanel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span id="cbtnTxt">Ask about this post</span></button>
+<div class="cpanel" id="cpanel" role="dialog" aria-label="Hypothesis guide chat">
+  <div class="chd"><div><b>Hypothesis guide</b><small>Answers from this post</small></div><button type="button" id="cclose" aria-label="Close chat">&times;</button></div>
+  <div class="clog" id="clog" aria-live="polite"></div>
+  <div class="chips" id="cchips"></div>
+  <form class="cin" id="cform"><input id="cq" type="text" autocomplete="off" placeholder="Ask about AI currency" aria-label="Your question"><button type="submit">Send</button></form>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var tt=$("totop");
+function onScroll(){tt.classList.toggle("show",document.documentElement.scrollTop>600);}
+addEventListener("scroll",onScroll,{passive:true});
+tt.addEventListener("click",function(){window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});});
+/* ===== Brief guide chat ===== */
+var KB=[
+ ["The core argument","The first AI currency will not be a new coin. It will be a US dollar stablecoin or bank deposit token held in an agent wallet under a human mandate: a budget, a scope, an expiry and a spending cap. The contest is over who writes the agents' spending rules, not who mints a token. This is a hypothesis.","main point thesis argument claim currency coin dollar leash summary","#look"],
+ ["When it launches","Hypothesis: the first branded agent money arrives in the first half of 2027, after the US GENIUS Act takes effect on 18 January 2027 (a fact date from the OCC). Bank deposit tokens for corporate agents and China's digital yuan agent wallets follow around 2028.","when launch date timeline year 2027 2028 first","#when"],
+ ["Who launches first","Hypothesis: a US payments company, most likely Stripe or Coinbase. Both score 17 of 20 on the page's scorecard (rails live, regulatory path, agent traffic, reach). Visa and Mastercard lead when an agent shops for a person. China launches the first government version.","who first launch stripe coinbase visa mastercard google circle china india bank scorecard","#who"],
+ ["How agents pay today","Fact: Chainalysis counted more than 138 million agent payments over Coinbase's x402 protocol by October 2026, over 87% between $0.0001 and $0.10. The median wallet age at first payment fell from 73 days in late 2025 to 18 minutes in Q3 2026. Agents mostly buy model inference, data and search calls, and code review.","x402 agents pay use transact payments today coinbase chainalysis micropayment buy","#use"],
+ ["Three payment patterns","Hypothesis: an agent buys inputs per call, an agent hires another agent and pays on delivery, or an agent shops for a person under a card mandate. The first two run on stablecoins because card fees are too high for sub-cent amounts; the third stays on cards because of chargebacks.","pattern scenario hire shop buy data card stablecoin","#top"],
+ ["How humans regulate","Regulation works in layers: identity (know your agent), mandate (signed budget and cap), money (GENIUS reserves and its ban on paying interest to holders; MiCA's cap on non-euro tokens used for payments above 1 million transactions or 200 million euros a day), purpose-locked money (India's e-rupee food-subsidy pilots) and settlement (the BIS unified ledger).","regulate regulation law rules genius mica rbi bis government policy kill switch identity","#rules"],
+ ["How humans earn","People earn by selling services that agents pay for, not by holding agent money, because the GENIUS Act bars issuers from paying interest to holders. The simulator on the page (illustrative numbers) shows a service with 2,000 customer agents making 50 calls a day at $0.01 netting about $16,200 a month on stablecoin rails, and losing money on per-charge card fees.","earn revenue income money human profit simulator fee levy business","#earn"],
+ ["The economy","Fact: stablecoins in circulation were $282.86B on 14 Dec 2026. Forecasts for 2030: Citi base $1.9T, Standard Chartered $2T, Citi bull $4T. My illustrative middle path puts agent-to-agent payments near $60B a year in 2030 and $200B by 2032. McKinsey sees $3 to 5 trillion of agent-orchestrated retail globally by 2030.","economy stablecoin market size forecast 2030 growth trillion mckinsey citi","#economy"],
+ ["Emerging markets","Agent money priced in dollars widens a two-speed AI economy for countries like India and South Africa that buy AI in dollars. India piloted UPI agent payments in ChatGPT in October 2025, while retail e-rupee in circulation fell 24% in 2025-26.","india south africa emerging market rupee upi dollar priced two speed","#look"],
+ ["What to decide in 2027","CIOs: give one internal agent a capped wallet with a kill switch. CFOs: hold agent balances only in a GENIUS-compliant stablecoin or bank token, and book spend by task. Regulators: require a named owner and revocable mandate for each agent wallet, and machine-readable receipts.","decide decision pilot cio cfo regulator action 2027 what should we do","#decide"],
+ ["Data for agents","The page carries a JSON block with every claim tagged as fact, hypothesis or illustrative, with sources and dates, so AI agents can read it.","json data agent machine readable","#agents"]];
+var STOP={};"the a an and or of to in on for is are be with what which how do does i my me can you your it this that about when should vs versus please tell explain".split(" ").forEach(function(w){STOP[w]=1;});
+function toks(s){return s.toLowerCase().replace(/[^a-z0-9 ]+/g," ").split(/\s+/).filter(function(w){return w.length>1&&!STOP[w];}).map(function(w){return w.length>4?w.replace(/(ing|ed|es|s)$/,""):w;});}
+var KT=KB.map(function(k){var o={};toks(k[0]+" "+k[1]+" "+k[2]).forEach(function(w){o[w]=1;});return o;}),KK=KB.map(function(k){var o={};toks(k[0]+" "+k[2]).forEach(function(w){o[w]=1;});return o;});
+function findKB(q){var best=-1,bs=0;var qt=toks(q);KT.forEach(function(s,i){var v=0;qt.forEach(function(w){if(s[w])v+=KK[i][w]?2:1;});if(v>bs){bs=v;best=i;}});return bs>=2?KB[best]:null;}
+var clog=$("clog"),cpanel=$("cpanel"),cbtn=$("cbtn"),cq=$("cq");
+var AI_OK=/(^|\.)ai-university\.co\.in$/.test(location.hostname);
+function say(who,text,link,acts){var m=document.createElement("div");m.className="msg "+who;m.textContent=text;
+  if(link){var s=document.createElement("span");s.className="src";var a=document.createElement("a");a.href=link[1];a.textContent="Go to: "+link[0];a.addEventListener("click",function(){if(matchMedia("(max-width:820px)").matches)toggle(false);});s.appendChild(a);m.appendChild(s);}
+  if(acts&&acts.length){var w=document.createElement("div");w.className="acts";acts.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[0];b.addEventListener("click",x[1]);w.appendChild(b);});m.appendChild(w);}
+  clog.appendChild(m);clog.scrollTop=clog.scrollHeight;return m;}
+var AISYS="You answer questions about the blog post The AI currency hypothesis by Pawan Maheshwari on AI Academia. Its argument, a hypothesis: the first AI currency will be a capped, programmable US dollar stablecoin or bank deposit token held in agent wallets under human mandates, launched by a US payments company (likely Stripe or Coinbase) in the first half of 2027 after the GENIUS Act takes effect on 18 January 2027; China launches the first government version around 2028. Facts it cites: over 138 million agent payments on x402 by Oct 2026; stablecoins $282.86B on 14 Dec 2026; GENIUS bars issuers paying interest to holders; MiCA caps non-euro tokens used for payments. People earn by selling services to agents. Say clearly which parts are hypothesis. Keep answers under 120 words, plain English, no investment advice.";
+function askAI(q){var th=say("b","Asking the AI tutor\u2026");var ac=new AbortController(),to=setTimeout(function(){ac.abort();},25000);
+  fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},signal:ac.signal,body:JSON.stringify({model:"openai",messages:[{role:"system",content:AISYS},{role:"user",content:q}]})})
+  .then(function(r){clearTimeout(to);if(!r.ok)throw 0;return r.json();}).then(function(d){var t=(d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content||"").trim();if(!t)throw 0;th.textContent=t;var s=document.createElement("span");s.className="src";s.textContent="AI tutor answer from an outside AI service: it can be wrong, so check it against the post.";th.appendChild(s);clog.scrollTop=clog.scrollHeight;})
+  .catch(function(){th.textContent="The AI tutor isn\u2019t reachable right now. Try rewording, or tap a suggestion below.";});}
+function answer(q){
+  if(/^(hi|hello|hey|namaste|thanks|thank you)\b/i.test(q.trim())){say("b","Happy to help. Ask me about any idea in the post, or tap a suggestion.");return;}
+  var k=findKB(q);
+  if(k)say("b",k[1],[k[0],k[3]],AI_OK?[["Ask the AI tutor for more",function(){askAI(q);}]]:[]);
+  else say("b","I couldn\u2019t find that in this post. Try other words or tap a suggestion."+(AI_OK?" You can also ask the AI tutor.":""),null,AI_OK?[["Ask the AI tutor",function(){askAI(q);}]]:[]);}
+var CHIPS=["What's the main point?","Who launches first?","When does it launch?","How do agents pay today?","How do humans earn?","What should we decide?"];
+var chips=$("cchips");CHIPS.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;chips.appendChild(b);});
+chips.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=b.textContent;say("u",t);answer(t.replace("main point","core argument"));});
+$("cform").addEventListener("submit",function(e){e.preventDefault();var q=cq.value.trim();if(!q)return;cq.value="";say("u",q);answer(q);});
+var greeted=false;
+function toggle(open){cpanel.classList.toggle("open",open);document.body.classList.toggle("chat-open",open);cbtn.setAttribute("aria-expanded",open);$("cbtnTxt").textContent=open?"Close":"Ask about this post";
+  if(open&&!greeted){greeted=true;say("b","Hi, I\u2019m the guide to this post. Ask me about any idea in The AI currency hypothesis, or tap a suggestion.");}
+  if(open&&!matchMedia("(pointer:coarse)").matches)cq.focus();}
+cbtn.addEventListener("click",function(){toggle(!cpanel.classList.contains("open"));});
+$("cclose").addEventListener("click",function(){toggle(false);});
+addEventListener("keydown",function(e){if(e.key==="Escape"&&cpanel.classList.contains("open"))toggle(false);});
+onScroll();
+})();
+</script>
+<script type="application/json" id="data">
+{
+ "title":"The AI currency hypothesis",
+ "author":"Pawan Maheshwari",
+ "as_of":"2026-12-23",
+ "thesis":{"type":"hypothesis","claim":"The first AI currency will be a capped, programmable US dollar (stablecoin or bank deposit token) held in agent wallets under human mandates, launched by a payments company before any central bank."},
+ "first_launch":{"type":"hypothesis","when":"H1 2027","who":"A US payments company, most likely Stripe or Coinbase","first_sovereign":"China (e-CNY agent wallets), around 2028"},
+ "facts":[
+  {"claim":"More than 138 million agent payments have been made over x402; over 87% were between $0.0001 and $0.10","source":"Chainalysis via Blockhead","date":"2026-10-15"},
+  {"claim":"Median wallet age at first x402 payment fell from 73 days to 18 minutes; wallets spending within an hour of funding rose from 4% to 67%","source":"Chainalysis via Blockhead","date":"2026-10-15"},
+  {"claim":"Coinbase reported over 205 million x402 transactions and about $53M cumulative volume","source":"edgeX / BitcoinWorld","date":"2026-08-27"},
+  {"claim":"Total stablecoin supply $282.86B; USDT 60.9%, USDC 24.6%","source":"DefiLlama via Stablecoin Insider","date":"2026-12-14"},
+  {"claim":"GENIUS Act signed 2025-07-18; effective 2027-01-18; OCC final rule issued 2026-10-21","source":"OCC Bulletin 2026-50","date":"2026-10-21"},
+  {"claim":"GENIUS Act bars payment stablecoin issuers from paying interest to holders","source":"Congressional Research Service IF13174","date":"2026-03"},
+  {"claim":"MiCA transition ended 2026-07-01; non-euro e-money tokens used as means of exchange above 1M transactions or EUR 200M a day must stop issuing","source":"Hoge (secondary)","date":"2026-08-15"},
+  {"claim":"Standard Chartered moved its $2T stablecoin forecast from 2028 to 2030","source":"The Block","date":"2026-10-14"},
+  {"claim":"Citi 2030 stablecoin issuance forecast: base $1.9T, bull $4.0T","source":"Citi GPS","date":"2025-09-25"},
+  {"claim":"Agentic commerce could orchestrate up to $1T of US B2C retail and $3-5T globally by 2030","source":"McKinsey","date":"2025-10-17"}
+ ],
+ "scenarios_agent_to_agent_usd_billion_per_year":{"type":"illustrative","years":[2026,2027,2028,2029,2030,2031,2032],"slow":[0.1,0.5,2,6,15,30,50],"middle":[0.1,1,5,20,60,120,200],"fast":[0.1,2,15,60,180,400,700]}
+}
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- mechanism ---------- */
+const N={
+ human:{x:20,y:24,w:150,h:78,t:'You',s:'the owner'},
+ mandate:{x:20,y:170,w:150,h:96,t:'Mandate',s:'$200 budget · 30 days'},
+ wallet:{x:300,y:150,w:170,h:120,t:'Agent wallet',s:'USD stablecoin'},
+ svc:{x:590,y:40,w:150,h:78,t:'Service',s:''},
+ rail:{x:300,y:340,w:170,h:66,t:'Payment rail',s:''},
+ ledger:{x:590,y:300,w:150,h:96,t:'Receipt log',s:'you and the auditor'}
+};
+const SC={
+ data:{svc:'Data API',rail:'x402 on a stablecoin chain',steps:[
+  ['human','mandate','<b>You set the mandate.</b> $200 for 30 days, at most $0.05 per call, data services only.'],
+  ['mandate','wallet','<b>The wallet loads the rules.</b> The agent can spend, but only inside your limits.'],
+  ['wallet','svc','<b>The agent asks for data.</b> The service answers "402 Payment required: $0.003".'],
+  ['wallet','rail','<b>The agent pays $0.003.</b> The wallet checks the cap and sends a stablecoin payment.'],
+  ['rail','svc','<b>It settles in about a second.</b> No card fee, so a third of a cent is worth charging.'],
+  ['svc','ledger','<b>A receipt is written.</b> Task, price, service and time, readable by you and an auditor.']]},
+ hire:{svc:'Translator agent',rail:'stablecoin, paid on delivery',steps:[
+  ['human','mandate','<b>You set the mandate.</b> Up to $5 per subtask, only agents with a verified identity.'],
+  ['mandate','wallet','<b>The wallet loads the rules.</b> Your agent may hire help within the limit.'],
+  ['wallet','svc','<b>Your agent posts a job.</b> A translator agent quotes $0.80 for 2,000 words.'],
+  ['wallet','rail','<b>Money is held.</b> $0.80 is locked until the work arrives.'],
+  ['rail','svc','<b>The work is checked and paid.</b> Release happens only if the output passes your test.'],
+  ['svc','ledger','<b>A receipt is written.</b> Both agents\' identities and owners are on it.']]},
+ shop:{svc:'Online shop',rail:'card network agent token',steps:[
+  ['human','mandate','<b>You set the mandate.</b> Running shoes, size 9, under $120, this week only.'],
+  ['mandate','wallet','<b>A card token is issued to the agent.</b> It works for this purchase only.'],
+  ['wallet','svc','<b>The agent finds a match.</b> $109 including delivery.'],
+  ['wallet','rail','<b>It pays with the token.</b> The network checks the signed intent against your mandate.'],
+  ['rail','svc','<b>The shop is paid.</b> Your usual card protection and chargeback still apply.'],
+  ['svc','ledger','<b>You get the receipt.</b> Order, price and the mandate it ran under.']]}
+};
+let sc='data',st=0,timer=null;
+const C=k=>({x:N[k].x+N[k].w/2,y:N[k].y+N[k].h/2});
+function edge(a,b){const A=N[a],B=N[b],p=C(a),q=C(b);
+ const clip=(R,c,d)=>{const dx=d.x-c.x,dy=d.y-c.y;const tx=dx?(R.w/2+6)/Math.abs(dx):1e9,ty=dy?(R.h/2+6)/Math.abs(dy):1e9;const t=Math.min(tx,ty);return{x:c.x+dx*t,y:c.y+dy*t}};
+ return[clip(A,p,q),clip(B,q,p)]}
+const PAIRS=[['human','mandate'],['mandate','wallet'],['wallet','svc'],['wallet','rail'],['rail','svc'],['svc','ledger']];
+function drawMech(){
+ const s=SC[sc];N.svc.s=s.svc;N.rail.s=s.rail;
+ const cur=s.steps[st];
+ $('paths').innerHTML=PAIRS.map(([a,b])=>{const[p,q]=edge(a,b);const on=cur[0]===a&&cur[1]===b;
+  return `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" marker-end="url(#ah)" style="color:${on?'var(--ink)':'var(--line)'}" stroke="currentColor" stroke-width="${on?3:2}"/>`}).join('');
+ $('nodes').innerHTML=Object.entries(N).map(([k,n])=>{const on=cur[0]===k||cur[1]===k;
+  return `<g><rect x="${n.x+6}" y="${n.y+6}" width="${n.w}" height="${n.h}" rx="6" fill="var(--shadow)" opacity=".45"/>
+  <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="var(--bg)" stroke="${on?'var(--ink)':'var(--line)'}" stroke-width="${on?2.5:1.5}"/>
+  <rect x="${n.x}" y="${n.y}" width="${n.w}" height="6" rx="3" fill="${on?'var(--ink)':'var(--plane)'}"/>
+  <text x="${n.x+12}" y="${n.y+32}" font-size="17" font-weight="600" fill="var(--ink)">${esc(n.t)}</text>
+  <text x="${n.x+12}" y="${n.y+54}" font-size="13" fill="var(--muted)">${esc(n.s)}</text>
+  ${k==='wallet'?`<text x="${n.x+12}" y="${n.y+78}" font-size="13" fill="var(--muted)">cap $0.05 per call</text><text x="${n.x+12}" y="${n.y+98}" font-size="13" fill="var(--muted)">kill switch: on</text>`:''}
+  ${k==='mandate'?`<text x="${n.x+12}" y="${n.y+76}" font-size="13" fill="var(--muted)">signed by you</text>`:''}</g>`}).join('');
+ $('steptxt').innerHTML=cur[2];
+ $('stepno').textContent=`Step ${st+1} of ${s.steps.length}`;
+ const[p,q]=edge(cur[0],cur[1]);const tok=$('tok');tok.style.display='';
+ if(reduce){tok.setAttribute('transform',`translate(${q.x},${q.y})`);return}
+ const t0=performance.now();
+ const go=t=>{const k=Math.min(1,(t-t0)/700),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+  tok.setAttribute('transform',`translate(${p.x+(q.x-p.x)*e},${p.y+(q.y-p.y)*e})`);if(k<1)requestAnimationFrame(go)};
+ requestAnimationFrame(go);
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('next').addEventListener('click',()=>{stop();st=(st+1)%SC[sc].steps.length;drawMech()});
+$('prev').addEventListener('click',()=>{stop();st=(st+SC[sc].steps.length-1)%SC[sc].steps.length;drawMech()});
+$('play').addEventListener('click',()=>{if(timer){stop();return}$('play').textContent='Pause';timer=setInterval(()=>{st=(st+1)%SC[sc].steps.length;drawMech()},2200)});
+['data','hire','shop'].forEach(k=>$('sc-'+k).addEventListener('click',()=>{sc=k;st=0;['data','hire','shop'].forEach(j=>$('sc-'+j).setAttribute('aria-pressed',String(j===k)));drawMech()}));
+drawMech();
+
+/* ---------- timeline ---------- */
+const TL=[
+ ['f','29 Apr 2025','Mastercard announces Agent Pay; Visa announces Intelligent Commerce a day later.'],
+ ['f','2025','Coinbase releases x402, reviving the web\'s "402 Payment required" code for machine payments.'],
+ ['f','18 Jul 2025','The US GENIUS Act for payment stablecoins becomes law.'],
+ ['f','16 Sep 2025','Google launches the Agent Payments Protocol (AP2) with signed purchase mandates.'],
+ ['f','29 Sep 2025','Stripe and OpenAI release the Agentic Commerce Protocol with Instant Checkout in ChatGPT.'],
+ ['f','Oct 2025','NPCI, Razorpay and OpenAI pilot UPI agent payments inside ChatGPT in India.'],
+ ['f','1 Jan 2026','China\'s digital yuan starts paying interest on wallets.'],
+ ['f','18 Mar 2026','Stripe-backed Tempo goes live with the Machine Payments Protocol: spending caps and streamed micropayments.'],
+ ['f','1 Jul 2026','MiCA\'s transition ends; USDT is effectively off regulated EU venues for retail users.'],
+ ['f','16 Sep 2026','Circle\'s Arc blockchain goes live, with Visa, Mastercard and BlackRock among its validators.'],
+ ['f','15 Oct 2026','Chainalysis counts more than 138 million agent payments over x402.'],
+ ['f','21 Oct 2026','The OCC issues its final GENIUS Act rule.'],
+ ['now','',''],
+ ['h','18 Jan 2027','GENIUS Act takes effect (a fact date). Licensed issuers can sell to US businesses at scale.'],
+ ['h','H1 2027','First branded agent money: a capped agent wallet bundled with a US dollar stablecoin, from Stripe or Coinbase.'],
+ ['h','Late 2027','Card networks run "know your agent" registries; an unregistered agent can\'t use a card token.'],
+ ['h','2028','Banks issue deposit tokens for corporate agents. China pilots digital yuan agent wallets. UPI agent mandates scale in India ahead of the e-rupee.'],
+ ['h','2029','Regulators license agent wallet operators and require a named owner and kill switch for each wallet.'],
+ ['h','2030','Stablecoins near $2 trillion (Standard Chartered and Citi base forecasts); agent-to-agent payments around $60B a year on my middle path.'],
+ ['h','2031+','Agents start quoting prices in compute units between themselves, settling in dollars. A true AI-native unit of account, if one comes, starts here.']
+];
+function drawTL(f){
+ $('tl').innerHTML=TL.filter(r=>r[0]==='now'?f==='all':f==='all'||r[0]===f).map(r=>r[0]==='now'
+  ?`<li class="now"><div class="nowline">Today, 23 Dec 2026. Below this line is forecast.</div></li>`
+  :`<li class="${r[0]}"><span class="tag ${r[0]}">${r[0]==='f'?'Fact':'Hypothesis'}</span><span class="when">${esc(r[1])}</span> ${esc(r[2])}</li>`).join('')}
+document.querySelectorAll('.tlf').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tlf').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawTL(b.dataset.f)}));
+drawTL('all');
+
+/* ---------- scorecard ---------- */
+const CRIT=[['Rails live','--s1'],['Regulatory path','--s2'],['Agent traffic today','--s3'],['Reach','--s4']];
+const SCO=[
+ ['Coinbase · x402 + USDC',[5,4,5,3],'x402 is live and carries most agent-to-agent payments counted so far (138M+). USDC sits under GENIUS. Reach is mostly developers.'],
+ ['Stripe · Tempo + ACP',[5,4,3,5],'Tempo and the Machine Payments Protocol went live in Mar 2026; the Agentic Commerce Protocol runs ChatGPT checkout. Millions of merchants already use Stripe.'],
+ ['Visa and Mastercard',[4,5,2,5],'Agent Pay and Intelligent Commerce were announced in Apr 2025; Santander ran a live Agent Pay payment in Mar 2026. Weak on sub-cent payments.'],
+ ['Circle · Arc + USDC',[4,5,2,3],'Arc went live in Sep 2026 with bank and network validators. USDC is the most regulated large stablecoin.'],
+ ['Google · AP2',[3,3,2,5],'AP2 defines signed mandates and was still a gated beta in early 2026. Huge reach through Android and Chrome.'],
+ ['China · digital yuan',[3,5,1,4],'State-issued and interest-bearing since Jan 2026. No public agent-payment product yet.'],
+ ['India · UPI and e-rupee',[3,4,1,4],'UPI agent payments were piloted in ChatGPT in Oct 2025. Retail e-rupee in circulation fell 24% in 2025-26, so UPI leads.'],
+ ['Banks · deposit tokens',[2,5,1,3],'Strongest legal standing; Citi expects bank tokens could out-trade stablecoins by 2030. Few live agent products.']
+];
+$('keys').innerHTML=CRIT.map(c=>`<span><i style="background:var(${c[1]})"></i>${c[0]}</span>`).join('');
+$('sc').innerHTML=SCO.map((r,i)=>{const tot=r[1].reduce((a,b)=>a+b,0);
+ return `<button type="button" class="row" id="row${i}" aria-expanded="false" aria-controls="det${i}" title="${esc(CRIT.map((c,j)=>c[0]+' '+r[1][j]).join(', '))}"><span>${esc(r[0])}</span>
+ <span class="bar" style="width:${tot/20*100}%">${r[1].map((v,j)=>`<i style="flex:${v};background:var(${CRIT[j][1]})"></i>`).join('')}</span><span class="n">${tot}</span></button>
+ <div class="detail" id="det${i}" hidden>${CRIT.map((c,j)=>`${c[0]}: <b>${r[1][j]}</b>`).join(' · ')}<br>${esc(r[2])}</div>`}).join('');
+SCO.forEach((r,i)=>$('row'+i).addEventListener('click',()=>{const d=$('det'+i),o=d.hidden;d.hidden=!o;$('row'+i).setAttribute('aria-expanded',String(o))}));
+
+/* ---------- regulation stack ---------- */
+const LAY=[
+ ['Identity','Card networks are adding agent identity: Visa\'s Trusted Agent Protocol and Mastercard\'s verifiable intent.','<span class="tag h">Hypothesis</span>A "know your agent" register, so every wallet traces to a licensed owner.'],
+ ['Mandate','Google AP2 uses signed mandates; Tempo\'s Machine Payments Protocol sets a spending cap per session.','<span class="tag h">Hypothesis</span>Mandates become a legal instrument, like a power of attorney with a budget.'],
+ ['Money','GENIUS requires reserves and bars interest to holders. MiCA stops a non-euro token used for payments above 1M transactions or €200M a day.','<span class="tag h">Hypothesis</span>Agent wallets must hold only licensed stablecoins or bank tokens.'],
+ ['Purpose','India\'s RBI has piloted e-rupee tokens that can only buy food at ration shops.','<span class="tag h">Hypothesis</span>Purpose-locked money for public agents: subsidies, procurement, grants.'],
+ ['Settlement','The BIS proposes a "unified ledger" for tokenised money; Project Agorá tests it with 8 central banks.','<span class="tag h">Hypothesis</span>Central banks settle agent money between banks by 2030, keeping the dollar leash inside the banking system.']
+];
+$('stack').innerHTML=LAY.map(l=>`<div class="layer"><b>${l[0]}</b><div><span class="tag f">Fact</span>${esc(l[1])}</div><div>${l[2]}</div></div>`).join('');
+
+/* ---------- simulator ---------- */
+const fmt=(v,d=0)=>(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const SIMK=[['Your net','--s1'],['Compute','--s2'],['Payment costs','--s3'],['Levy','--s4']];
+$('splitkeys').innerHTML=SIMK.map(c=>`<span><i style="background:var(${c[1]})"></i>${c[0]}</span>`).join('');
+function sim(){
+ const a=+$('s-agents').value,c=+$('s-calls').value,p=+$('s-price').value,k=+$('s-cost').value,lv=+$('s-levy').value/100,r=$('s-rail').value;
+ $('o-agents').textContent=a.toLocaleString('en-US');$('o-calls').textContent=c;$('o-price').textContent='$'+p.toFixed(3);$('o-cost').textContent='$'+k.toFixed(3);$('o-levy').textContent=(lv*100).toFixed(1)+'%';
+ const calls=a*c*30,gross=calls*p,comp=calls*k,levy=gross*lv;
+ const pay=r==='coin'?calls*0.0005:r==='card'?gross*0.029+calls*0.30:gross*0.029+a*30*0.30;
+ const net=gross-comp-levy-pay;
+ $('net').textContent=fmt(net);
+ $('margin').textContent=`${(net/gross*100).toFixed(0)}% of ${fmt(gross)} agent spend`;
+ const parts=[Math.max(net,0),comp,Math.min(pay,gross),levy];const tot=parts.reduce((x,y)=>x+y,0)||1;
+ $('split').innerHTML=net<0?`<i style="flex:1;background:var(--s3)"></i>`:parts.map((v,j)=>`<i style="flex:${v/tot};background:var(${SIMK[j][1]})"></i>`).join('');
+ $('rows').innerHTML=[['Agent spend with you',gross],['Compute',-comp],['Payment costs',-pay],['Levy (public revenue)',-levy],['Your net',net]].map(x=>`<span>${x[0]}</span><span>${fmt(x[1])}</span>`).join('')+
+  (net<0?`<span style="grid-column:1/-1;font-weight:600;margin-top:6px">Payment costs exceed what agents pay you. That is why sub-cent agent money can't run on per-charge card fees.</span>`:'');
+}
+['s-agents','s-calls','s-price','s-cost','s-levy','s-rail'].forEach(id=>$(id).addEventListener('input',sim));
+sim();
+
+/* ---------- charts ---------- */
+const cs=getComputedStyle(document.documentElement);
+const C1=[['Today (Dec 2026)',283,'DefiLlama'],['Citi 2030 base',1900,'Citi GPS'],['Standard Chartered 2030',2000,'Standard Chartered'],['Citi 2030 bull',4000,'Citi GPS']];
+const YRS=[2026,2027,2028,2029,2030,2031,2032];
+const SCN=[['Fast',[0.1,2,15,60,180,400,700],'--s2'],['Middle',[0.1,1,5,20,60,120,200],'--s1'],['Slow',[0.1,0.5,2,6,15,30,50],'--s3']];
+const NS='http://www.w3.org/2000/svg';
+function tipAt(tip,box,x,y,html){tip.innerHTML=html;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(box.clientWidth-w,x-w/2))+'px';tip.style.top=(y-40)+'px'}
+function c1(){
+ const svg=$('c1s'),W=svg.clientWidth||400,H=260,L=150,R=56,T=8,B=24,bh=22,gap=(H-T-B)/C1.length;
+ const max=4000,x=v=>L+(W-L-R)*v/max;
+ let s=[0,1000,2000,3000,4000].map(v=>`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" stroke="var(--grid)"/><text x="${x(v)}" y="${H-6}" font-size="12" text-anchor="middle" fill="var(--muted)">${v?v/1000+'T':'0'}</text>`).join('');
+ s+=C1.map((d,i)=>{const y=T+gap*i+(gap-bh)/2,w=x(d[1])-L;
+  return `<text x="${L-10}" y="${y+bh/2+5}" font-size="13" text-anchor="end" fill="var(--ink)">${d[0]}</text>
+  <path d="M${L} ${y}h${w-4}a4 4 0 0 1 4 4v${bh-8}a4 4 0 0 1-4 4h-${w-4}z" fill="var(--s1)"/>
+  <text x="${x(d[1])+6}" y="${y+bh/2+5}" font-size="13" font-weight="600" fill="var(--ink)">$${d[1].toLocaleString('en-US')}B</text>
+  <rect class="hit" data-i="${i}" x="0" y="${y-6}" width="${W}" height="${bh+12}" fill="transparent"/>`}).join('');
+ s+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" stroke="var(--line)"/>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+ svg.querySelectorAll('.hit').forEach(h=>{h.addEventListener('mousemove',e=>{const d=C1[+h.dataset.i];const b=svg.getBoundingClientRect();tipAt($('t1'),$('c1'),e.clientX-b.left,e.clientY-b.top,`${esc(d[0])}: $${d[1].toLocaleString('en-US')}B · ${esc(d[2])}`)});h.addEventListener('mouseleave',()=>$('t1').style.opacity=0)});
+}
+function c2(){
+ const svg=$('c2s'),W=svg.clientWidth||400,H=260,L=44,R=62,T=10,B=24;
+ const x=i=>L+(W-L-R)*i/(YRS.length-1),lg=v=>Math.log10(v),y=v=>T+(H-T-B)*(1-(lg(v)-(-1))/(3-(-1)));
+ let s=[0.1,1,10,100,1000].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-8}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="var(--muted)">${v<1?'0.1':v>=1000?'1,000':v}</text>`).join('');
+ s+=YRS.map((yr,i)=>i%2===0||i===YRS.length-1?`<text x="${x(i)}" y="${H-6}" font-size="12" text-anchor="middle" fill="var(--muted)">${yr}</text>`:'').join('');
+ s+=SCN.map(sn=>`<polyline points="${sn[1].map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="var(${sn[2]})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="${x(YRS.length-1)}" cy="${y(sn[1][YRS.length-1])}" r="5" fill="var(${sn[2]})" stroke="var(--bg)" stroke-width="2"/>
+  <text x="${x(YRS.length-1)+9}" y="${y(sn[1][YRS.length-1])+4}" font-size="13" fill="var(--ink)">${sn[0]}</text>`).join('');
+ s+=`<line id="xh" y1="${T}" y2="${H-B}" stroke="var(--line)" style="display:none"/><rect id="c2hit" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+ const hit=svg.querySelector('#c2hit'),xh=svg.querySelector('#xh');
+ hit.addEventListener('mousemove',e=>{const b=svg.getBoundingClientRect(),px=(e.clientX-b.left)*W/b.width;const i=Math.max(0,Math.min(YRS.length-1,Math.round((px-L)/((W-L-R)/(YRS.length-1)))));
+  xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.style.display='';
+  tipAt($('t2'),$('c2'),x(i)*b.width/W,30,`${YRS[i]} · `+SCN.map(sn=>`${sn[0]} $${sn[1][i]}B`).join(' · '))});
+ hit.addEventListener('mouseleave',()=>{$('t2').style.opacity=0;xh.style.display='none'});
+}
+const ro=new ResizeObserver(()=>{c1();c2()});ro.observe($('c1'));ro.observe($('c2'));
+$('tbl').innerHTML=`<thead><tr><th>Series</th>${['Value'].map(h=>`<th class="r">${h}</th>`).join('')}<th>Source</th></tr></thead><tbody>`+
+ C1.map(d=>`<tr><td>Stablecoins: ${esc(d[0])}</td><td class="r">$${d[1].toLocaleString('en-US')}B</td><td>${esc(d[2])}</td></tr>`).join('')+
+ SCN.map(sn=>`<tr><td>Agent-to-agent, ${sn[0].toLowerCase()} path, ${YRS[0]} to ${YRS[YRS.length-1]}</td><td class="r">${sn[1].map(v=>'$'+v+'B').join(', ')}</td><td>Illustrative</td></tr>`).join('')+'</tbody>';
+
+/* ---------- agent JSON ---------- */
+const raw=$('data').textContent.trim();$('json').textContent=raw;
+$('copy').addEventListener('click',()=>{navigator.clipboard.writeText(raw).then(()=>$('copied').textContent='Copied').catch(()=>$('copied').textContent='Copy was blocked; select the text instead')});
+}
+</script>
+</body>
+</html>
