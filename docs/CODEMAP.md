@@ -9,7 +9,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | File | Size | Lines | Long lines |
 |---|---|---|---|
 | `thinking-shelf.html` | 3.2 MB | 416 | 13 |
-| `index.html` | 2.1 MB | 9803 | 85 |
+| `index.html` | 2.1 MB | 9804 | 85 |
 | `index_university.html` | 1.1 MB | 5758 | 38 |
 | `seven-lanterns.html` | 949 KB | 214 | 9 |
 | `kidswear-planner.html` | 449 KB | 680 | 1 |
@@ -17,8 +17,8 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `certificate-course-ai-ready-organisation.html` | 297 KB | 938 | 2 |
 | `AI Spark Quest Teachers.html` | 177 KB | 3063 | 1 |
 | `forecast-lab.html` | 165 KB | 3054 |  |
+| `ai-literacy-module.html` | 157 KB | 1566 | 1 |
 | `communicating-with-impact-course.html` | 156 KB | 1848 |  |
-| `ai-literacy-module.html` | 155 KB | 1553 | 1 |
 | `horizon-strategy-simulator.html` | 149 KB | 2893 |  |
 | `ai-library.html` | 142 KB | 1307 | 2 |
 | `sap-migration-studio.html` | 138 KB | 1001 |  |
@@ -38,6 +38,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `catalyst-canvas.html` | 66 KB | 917 |  |
 | `proof-framework.html` | 65 KB | 968 |  |
 | `ai-psychology-calibre.html` | 64 KB | 539 | 1 |
+| `blogs/ai-currency-hypothesis.html` | 63 KB | 693 |  |
 | `kidswear-poc/planner/planner.js` | 52 KB | 541 |  |
 | `kidswear-margin-poc.html` | 40 KB | 514 | 1 |
 | `01_prompt_wizard.html` | 27 KB | 493 |  |
@@ -134,79 +135,79 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L143 data `BANNER_KEY`
 - L205 script
 - L244 script
-- L285 data `GREET`
-- L286 data `FALLBACK`
-- L287 data `CHIPS`
-- L298 data `PAGE_LABEL`
-- L303 data `NAV_RE`
-- L391 script
-- L425 script
-- L575 script
-- L695 script
-- L711 data `PAD0`
-- L712 data `PAD1`
-- L1543 data `PATTERN_POSITION_TABLE`
-- L1585 data `G15`
-- L1586 data `G18`
-- L1587 data `G15_MASK`
-- L1814 data `EXP_TABLE`
-- L1815 data `LOG_TABLE`
-- L1933 data `RS_BLOCK_TABLE`
-- L2971 script
-- L2977 data `IMG`
-- L2996 data `ZONES`
-- L3017 data `COURSES`
-- L3044 data `EXCLUSIVE`
-- L3085 data `EXCLUSIVE_READING`
-- L3102 data `BLOGS`
-- L3119 data `TOOLS`
-- L3159 data `PAPERS`
-- L3171 data `POLICY`
-- L3181 data `TEAM`
-- L3186 data `CURRICULUM`
-- L5423 data `CBSE_KIDS_MODULES`
-- L5424 data `CBSE_TEENS_MODULES`
-- L5428 data `VIDS`
-- L5478 data `AIU_COUNT_URL`
-- L5479 data `AIU_COUNT_BASE`
-- L5511 data `QUIZBANK`
-- L5875 data `QUIZ_PER_LESSON`
-- L5895 data `EXAMBANK`
-- L6003 data `EXAMBANK_2`
-- L6195 data `CONTENT_REVIEWED`
-- L6197 data `ASSESS_KEY`
-- L6198 data `ASSESS_QUESTIONS`
-- L6199 data `ASSESS_PASS`
-- L6200 data `ASSESS_MINUTES`
-- L6201 data `ASSESS_ATTEMPTS`
-- L6202 data `ASSESS_RESIT_DAYS`
-- L6410 data `OB_BASE`
-- L6413 data `OB_CRC_TABLE`
-- L6602 data `GOLDC`
-- L7452 data `AIU_SPEAKING`
-- L7502 data `CBSE_PAL`
-- L8045 data `GOLDC`
-- L8046 data `CRIM`
-- L8263 data `KIDS_GAMES`
-- L8286 data `GAME_FILE`
-- L8595 data `AIU_PROGRESS_KEY`
-- L8596 data `AIU_CACHED_USER`
-- L8656 data `AIU_CERT_KEY`
-- L8659 data `AIU_VERIFY_BASE`
-- L8663 data `AIU_SUPABASE_URL`
-- L8664 data `AIU_SUPABASE_ANON_KEY`
-- L8665 data `CERT_FEE_INR`
-- L8720 data `RAZORPAY_SCRIPT`
-- L8727 data `AIU_PAYMENTS_LIVE`
-- L9003 data `PROGRAMS`
-- L9020 data `PROGRAM_COUNTRIES`
-- L9027 data `REGIONS`
-- L9039 data `WORLD_PATH`
-- L9212 data `EXAMPLES`
-- L9556 data `SECTIONS`
-- L9640 data `SECTIONS`
-- L9774 script
-- functions (182): init@144, detectPageName@305, addMsg@318, answer@322, navigate@332, ask@336, buildChips@366, openChat@373, closeChat@378, M@403, D@407, mb@439, oe@455, oj@462, y@502, Df@562, Id@590, Td@636, qrPolynomial@1862, toUTF8Array@2934, totalLessonCount@5387, totalLabCount@5393, fetchVisitorCount@5480, VisitorCounter@5493, shuffle@5870, lessonQuestionPool@5876, localQuiz@6135, QuizView@6149, gen@6152, getAssessments@6204, recordAttempt@6208, assessmentState@6225, assessmentPassed@6245, buildAssessment@6249, fmtClock@6267, AssessmentView@6273, finish@6287, obCrc32@6422, bakeOpenBadge@6433, readOpenBadge@6492, obAssertionUrl@6515, buildOpenBadge@6525, CertModal@6550, qrDataUrl@6581, drawSeal@6601, loadImg@6648, knockoutWhite@6656, buildCanvas@6670, buildOpenBadgeForZone@6764, downloadPNG@6795, downloadPDF@6803, asciiToBytes@6807, renderMarkdown@6982, inline@6987, LabFrame@7047, FlashcardLab@7055, SortLab@7074, place@7077, TrainLab@7121, loss@7126, px@7148, py@7149, TokensLab@7184, sample@7191, ScenarioLab@7222, WeighLab@7264, valueOf@7272, set@7286, WriteLab@7336, review@7344, downloadTakeaway@7403, TakeawayCard@7416, ToolCard@7435, speechAvailable@7453, stripMarkdown@7456, ReadAloud@7469, stop@7472, start@7473, cbseShape@7508, cbseHintBar@7534, PatternLab@7546, StepsLab@7594, add@7598, drop@7600, GridLab@7650, isWall@7655, cbseMini@7736, SpatialLab@7746, ChartLab@7786, bars@7793, line@7806, pie@7821, PredictLab@7878, plot@7884, LabView@7943, LessonView@7963, goTab@7970, zoneBadgeSVG@8044, clampHex@8047, shade@8048, escapeXml@8113, laurel@8114, bez@8121, dbez@8122, ZoneBadge@8142, svgToDataUrl@8149, downloadPNG@8150, shareNative@8170, shareTo@8175, BadgeModal@8200, downloadPNG@8209, shareTo@8229, LearnScreen@8271, toggle@8290, CurriculumPage@8487, WeeklyUpdates@8500, ResearchPage@8538, PolicyPage@8554, AboutPage@8568, getUser@8598, clearUser@8603, getProgress@8607, saveProgress@8610, markLessonComplete@8630, zoneCompletedCount@8637, zoneLessonTotal@8642, getCertLicences@8666, hasCertLicence@8669, certLicenceCode@8674, recordCertLicence@8678, syncCertLicences@8691, certPaymentsEnabled@8729, loadRazorpay@8733, fnUrl@8743, startCertCheckout@8745, done@8757, isZoneComplete@8832, AuthModal@8838, ready@8850, friendly@8854, submit@8862, resetPw@8888, onKey@8897, AIShortsFrame@8947, attachVideo@8953, EvolutionMap@9022, EvolutionPage@9091, analysePrompt@9133, add@9138, buildImprovedPrompt@9183, PracticeLabPage@9201, callLLM@9218, run@9237, askAiToImprove@9244, useImproved@9252, ExclusiveBand@9355, open@9357, card@9358, BlogBand@9388, card@9391, SkillsRail@9416, half@9429, wrap@9430, step@9438, hold@9455, release@9456, open@9458, card@9459, Home@9487, go@9491, TermsPage@9554, PrivacyPage@9638, AIUCopyright@9697, ToolsPage@9705, open@9706, PageShell@9728, App@9739, enter@9751, login@9752, logout@9753, toSiteUser@9778, apply@9788
+- L286 data `GREET`
+- L287 data `FALLBACK`
+- L288 data `CHIPS`
+- L299 data `PAGE_LABEL`
+- L304 data `NAV_RE`
+- L392 script
+- L426 script
+- L576 script
+- L696 script
+- L712 data `PAD0`
+- L713 data `PAD1`
+- L1544 data `PATTERN_POSITION_TABLE`
+- L1586 data `G15`
+- L1587 data `G18`
+- L1588 data `G15_MASK`
+- L1815 data `EXP_TABLE`
+- L1816 data `LOG_TABLE`
+- L1934 data `RS_BLOCK_TABLE`
+- L2972 script
+- L2978 data `IMG`
+- L2997 data `ZONES`
+- L3018 data `COURSES`
+- L3045 data `EXCLUSIVE`
+- L3086 data `EXCLUSIVE_READING`
+- L3103 data `BLOGS`
+- L3120 data `TOOLS`
+- L3160 data `PAPERS`
+- L3172 data `POLICY`
+- L3182 data `TEAM`
+- L3187 data `CURRICULUM`
+- L5424 data `CBSE_KIDS_MODULES`
+- L5425 data `CBSE_TEENS_MODULES`
+- L5429 data `VIDS`
+- L5479 data `AIU_COUNT_URL`
+- L5480 data `AIU_COUNT_BASE`
+- L5512 data `QUIZBANK`
+- L5876 data `QUIZ_PER_LESSON`
+- L5896 data `EXAMBANK`
+- L6004 data `EXAMBANK_2`
+- L6196 data `CONTENT_REVIEWED`
+- L6198 data `ASSESS_KEY`
+- L6199 data `ASSESS_QUESTIONS`
+- L6200 data `ASSESS_PASS`
+- L6201 data `ASSESS_MINUTES`
+- L6202 data `ASSESS_ATTEMPTS`
+- L6203 data `ASSESS_RESIT_DAYS`
+- L6411 data `OB_BASE`
+- L6414 data `OB_CRC_TABLE`
+- L6603 data `GOLDC`
+- L7453 data `AIU_SPEAKING`
+- L7503 data `CBSE_PAL`
+- L8046 data `GOLDC`
+- L8047 data `CRIM`
+- L8264 data `KIDS_GAMES`
+- L8287 data `GAME_FILE`
+- L8596 data `AIU_PROGRESS_KEY`
+- L8597 data `AIU_CACHED_USER`
+- L8657 data `AIU_CERT_KEY`
+- L8660 data `AIU_VERIFY_BASE`
+- L8664 data `AIU_SUPABASE_URL`
+- L8665 data `AIU_SUPABASE_ANON_KEY`
+- L8666 data `CERT_FEE_INR`
+- L8721 data `RAZORPAY_SCRIPT`
+- L8728 data `AIU_PAYMENTS_LIVE`
+- L9004 data `PROGRAMS`
+- L9021 data `PROGRAM_COUNTRIES`
+- L9028 data `REGIONS`
+- L9040 data `WORLD_PATH`
+- L9213 data `EXAMPLES`
+- L9557 data `SECTIONS`
+- L9641 data `SECTIONS`
+- L9775 script
+- functions (182): init@144, detectPageName@306, addMsg@319, answer@323, navigate@333, ask@337, buildChips@367, openChat@374, closeChat@379, M@404, D@408, mb@440, oe@456, oj@463, y@503, Df@563, Id@591, Td@637, qrPolynomial@1863, toUTF8Array@2935, totalLessonCount@5388, totalLabCount@5394, fetchVisitorCount@5481, VisitorCounter@5494, shuffle@5871, lessonQuestionPool@5877, localQuiz@6136, QuizView@6150, gen@6153, getAssessments@6205, recordAttempt@6209, assessmentState@6226, assessmentPassed@6246, buildAssessment@6250, fmtClock@6268, AssessmentView@6274, finish@6288, obCrc32@6423, bakeOpenBadge@6434, readOpenBadge@6493, obAssertionUrl@6516, buildOpenBadge@6526, CertModal@6551, qrDataUrl@6582, drawSeal@6602, loadImg@6649, knockoutWhite@6657, buildCanvas@6671, buildOpenBadgeForZone@6765, downloadPNG@6796, downloadPDF@6804, asciiToBytes@6808, renderMarkdown@6983, inline@6988, LabFrame@7048, FlashcardLab@7056, SortLab@7075, place@7078, TrainLab@7122, loss@7127, px@7149, py@7150, TokensLab@7185, sample@7192, ScenarioLab@7223, WeighLab@7265, valueOf@7273, set@7287, WriteLab@7337, review@7345, downloadTakeaway@7404, TakeawayCard@7417, ToolCard@7436, speechAvailable@7454, stripMarkdown@7457, ReadAloud@7470, stop@7473, start@7474, cbseShape@7509, cbseHintBar@7535, PatternLab@7547, StepsLab@7595, add@7599, drop@7601, GridLab@7651, isWall@7656, cbseMini@7737, SpatialLab@7747, ChartLab@7787, bars@7794, line@7807, pie@7822, PredictLab@7879, plot@7885, LabView@7944, LessonView@7964, goTab@7971, zoneBadgeSVG@8045, clampHex@8048, shade@8049, escapeXml@8114, laurel@8115, bez@8122, dbez@8123, ZoneBadge@8143, svgToDataUrl@8150, downloadPNG@8151, shareNative@8171, shareTo@8176, BadgeModal@8201, downloadPNG@8210, shareTo@8230, LearnScreen@8272, toggle@8291, CurriculumPage@8488, WeeklyUpdates@8501, ResearchPage@8539, PolicyPage@8555, AboutPage@8569, getUser@8599, clearUser@8604, getProgress@8608, saveProgress@8611, markLessonComplete@8631, zoneCompletedCount@8638, zoneLessonTotal@8643, getCertLicences@8667, hasCertLicence@8670, certLicenceCode@8675, recordCertLicence@8679, syncCertLicences@8692, certPaymentsEnabled@8730, loadRazorpay@8734, fnUrl@8744, startCertCheckout@8746, done@8758, isZoneComplete@8833, AuthModal@8839, ready@8851, friendly@8855, submit@8863, resetPw@8889, onKey@8898, AIShortsFrame@8948, attachVideo@8954, EvolutionMap@9023, EvolutionPage@9092, analysePrompt@9134, add@9139, buildImprovedPrompt@9184, PracticeLabPage@9202, callLLM@9219, run@9238, askAiToImprove@9245, useImproved@9253, ExclusiveBand@9356, open@9358, card@9359, BlogBand@9389, card@9392, SkillsRail@9417, half@9430, wrap@9431, step@9439, hold@9456, release@9457, open@9459, card@9460, Home@9488, go@9492, TermsPage@9555, PrivacyPage@9639, AIUCopyright@9698, ToolsPage@9706, open@9707, PageShell@9729, App@9740, enter@9752, login@9753, logout@9754, toSiteUser@9779, apply@9789
 ### `index_university.html`
 - L9 style
 - L100 script
@@ -372,6 +373,60 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L2548 script
 - L2616 data `RES_SUB`
 - functions (64): ymd@1929, periodKey@1990, nextPeriod@1997, seasonPos@2014, sum@2091, mean@2092, sd@2093, quantile@2094, driverAt@2100, hwFit@2135, features@2178, gbmTrain@2190, build@2201, predBin@2226, treePred@2237, anchor@2247, fit@2260, model@2269, fit@2278, seriesWape@2312, normResiduals@2319, conformalQ@2327, score@2348, clamp@2397, P@2445, S@2446, nameOf@2468, $@2551, h@2557, s@2564, pct@2571, spct@2572, int@2573, compact@2574, sum@2575, niceStep@2576, svgIn@2577, tip@2578, errBox@2591, unlock@2592, download@2593, csvCell@2599, clearResults@2617, loadText@2623, fill@2631, readFile@2650, drawSplit@2695, drawSplitControls@2716, seriesArrays@2745, renderResults@2754, kpi@2761, drawMain@2844, y@2850, zone@2852, line@2871, drawBacktest@2897, y@2902, drawFcTable@2917, downloadForecast@2925, downloadReport@2930, runMonitor@2942, x@2963, validSnap@2980, drawGuide@3012
+### `ai-literacy-module.html`
+- L13 style
+- L315 script
+- L324 h2 `AI Literacy Module`
+- L338 section `v-overview`
+- L339 h2 `Run it in about 90 days`
+- L364 section `v-maturity`
+- L365 h2 `Where does your company stand with AI?`
+- L378 h2 `90-day roadmap for your three widest gaps`
+- L384 section `v-usecases`
+- L385 h2 `Which AI use cases should go first?`
+- L400 h2 `Ranked shortlist`
+- L422 section `v-training`
+- L423 h2 `AI Associate training programme`
+- L439 section `v-certify`
+- L440 h2 `AI Associate certification`
+- L459 section `v-risk`
+- L460 h2 `AI risk assessment model`
+- L490 section `v-roi`
+- L491 h2 `AI literacy ROI calculator`
+- L504 section `v-dashboard`
+- L505 h2 `Literacy programme tracker`
+- L540 script
+- L545 data `SVGNS`
+- L546 data `KEY`
+- L660 data `VIEWS`
+- L675 data `LEVELS`
+- L676 data `DIMS`
+- L702 data `ROAD`
+- L722 data `SAMPLE_MAT`
+- L786 data `PATTERNS`
+- L798 data `SAMPLE_UC`
+- L892 data `MODS`
+- L971 data `QUIZ`
+- L1017 h2 `${m.t}`
+- L1034 data `BANK`
+- L1066 data `PASS`
+- L1148 data `SCREEN`
+- L1153 data `RISKS`
+- L1164 data `NIST`
+- L1176 data `STAT`
+- L1233 data `ROI_IN`
+- L1246 data `ROI_P`
+- L1251 data `ROI_DEF`
+- L1295 data `DB_COLS`
+- L1296 data `SERIES`
+- L1378 data `PARTS`
+- L1433 data `VNAMES`
+- L1512 data `STOP`
+- L1513 data `CSYN`
+- L1519 data `AI_OK`
+- L1524 data `AISYS`
+- L1546 data `CCHIPS`
+- functions (97): $@542, esc@543, clamp@544, cssv@549, money@551, pct@560, save@562, changed@566, showTip@570, hideTip@579, bindTip@580, svgEl@586, svgText@592, clearSvg@595, niceMax@600, lineChart@607, X@613, Y@614, at@639, ask@655, route@662, matDims@724, matOverall@730, lvlOf@734, buildMat@736, drawRadar@767, P@771, ucCalc@811, ucRanked@823, buildUc@826, g@829, ucResetForm@845, drawMatrix@867, vs@870, X@871, draw@900, draw@912, draw@922, draw@948, da@961, buildTr@998, perm@1012, drawMods@1022, drawQuiz@1027, shuffle@1068, fnv@1069, buildCert@1071, certReqs@1089, drawReqs@1102, drawExam@1105, drawCert@1114, sampleRisk@1166, tierOf@1168, has@1169, residual@1175, lvlScore@1177, statusHtml@1178, curSys@1180, buildRisk@1181, grp@1196, drawRiskRows@1200, seg@1203, drawRiskOut@1206, cellCol@1213, roiRun@1253, buildRoi@1264, drawRoi@1273, X@1286, sampleDb@1297, parseCsv@1305, split@1307, toCsv@1314, dbRows@1315, monthName@1316, buildDb@1318, load@1321, agg@1339, d@1343, partStatus@1387, renderRing@1404, P@1411, go@1426, buildVnav@1434, defaults@1441, getDl@1451, refresh@1453, start@1457, onScrollTop@1478, cstrip@1483, kb@1485, ctoks@1514, findKB@1517, csay@1520, askAI@1525, cquiz@1532, canswer@1536, ctoggle@1554
 ### `communicating-with-impact-course.html`
 - L11 style
 - L249 h2 `Communicating with Impact: The Human Advantage in Every Room`
@@ -405,60 +460,6 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L1615 data `SUMMARY`
 - L1727 data `DIMS`
 - functions (40): esc@466, words@467, shuffle@468, draw@500, draw@548, draw@588, box@591, draw@644, draw@691, draw@720, draw@758, px@796, quad@797, draw@804, pos@825, upd@852, draw@872, render@922, band@968, down@1005, up@1006, upd@1027, upd@1054, upd@1082, labMarker@1468, paintLabs@1471, renderModules@1483, T@1522, MONO@1524, BX@1525, DOWN@1526, panel@1528, summarySVG@1609, renderCourseMap@1684, initToTop@1714, upd@1723, pt@1761, scores@1762, renderRadar@1769, paintMods@1807
-### `ai-literacy-module.html`
-- L13 style
-- L309 script
-- L318 h2 `AI Literacy Module`
-- L332 section `v-overview`
-- L333 h2 `Run it in about 90 days`
-- L353 section `v-maturity`
-- L354 h2 `Where does your company stand with AI?`
-- L367 h2 `90-day roadmap for your three widest gaps`
-- L373 section `v-usecases`
-- L374 h2 `Which AI use cases should go first?`
-- L389 h2 `Ranked shortlist`
-- L411 section `v-training`
-- L412 h2 `AI Associate training programme`
-- L427 section `v-certify`
-- L428 h2 `AI Associate certification`
-- L447 section `v-risk`
-- L448 h2 `AI risk assessment model`
-- L478 section `v-roi`
-- L479 h2 `AI literacy ROI calculator`
-- L492 section `v-dashboard`
-- L493 h2 `Literacy programme tracker`
-- L528 script
-- L533 data `SVGNS`
-- L534 data `KEY`
-- L648 data `VIEWS`
-- L663 data `LEVELS`
-- L664 data `DIMS`
-- L690 data `ROAD`
-- L710 data `SAMPLE_MAT`
-- L774 data `PATTERNS`
-- L786 data `SAMPLE_UC`
-- L880 data `MODS`
-- L959 data `QUIZ`
-- L1005 h2 `${m.t}`
-- L1022 data `BANK`
-- L1054 data `PASS`
-- L1136 data `SCREEN`
-- L1141 data `RISKS`
-- L1152 data `NIST`
-- L1164 data `STAT`
-- L1221 data `ROI_IN`
-- L1234 data `ROI_P`
-- L1239 data `ROI_DEF`
-- L1283 data `DB_COLS`
-- L1284 data `SERIES`
-- L1366 data `PARTS`
-- L1421 data `VNAMES`
-- L1499 data `STOP`
-- L1500 data `CSYN`
-- L1506 data `AI_OK`
-- L1511 data `AISYS`
-- L1533 data `CCHIPS`
-- functions (97): $@530, esc@531, clamp@532, cssv@537, money@539, pct@548, save@550, changed@554, showTip@558, hideTip@567, bindTip@568, svgEl@574, svgText@580, clearSvg@583, niceMax@588, lineChart@595, X@601, Y@602, at@627, ask@643, route@650, matDims@712, matOverall@718, lvlOf@722, buildMat@724, drawRadar@755, P@759, ucCalc@799, ucRanked@811, buildUc@814, g@817, ucResetForm@833, drawMatrix@855, vs@858, X@859, draw@888, draw@900, draw@910, draw@936, da@949, buildTr@986, perm@1000, drawMods@1010, drawQuiz@1015, shuffle@1056, fnv@1057, buildCert@1059, certReqs@1077, drawReqs@1090, drawExam@1093, drawCert@1102, sampleRisk@1154, tierOf@1156, has@1157, residual@1163, lvlScore@1165, statusHtml@1166, curSys@1168, buildRisk@1169, grp@1184, drawRiskRows@1188, seg@1191, drawRiskOut@1194, cellCol@1201, roiRun@1241, buildRoi@1252, drawRoi@1261, X@1274, sampleDb@1285, parseCsv@1293, split@1295, toCsv@1302, dbRows@1303, monthName@1304, buildDb@1306, load@1309, agg@1327, d@1331, partStatus@1375, renderRing@1392, P@1399, go@1414, buildVnav@1422, defaults@1429, getDl@1439, refresh@1441, start@1445, onScrollTop@1466, cstrip@1471, kb@1473, ctoks@1501, findKB@1504, csay@1507, askAI@1512, cquiz@1519, canswer@1523, ctoggle@1541
 ### `horizon-strategy-simulator.html`
 - L10 style
 - L439 h2 `Configure Your Simulation`
@@ -1013,6 +1014,41 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L501 data `ICONS`
 - L502 data `BADGES`
 - functions (20): $@330, esc@331, zoneOf@335, drawMap@337, fromSample@403, store@404, syncInputs@409, scores@410, bandOf@411, drawRadar@414, update@429, radarSVG@457, reportHTML@467, needName@495, fmt@503, rpc@505, renderCommunity@506, pageInfo@519, dots@520, countCompletion@528
+### `blogs/ai-currency-hypothesis.html`
+- L18 style
+- L173 section `top`
+- L223 section `look`
+- L225 h2 `An AI currency is a permission slip wrapped around a dollar`
+- L246 section `when`
+- L259 section `who`
+- L269 section `use`
+- L277 h2 `Agents no longer wait for a person to fund, test and approve`
+- L284 section `rules`
+- L286 h2 `Humans regulate the leash, not the coin`
+- L293 section `earn`
+- L295 h2 `People earn by selling to agents, not by holding agent money`
+- L330 section `economy`
+- L352 section `decide`
+- L354 h2 `What to decide in 2027`
+- L364 section `agents`
+- L366 h2 `For agents: this hypothesis as data`
+- L373 section `sources`
+- L375 h2 `Sources`
+- L415 script
+- L437 data `STOP`
+- L442 data `AI_OK`
+- L447 data `AISYS`
+- L457 data `CHIPS`
+- L471 script
+- L494 script
+- L537 data `PAIRS`
+- L598 data `CRIT`
+- L599 data `SCO`
+- L617 data `LAY`
+- L628 data `SIMK`
+- L649 data `YRS`
+- L650 data `SCN`
+- functions (22): onScroll@421, toks@438, findKB@440, say@443, askAI@448, answer@452, toggle@462, $@496, esc@497, C@533, edge@534, clip@535, drawMech@538, go@556, stop@560, drawTL@590, fmt@627, sim@630, tipAt@652, c1@653, c2@666, x@668
 ### `kidswear-poc/planner/planner.js`
 - L80 data `TABS`
 - functions (45): $@4, h@9, s@16, pct@23, spct@24, int@25, rand@26, srand@27, compact@28, sum@29, niceStep@30, svgIn@31, tip@32, kpi@45, was@46, table@47, bars@61, pathColor@73, pathChips@74, download@76, csvCell@77, renderTabs@83, render@90, overview@96, forecast@124, driverCard@174, drawStyleChart@184, x@190, line@197, overridesCard@216, field@224, upd@231, sizes@258, drawCurves@276, markdown@304, drawFrontier@329, x@335, scenarioCard@351, simulate@366, out@374, quality@393, trial@423, sha256@460, ops@461, depts@518
