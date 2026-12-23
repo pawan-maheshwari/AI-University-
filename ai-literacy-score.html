@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Literacy Score</title>
+<meta name="claude:search" content="An interactive AI literacy test: fifteen questions score you across five dimensions and place you from E0 Aware to E3 Builder, with a gauge, radar chart and dimension bars. It then recommends the course that moves you up a level, with objectives, modules, labs and a rubric. Apple-style frosted glass design with a floating tab bar and a coach chat. Also known as an AI skills test or AI fluency quiz.">
+<meta name="description" content="An interactive AI literacy assessment: 15 scenario and practice questions score you across five dimensions (Understand, Use, Judge, Safeguard, Build), place you from E0 Aware to E3 Builder with a gauge, radar chart and dimension bars, and recommend the course that moves you up a level, with Bloom-level objectives, modules, labs, a capstone rubric and links to AI Academia. Apple-style liquid glass design with a floating tab bar and a coach chat.">
+<style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f8,#07090f);
+--glass:light-dark(rgba(255,255,255,.44),rgba(32,36,50,.46));
+--glass2:light-dark(rgba(255,255,255,.68),rgba(44,48,64,.62));
+--glass-b:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.12));
+--hl:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16));
+--solid:light-dark(#f7f8fc,#1b1e29);
+--soft:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));
+--line:light-dark(rgba(60,60,67,.14),rgba(235,235,245,.14));--grid:light-dark(rgba(60,60,67,.10),rgba(235,235,245,.10));
+--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#5e5e66,#b0b0ba);--faint:light-dark(#86868e,#8a8a94);
+--pri:light-dark(#0071e3,#2997ff);--pri-ink:#ffffff;--pri-soft:light-dark(rgba(0,113,227,.12),rgba(41,151,255,.2));
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);
+--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263);
+--s1-soft:light-dark(rgba(37,125,224,.16),rgba(51,140,237,.24));
+--q1:light-dark(#0f4a96,#9dc8f7);--q2:light-dark(#2370cd,#6aabf1);--q3:light-dark(#519ced,#338ced);--q4:light-dark(#84b9f3,#1b64be);
+--good:#0aac23;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;
+--ok-ink:light-dark(#0a7a1d,#5fd773);--no-ink:light-dark(#b4461a,#ff9a6b);
+--shadow:light-dark(0 8px 32px -12px rgba(31,38,80,.22),0 8px 32px -12px rgba(0,0,0,.7));
+--shadow2:light-dark(0 20px 50px -18px rgba(31,38,80,.35),0 20px 50px -18px rgba(0,0,0,.8));
+--blur:blur(28px) saturate(180%);
+--r:26px;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+/* colour field behind the glass */
+.bgfield{position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(42vmax 42vmax at 8% 6%,light-dark(rgba(80,120,255,.70),rgba(52,86,255,.50)),transparent 70%),
+  radial-gradient(38vmax 38vmax at 92% 14%,light-dark(rgba(255,130,190,.60),rgba(190,60,160,.38)),transparent 70%),
+  radial-gradient(46vmax 46vmax at 78% 92%,light-dark(rgba(60,210,200,.55),rgba(0,150,140,.34)),transparent 70%),
+  radial-gradient(40vmax 40vmax at 12% 88%,light-dark(rgba(255,185,110,.60),rgba(160,90,255,.32)),transparent 70%),
+  radial-gradient(34vmax 34vmax at 50% 50%,light-dark(rgba(170,140,255,.40),rgba(90,70,200,.25)),transparent 70%),
+  var(--bg)}
+h1,h2{font-family:var(--sans);font-weight:700;letter-spacing:-.035em;line-height:1.04;margin:0 0 .35em}
+h1{font-size:clamp(42px,6.4vw,76px)}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h3{font:600 19px/1.3 var(--sans);margin:0 0 .6em;letter-spacing:-.02em}
+p{margin:0 0 .9em;max-width:66ch}
+a{color:var(--pri)}
+small,.mute{color:var(--mute)}
+.note{color:var(--mute);font-size:13px;line-height:1.5;letter-spacing:0}
+.eyebrow{font-size:15px;font-weight:600;color:var(--pri);margin:0 0 8px}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+
+/* glass surfaces */
+.glass,.panel,.kpi,.c7,details,.mod,.tiers div,nav.tabs .in,header .hero,.dlg .panel,#tip{
+ background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+ border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl),var(--shadow)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .glass,.panel,.kpi,.c7,details,.mod,.tiers div,nav.tabs .in,header .hero,.dlg .panel,#tip{background:var(--solid)}}
+
+/* hero */
+header.band{padding-top:clamp(18px,3vw,36px);padding-bottom:0}
+header .hero{border-radius:34px;padding:clamp(24px,4.5vw,56px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1200px;margin:0 auto}
+.hero .kick{font-size:15px;color:var(--pri);font-weight:600;margin-bottom:12px}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:50ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 26px}
+.hero .cta a{text-decoration:none}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.glance div{background:var(--glass2);border:1px solid var(--glass-b);border-radius:18px;padding:12px 14px;box-shadow:inset 0 1px 0 var(--hl)}
+.glance b{display:block;font:700 clamp(24px,2.6vw,32px)/1.1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.glance span{font-size:13px;color:var(--mute);letter-spacing:0}
+#ring{max-width:500px;margin-left:auto}
+@media(max-width:820px){header .hero{grid-template-columns:minmax(0,1fr)}#ring{display:none}}
+
+/* nav: floating glass bar */
+nav.tabs{position:sticky;top:10px;z-index:30;padding:14px max(4vw,16px) 0;pointer-events:none}
+nav.tabs .in{pointer-events:auto;display:flex;gap:2px;overflow-x:auto;max-width:max-content;margin:0 auto;padding:6px;border-radius:999px;scrollbar-width:none}
+nav.tabs .in::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);opacity:.72;padding:0 14px;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center;gap:7px;border-radius:999px;transition:background .2s,opacity .2s}
+nav.tabs a svg{width:19px;height:19px;flex:none}
+nav.tabs a:hover{opacity:1}
+nav.tabs a[aria-current=page]{opacity:1;background:var(--glass2);box-shadow:inset 0 1px 0 var(--hl),0 2px 10px -4px rgba(0,0,0,.25);color:var(--pri);font-weight:600}
+nav.tabs .ls{display:none}
+@media(max-width:820px){
+ nav.tabs{position:fixed;top:auto;bottom:max(10px,env(safe-area-inset-bottom,0px));left:0;right:0;padding:0 10px}
+ nav.tabs .in{max-width:none;border-radius:30px;padding:6px;gap:0;justify-content:space-between}
+ nav.tabs a{flex:1 0 auto;flex-direction:column;gap:2px;min-height:54px;padding:6px 6px;font-size:10.5px;justify-content:center;border-radius:22px;letter-spacing:0}
+ nav.tabs a svg{width:22px;height:22px}
+ nav.tabs .lf{display:none}nav.tabs .ls{display:inline}
+ body{padding-bottom:96px}
+}
+
+section.view{display:none}
+section.view.on{display:block}
+.vhead{margin-bottom:clamp(18px,3vw,32px)}
+.vhead p{font-size:18px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.side{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
+.sticky{position:sticky;top:96px}
+@media(max-width:900px){.grid2,.side{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sticky{position:static}}
+@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.panel{border-radius:var(--r);padding:clamp(18px,2.6vw,28px)}
+.panel.soft{background:var(--glass2)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}
+.kpi{border-radius:22px;padding:16px 18px}
+.kpi b{display:block;font:700 clamp(26px,2.6vw,34px)/1.1 var(--sans);letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-bottom:4px;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:14px;letter-spacing:0}
+.kpi i{font-style:normal;font-size:13px;color:var(--ok-ink);font-weight:600;letter-spacing:0}
+button,.btn{font:600 16px/1.2 var(--sans);letter-spacing:-.01em;border-radius:999px;border:1px solid var(--glass-b);background:var(--glass2);color:var(--ink);padding:12px 20px;min-height:46px;cursor:pointer;transition:background .15s,transform .08s,box-shadow .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 1px 0 var(--hl),0 2px 8px -4px rgba(0,0,0,.2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+button:hover,.btn:hover{box-shadow:inset 0 1px 0 var(--hl),0 6px 16px -6px rgba(0,0,0,.3)}
+button:active,.btn:active{transform:scale(.98)}
+button.pri,.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -8px var(--pri)}
+button.ghost{background:transparent;box-shadow:none}
+button.sm{min-height:38px;padding:7px 14px;font-size:14px}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--glass2);border:1px solid var(--glass-b);border-radius:14px;padding:10px 14px;min-height:46px;width:100%;transition:box-shadow .15s;letter-spacing:0;box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px var(--pri-soft);border-color:var(--pri)}
+input[type=range]{accent-color:var(--pri);border:0;padding:0;min-height:32px;box-shadow:none;background:transparent}
+textarea{min-height:130px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px;font-weight:500;letter-spacing:0}
+.field{margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* iOS segmented control */
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--soft);border-radius:12px;padding:2px}
+.seg button{border:0;background:transparent;box-shadow:none;border-radius:10px;padding:0;min-height:40px;font-weight:600;font-size:15px;color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+.seg button[aria-pressed=true]{background:light-dark(#fff,#636366);box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.06);color:var(--ink)}
+.q{padding:18px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q>div:first-child{font-weight:500;margin-bottom:10px}
+.q .ends{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--faint);margin-top:8px;line-height:1.4;letter-spacing:0}
+.q .ends span:last-child{text-align:right}
+.dimhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;margin:22px 0 2px;padding-top:18px;border-top:1px solid var(--line)}
+.dimhead:first-child{margin-top:0;padding-top:0;border-top:0}
+.dimhead h3{margin:0;font-size:21px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap;letter-spacing:0}
+.pill.accent{background:var(--pri-soft);color:var(--pri)}
+.pill.risk{background:color-mix(in srgb,var(--crit) 15%,transparent);color:var(--no-ink)}
+.go{color:var(--ok-ink);font-weight:600}.wait{color:var(--no-ink);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px;letter-spacing:0}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{border-radius:var(--r);padding:6px 14px}
+.scroll{overflow-x:auto}
+details{border-radius:22px;padding:14px 20px}
+details summary{cursor:pointer;font-weight:600;min-height:28px}
+.chart{width:100%;display:block;overflow:visible}
+.chart text{fill:var(--mute);font-size:12px;font-family:var(--sans);letter-spacing:0}
+.chart .lab{fill:var(--ink);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:10px 0 0;letter-spacing:0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px}
+.legend i.ln{height:3px;width:16px;border-radius:2px}
+#tip{position:fixed;z-index:50;pointer-events:none;color:var(--ink);border-radius:14px;padding:9px 12px;font-size:13px;opacity:0;transition:opacity .1s;max-width:260px;background:var(--glass2);letter-spacing:0}
+#tip b{font-size:15px}
+#tip .r{display:flex;align-items:center;gap:6px;color:var(--mute)}
+#tip .r b{color:var(--ink)}
+#tip .k{display:inline-block;width:12px;height:3px;border-radius:2px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.steps div{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl),var(--shadow);border-radius:22px;padding:18px}
+.steps b{display:block;font:700 20px/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:6px}
+.steps span{font-size:15px;color:var(--mute);letter-spacing:0}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cards7{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.c7{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;border-radius:var(--r);padding:20px;transition:transform .2s,box-shadow .2s}
+.c7:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 var(--hl),var(--shadow2)}
+.c7 .n{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;background:var(--pri);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px var(--pri)}
+.c7 h3{font-size:20px;margin:10px 0 0}
+.c7 p{font-size:15px;color:var(--mute);margin:0;flex:1;letter-spacing:0}
+.c7 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;font-weight:600;color:var(--pri)}
+.setup{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end}
+@media(max-width:700px){.setup{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.setup .field:first-child{grid-column:1/-1}}
+.lvl{display:flex;gap:4px;margin:14px 0 6px}
+.lvl div{flex:1;height:8px;border-radius:4px;background:var(--soft)}
+.lvl div.on{background:var(--pri)}
+.big{font:700 clamp(36px,4.4vw,48px)/1.05 var(--sans);letter-spacing:-.04em}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.road .col{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl),var(--shadow);border-radius:var(--r);padding:20px}
+.road h4{margin:0 0 10px;font:700 20px/1.2 var(--sans);letter-spacing:-.02em}
+.road ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute);letter-spacing:0}
+.road li{margin-bottom:8px}
+.road li b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.road{grid-template-columns:minmax(0,1fr)}}
+.ucform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ucform .w2{grid-column:span 2}
+.checks{display:flex;flex-wrap:wrap;gap:8px 22px}
+.checks label{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px;margin:0;cursor:pointer}
+.checks input{width:20px;height:20px;min-height:0;accent-color:var(--pri)}
+@media(max-width:700px){.ucform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.mod{text-align:left;align-items:flex-start;justify-content:flex-start;padding:14px 16px;border-radius:20px;min-height:104px;display:flex;flex-direction:column;gap:4px;font-weight:600;line-height:1.3}
+.mod[aria-current=true]{border-color:var(--pri);box-shadow:inset 0 1px 0 var(--hl),0 0 0 2px var(--pri),var(--shadow)}
+.mod small{font-weight:400}
+.mod .st{font-size:12px;font-weight:600}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 28px}
+.tiers div{border-radius:var(--r);padding:20px}
+.tiers div:nth-child(2){background:var(--pri);color:#fff;border-color:transparent}
+.tiers div:nth-child(2) .mute{color:rgba(255,255,255,.8)}
+.tiers b{font:700 22px/1.2 var(--sans);letter-spacing:-.02em;display:block;margin-bottom:4px}
+@media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;justify-content:flex-start;text-align:left;width:100%;margin:8px 0;font-weight:500;border-radius:16px;line-height:1.4}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--glass2))}
+.opt.wrong{border-color:var(--crit);background:color-mix(in srgb,var(--crit) 12%,var(--glass2))}
+.opt[aria-pressed=true]{border-color:var(--pri);background:var(--pri-soft)}
+.explain{font-size:14px;color:var(--mute);background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:8px;letter-spacing:0}
+.bars .b{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:7px 0;font-size:14px;letter-spacing:0}
+.bars .t{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bars .f{height:100%;background:var(--s1);border-radius:999px;transition:width .25s}
+.bars .n{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:7px 14px;border-radius:999px;font-size:14px;min-height:40px;margin:3px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--pri);color:#fff;border-color:transparent}
+.prompt{white-space:pre-wrap;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14px;background:var(--soft);border-radius:16px;padding:14px;min-height:90px;letter-spacing:0}
+.sorter .item{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sorter .seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.claim{background:transparent;border:0;border-bottom:2px dashed var(--pri);border-radius:0;padding:0 2px;min-height:0;font:inherit;color:var(--ink);cursor:pointer;line-height:1.8;display:inline;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.claim.hit{background:color-mix(in srgb,var(--crit) 14%,transparent);border-color:var(--crit)}
+.claim.ok{background:color-mix(in srgb,var(--good) 14%,transparent);border-color:var(--good)}
+.loop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.loop span{padding:8px 12px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:500}
+.loop span.on{background:var(--pri);color:#fff}
+.cert-wrap{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);border-radius:var(--r);padding:14px;box-shadow:inset 0 1px 0 var(--hl),var(--shadow)}
+canvas#cert{width:100%;height:auto;display:block;border-radius:12px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--soft);font-size:14px;letter-spacing:0}
+.status svg{flex:none}
+.heat{display:grid;grid-template-columns:24px repeat(5,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mute)}
+.heat .c{aspect-ratio:1.3;border-radius:10px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3px;padding:3px}
+.heat .ax{display:flex;align-items:center;justify-content:center}
+.heat .dot{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--solid);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:default}
+.riskrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.riskrow:first-child{border-top:0}
+@media(max-width:760px){.riskrow{grid-template-columns:minmax(0,1fr)}}
+.ctrl{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);margin:8px 0;cursor:pointer;line-height:1.45;font-weight:400;letter-spacing:0}
+.ctrl input{width:18px;height:18px;min-height:0;margin-top:3px;accent-color:var(--pri);flex:none}
+.tier{margin:6px 0 10px}
+.tier .status{font-size:20px;padding:8px 16px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
+.filters .field{margin:0;min-width:200px}
+.dlg{position:fixed;inset:0;background:rgba(10,12,18,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.dlg.on{display:flex}
+.dlg .panel{max-width:440px;background:var(--glass2)}
+.vnav{display:flex;justify-content:space-between;gap:12px;margin-top:clamp(28px,4vw,48px)}
+.vnav a{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px;max-width:48%;padding:14px 18px;border-radius:22px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl),var(--shadow)}
+.vnav a small{color:var(--mute);font-size:13px}
+.vnav a b{font:600 18px/1.2 var(--sans);letter-spacing:-.02em}
+.vnav a:last-child{text-align:right;margin-left:auto}
+footer{color:var(--mute);font-size:14px;letter-spacing:0}
+.ring .node{cursor:pointer}
+.ring .node:focus{outline:none}
+.ring .node:hover circle.bg,.ring .node:focus circle.bg{stroke:var(--pri);stroke-width:3}
+.mt{margin-top:22px}
+body.inner header .hero{grid-template-columns:minmax(0,1fr);padding:18px 24px;border-radius:26px}
+body.inner .hero h1{font-size:clamp(26px,3vw,34px);margin:0}
+body.inner .hero .lead,body.inner .hero .cta,body.inner .glance,body.inner #ring{display:none}
+body.inner .hero .kick{margin-bottom:2px;font-size:13px}
+@media(max-width:560px){.cards7{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.c7{padding:14px}.c7 p{display:none}.c7 .n{width:34px;height:34px;font-size:16px}.c7 h3{font-size:16px}.c7 .foot{flex-direction:column;align-items:flex-start;gap:6px}.c7 .pill{white-space:normal}.glance{gap:8px}.glance div{padding:10px}.glance b{font-size:22px;white-space:nowrap}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.q .ends{flex-direction:column;gap:2px}.q .ends span:last-child{text-align:left}}
+
+/* back to top + coach chat */
+.totop,.cbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));z-index:35;color:var(--ink)}
+.totop{bottom:calc(88px + env(safe-area-inset-bottom,0px));width:50px;height:50px;padding:0;border-radius:50%;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.cbtn{bottom:calc(20px + env(safe-area-inset-bottom,0px));min-height:56px;padding:0 20px 0 16px;background:var(--pri);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -8px var(--pri)}
+.cbtn[aria-expanded=true]{background:var(--glass2);color:var(--ink);box-shadow:inset 0 1px 0 var(--hl),var(--shadow)}
+.cpanel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));height:min(600px,calc(100dvh - 120px));display:none;flex-direction:column;overflow:hidden;z-index:40;border-radius:26px;background:var(--glass2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl),var(--shadow2)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cpanel{background:var(--solid)}}
+.cpanel.open{display:flex}
+body.chat-open .totop{opacity:0;visibility:hidden}
+.chd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.chd b{font-size:17px}.chd small{display:block;font-size:12px;color:var(--mute);letter-spacing:0}
+.chd button{background:transparent;border:0;box-shadow:none;font-size:24px;min-width:44px;min-height:44px;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.clog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;padding:10px 13px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;letter-spacing:0}
+.msg.u{align-self:flex-end;background:var(--pri);color:#fff;border-bottom-right-radius:6px}
+.msg.b{align-self:flex-start;background:var(--soft);border-bottom-left-radius:6px}
+.msg .src{display:block;font-size:12px;color:var(--mute);margin-top:6px;white-space:normal}
+.msg.u .src{color:rgba(255,255,255,.8)}
+.msg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;white-space:normal}
+.msg .acts button{min-height:36px;padding:6px 12px;font-size:13px;border-radius:12px;text-align:left}
+.msg .acts button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--glass2))}
+.msg .acts button.wrong{border-color:var(--crit);background:color-mix(in srgb,var(--crit) 14%,var(--glass2))}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:36px;padding:6px 12px;font-size:13px}
+.cin{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.cin input{flex:1}
+.cin button{min-height:46px;padding:0 18px}
+@media(max-width:820px){
+ .cbtn{bottom:calc(88px + env(safe-area-inset-bottom,0px));width:54px;height:54px;min-height:0;padding:0;border-radius:50%}
+ .cbtn span{display:none}
+ .totop{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+ .cpanel{right:0;left:0;bottom:0;width:100%;height:84dvh;border-radius:26px 26px 0 0}
+ body.chat-open .cbtn{display:none}
+}
+@media print{.totop,.cbtn,.cpanel{display:none!important}}
+
+
+/* ===== AI Literacy Score additions ===== */
+.mt2{margin-top:clamp(40px,6vw,72px)}
+.center{text-align:center}.center p{margin-inline:auto}
+.narrow{max-width:760px}
+.stair .stp{transition:opacity .3s}
+.stair text{font-family:var(--sans)}
+#heroStair{max-width:520px;margin-left:auto}
+@media(max-width:820px){#heroStair{margin:4px auto 0;max-width:360px}}
+body.inner #heroStair{display:none}
+
+/* dimension cards */
+.dimgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dcard{text-align:left;align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:8px;border-radius:var(--r);padding:18px;min-height:190px;font-weight:400;line-height:1.4;white-space:normal}
+.dcard .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px rgba(0,0,0,.35)}
+.dcard .ic svg{width:24px;height:24px}
+.dcard b{font:700 19px/1.2 var(--sans);letter-spacing:-.02em}
+.dcard small{font-size:13px;color:var(--mute);letter-spacing:0}
+.dcard .tg{font-size:12px;font-weight:600;color:var(--pri);letter-spacing:0}
+.dcard .more{font-size:14px;color:var(--mute);letter-spacing:0;display:none}
+.dcard[aria-expanded=true] .more{display:block}
+.dcard[aria-expanded=true]{box-shadow:inset 0 1px 0 var(--hl),0 0 0 2px var(--pri),var(--shadow)}
+.dcard{min-height:150px}
+@media(max-width:620px){.dimgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dcard{min-height:0;padding:14px}}
+.bloomwrap svg{max-width:720px;margin:0 auto}
+
+/* level cards */
+.lvlgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lcard{border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl),var(--shadow);position:relative;overflow:hidden}
+.lcard .badge{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.lcard .badge i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:32px;padding:0 8px;border-radius:10px;font-size:15px}
+.lcard h3{margin:0;font-size:22px}
+.lcard p{font-size:15px;color:var(--mute);margin:0;letter-spacing:0}
+.lcard ul{margin:4px 0 0;padding-left:18px;font-size:14px;letter-spacing:0}
+.lcard li{margin-bottom:4px}
+.lcard .rng{height:8px;border-radius:999px;background:var(--soft);position:relative;margin-top:auto}
+.lcard .rng span{position:absolute;top:0;bottom:0;border-radius:999px}
+.lcard .rl{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);letter-spacing:0}
+.lcard.me{box-shadow:inset 0 1px 0 var(--hl),0 0 0 2px var(--pri),var(--shadow2)}
+.lcard.me::after{content:"You are here";position:absolute;top:14px;right:14px;font-size:12px;font-weight:700;color:var(--pri);background:var(--pri-soft);padding:3px 9px;border-radius:999px;letter-spacing:0}
+@media(max-width:960px){.lvlgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.lvlgrid{grid-template-columns:minmax(0,1fr)}}
+.howsteps div b{font-size:22px}
+
+/* question card */
+.qcard{padding:clamp(20px,3.4vw,36px)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qcount{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:0}
+.qprog{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;margin:14px 0 18px}
+.qprog span{height:6px;border-radius:3px;background:var(--soft);transition:background .2s,transform .2s}
+.qprog span.done{background:var(--c)}
+.qprog span.cur{background:var(--c);transform:scaleY(1.7);opacity:.6}
+.qkind{font-size:13px;color:var(--faint);margin:0 0 6px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.qtext{font:600 clamp(20px,2.4vw,26px)/1.3 var(--sans);letter-spacing:-.02em;margin:0 0 16px}
+.qopt{display:flex;justify-content:flex-start;align-items:flex-start;gap:12px;text-align:left;width:100%;margin:10px 0;font-weight:500;border-radius:18px;line-height:1.4;padding:14px 16px;white-space:normal}
+.qopt .k{flex:none;width:28px;height:28px;border-radius:9px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--mute)}
+.qopt[aria-checked=true]{border-color:var(--pri);background:var(--pri-soft)}
+.qopt[aria-checked=true] .k{background:var(--pri);color:#fff}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+@media(max-width:600px){#qHint{display:none}.qopt{padding:13px 14px}}
+.fadein{animation:fi .28s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* result */
+.gaugebox{display:flex;flex-direction:column;gap:6px}
+#gauge{max-width:420px;margin:0 auto}
+#radar{max-width:380px;margin:0 auto}
+.legend i.dash{background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px);height:2px;width:18px}
+.why{font-size:15px;color:var(--mute);letter-spacing:0;background:var(--soft);border-radius:16px;padding:12px 14px}
+.why b{color:var(--ink)}
+.dbars .b{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:12px;align-items:center;margin:14px 0}
+.dbars .nm{display:flex;flex-direction:column;font-weight:600;font-size:15px;line-height:1.2}
+.dbars .nm small{font-weight:400;font-size:12px;color:var(--mute);letter-spacing:0}
+.dbars .t{height:16px;background:var(--soft);border-radius:999px;position:relative;overflow:visible}
+.dbars .f{position:absolute;left:0;top:0;bottom:0;border-radius:999px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.dbars .mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.25;border-radius:1px}
+.dbars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;line-height:1.1}
+.dbars .v small{display:block;font-size:12px;font-weight:600;letter-spacing:0}
+@media(max-width:560px){.dbars .b{grid-template-columns:minmax(0,1fr) 4.8em;gap:6px 10px}.dbars .t{grid-column:1/-1;grid-row:2}}
+.tagS{color:var(--ok-ink)}.tagD{color:var(--mute)}.tagG{color:var(--no-ink)}
+.actions button{flex:0 1 auto}
+@media(max-width:560px){.actions button{flex:1 1 100%}}
+#journey{max-width:860px;margin:0 auto}
+
+/* recommended course card */
+.rc .top{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.rc .lv{flex:none;display:flex;align-items:center;gap:6px;font-weight:700}
+.rc .lv i{font-style:normal;padding:6px 10px;border-radius:10px;font-size:14px}
+.rc h3{font-size:24px;margin:0}
+.ft h3{margin-bottom:4px}
+.ft ol{padding-left:20px;margin:10px 0 0}
+.ft li{margin-bottom:12px}
+.ft li b{display:block}
+.ft li span{font-size:14px;color:var(--mute);letter-spacing:0}
+.ft .gap{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.hist{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hist .h{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--soft);letter-spacing:0}
+.rv{padding:14px 0;border-top:1px solid var(--line)}
+.rv:first-child{border-top:0}
+.rv p{margin:6px 0 0;font-size:15px;letter-spacing:0}
+.rv .pts{font-weight:700;font-variant-numeric:tabular-nums}
+
+/* courses */
+.cpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.cpick button{flex-direction:column;align-items:flex-start;text-align:left;border-radius:20px;padding:14px 16px;min-height:86px;gap:2px;white-space:normal;position:relative}
+.cpick button small{font-weight:400;font-size:13px;color:var(--mute);letter-spacing:0}
+.cpick button .st{font-size:12px;font-weight:700;letter-spacing:0;color:var(--pri)}
+.cpick button[aria-selected=true]{border-color:var(--pri);box-shadow:inset 0 1px 0 var(--hl),0 0 0 2px var(--pri),var(--shadow)}
+@media(max-width:760px){.cpick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.chead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.chead{grid-template-columns:minmax(0,1fr)}}
+.chead h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.facts div{background:var(--glass2);border:1px solid var(--glass-b);border-radius:16px;padding:10px 12px;box-shadow:inset 0 1px 0 var(--hl)}
+.facts b{display:block;font:700 22px/1.1 var(--sans);letter-spacing:-.03em}
+.facts span{display:block;font-size:12px;line-height:1.3;color:var(--mute);letter-spacing:0;margin-top:3px}
+.ribbon{display:flex;height:18px;border-radius:999px;overflow:hidden;gap:2px;margin:8px 0 6px}
+.ribbon span{display:block;height:100%}
+.obj{list-style:none;padding:0;margin:10px 0 0}
+.obj li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;margin-bottom:8px;font-size:15px;letter-spacing:0}
+.obj .vb{font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--pri-soft);color:var(--pri);white-space:nowrap}
+.tl{position:relative;margin-top:8px}
+.tl::before{content:"";position:absolute;left:21px;top:20px;bottom:20px;width:2px;background:var(--line)}
+.mrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;margin-bottom:14px;position:relative}
+.mrow .dot{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px rgba(0,0,0,.35);z-index:1}
+.mrow .mc{border-radius:22px;padding:16px 18px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl),var(--shadow)}
+.mrow.focus .mc{box-shadow:inset 0 1px 0 var(--hl),0 0 0 2px var(--s4),var(--shadow)}
+.mrow .mh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.mrow .mh b{font:600 18px/1.3 var(--sans);letter-spacing:-.02em}
+.mrow ul{margin:8px 0;padding-left:18px;font-size:14px;color:var(--mute);letter-spacing:0}
+.mrow .lab{font-size:14px;background:var(--soft);border-radius:12px;padding:8px 12px;letter-spacing:0}
+.mrow .lab b{font-size:13px}
+.mrow a.res{display:inline-flex;margin-top:8px;font-size:14px;font-weight:600;text-decoration:none}
+.pill.focus{background:color-mix(in srgb,var(--s4) 22%,transparent);color:light-dark(#8a5a00,#ffd36b)}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.rlist a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--glass2);border:1px solid var(--glass-b);border-radius:18px;padding:12px 14px;box-shadow:inset 0 1px 0 var(--hl);font-weight:600;font-size:15px}
+.rlist a small{font-weight:400;color:var(--pri);font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(10px);background:var(--glass2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-b);box-shadow:var(--shadow2);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media print{nav.tabs,header .cta,.actions,#review,.cbtn,.totop{display:none!important}section.view{display:block!important}#v-test,#v-overview{display:none!important}}
+
+.bloom{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;max-width:720px;margin:10px auto 0}
+.bcol{display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:center}
+.bchips{display:flex;flex-direction:column;gap:4px;align-items:center}
+.bchips span{color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap;letter-spacing:0}
+.bbar{border-radius:10px;background:var(--q2)}
+.bcol small{font-size:12px;color:var(--mute);letter-spacing:0;overflow-wrap:anywhere}
+@media(max-width:560px){.bloom{gap:3px}.bchips span{font-size:10px;padding:3px 5px}.bcol small{font-size:9.5px;overflow-wrap:normal;letter-spacing:-.02em}}
+.jpath{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.jpath div{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:18px;background:var(--soft);font-size:15px}
+.jpath .lv{display:flex;align-items:center;gap:4px;font-weight:700;font-size:12px}
+.jpath .lv i{font-style:normal;padding:2px 7px;border-radius:7px}
+.jpath small{font-size:13px;color:var(--mute);letter-spacing:0}
+.jpath .past{opacity:.55}
+.jpath .now{background:var(--pri-soft);box-shadow:0 0 0 2px var(--pri)}
+.jpath .now small{color:var(--pri);font-weight:600}
+@media(max-width:760px){.jpath{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:620px){.modes{grid-template-columns:minmax(0,1fr)}}
+.mode{flex-direction:column;align-items:flex-start;text-align:left;gap:8px;border-radius:var(--r);padding:22px;white-space:normal;font-weight:400;line-height:1.4}
+.mode.rec{box-shadow:inset 0 1px 0 var(--hl),0 0 0 2px var(--pri),var(--shadow2)}
+.mode .mn{font:700 48px/1 var(--sans);letter-spacing:-.04em;color:var(--pri)}
+.mode b{font:700 22px/1.2 var(--sans);letter-spacing:-.02em}
+.mode small{color:var(--mute);font-size:14px;letter-spacing:0}
+.mdots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;margin:4px 0}
+.mdots i{display:flex;gap:2px}
+.mdots i u{flex:1;height:10px;border-radius:3px;background:var(--c)}
+#modeNote{margin-top:8px;gap:8px}
+.fwgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.fwgrid{grid-template-columns:minmax(0,1fr)}}
+.fw h3{margin-bottom:2px}
+.fwi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.fwc{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:16px;background:var(--glass2);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 var(--hl);font-size:15px}
+.fwc b{line-height:1.3}
+.fwc .fwd{font-size:13px;color:var(--mute);letter-spacing:0;line-height:1.7}
+.fwc .fwd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.fwc small{font-size:12px;font-weight:700;letter-spacing:0}
+.fwc.c2 small{color:var(--ok-ink)}.fwc.c1 small{color:light-dark(#8a5a00,#ffd36b)}.fwc.c0 small{color:var(--no-ink)}
+.fwc.c0{border-style:dashed}
+.fwlv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.fwlv div{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:16px;background:var(--soft)}
+.fwlv .badge i{font-style:normal;font-weight:700;font-size:13px;padding:3px 8px;border-radius:8px}
+.fwlv small{font-size:13px;color:var(--mute);letter-spacing:0}
+.fwgrid .fw:last-child{grid-column:1/-1}
+@media(min-width:861px){.fwgrid .fw:last-child .fwlv{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 16px}.brand img{width:44px;height:44px;border-radius:50%;flex:none}.brand b{display:block;font-size:16px;line-height:1.2}.brand a{font-size:14px;color:var(--mute);text-decoration:none}
+body.inner .brand{margin-bottom:8px}
+
+</style>
+</head>
+<body>
+<div class="bgfield"></div>
+<header class="band">
+ <div class="hero">
+  <div>
+   <div class="brand"><a href="index.html" aria-label="AI Academia home"><img src="img/ai-academia-logo.webp" alt="AI Academia crest" width="44" height="44"></a><div><b>AI Academia</b><a href="ai-literacy-module.html">&larr; AI Literacy Module</a></div></div>
+   <div class="kick">Part of the AI Literacy Module · by Pawan Maheshwari, AI Champion</div>
+   <h1>AI Literacy Score</h1>
+   <p class="lead">A six-minute quick check or a fifteen-minute full assessment. See your score across six dimensions, where you sit from E0 to E3, and the course that moves you to the next level.</p>
+   <div class="cta"><a class="btn pri" href="#test" id="heroStart">Take the test</a><a class="btn" href="#courses">See the four courses</a></div>
+   <div class="glance" id="glance"></div>
+  </div>
+  <svg id="heroStair" class="chart stair" viewBox="0 0 440 300" role="img" aria-label="The journey from E0 Aware to E3 Builder as four rising steps"></svg>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="Sections"><div class="in" id="navin">
+ <a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="lf">Overview</span><span class="ls">Home</span></a>
+ <a href="#test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="lf">Take the test</span><span class="ls">Test</span></a>
+ <a href="#result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-5"/></svg><span class="lf">My score</span><span class="ls">Score</span></a>
+ <a href="#courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19a2 2 0 0 1 2-2h14V3H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14v-4"/></svg><span class="lf">Course path</span><span class="ls">Courses</span></a>
+ <a href="ai-literacy-module.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lf">Literacy Module</span><span class="ls">Module</span></a>
+</div></nav>
+
+<main>
+<!-- OVERVIEW -->
+<section class="view band" id="v-overview"><div class="wrap">
+ <div class="vhead"><p class="eyebrow">What the score measures</p><h2>Six dimensions, from knowing to building</h2>
+  <p>Each dimension sits higher on Bloom's ladder of learning, from understanding what AI does to creating things with it. Tap one to see what a strong answer looks like.</p></div>
+ <div class="dimgrid" id="dimCards"></div>
+ <div class="panel mt bloomwrap">
+  <h3>Where each dimension sits on Bloom's ladder</h3>
+  <div id="bloomSvg" class="bloom" role="img" aria-label="Bloom's six levels as rising bars, with the five dimensions placed on them: Understand at Understand, Use at Apply, Judge and Safeguard at Evaluate, Build at Create"></div>
+ </div>
+
+ <div class="vhead mt2"><p class="eyebrow">The four levels</p><h2>E0 to E3</h2>
+  <p>Your overall score places you in a band. Higher levels also need minimum scores in checking and safe use, so nobody reaches Builder on prompting alone.</p></div>
+ <div class="lvlgrid" id="lvlCards"></div>
+
+ <div class="vhead mt2"><p class="eyebrow">How the score works</p><h2>No black box</h2>
+  <p>Every answer and every rule is shown here, and you can review each of your answers afterwards.</p></div>
+ <div class="steps howsteps">
+  <div><b>18 or 36 answers</b><span>Two thirds are scenarios, one third about how you work today. Each answer earns 0, 1, 2 or 4 points.</span></div>
+  <div><b>6 dimension scores</b><span>Three questions per dimension in the quick check, six in the full assessment, shown as 0 to 100.</span></div>
+  <div><b>1 overall score</b><span>The average of the six dimensions, from 0 to 100.</span></div>
+  <div><b>Level and gates</b><span>E2 needs Judge and Safeguard of 50+. E3 needs Build, Judge, Safeguard and Human of 67+.</span></div>
+ </div>
+ <div class="vhead mt2" id="fwhead"><p class="eyebrow">How it lines up</p><h2>Mapped to recognised frameworks</h2>
+  <p>Each element of four public frameworks, with the dimensions of this test that cover it.</p></div>
+ <div class="fwgrid" id="fwmap"></div>
+ <p class="note mt" id="fwsrc"></p>
+ <div class="row mt"><a class="btn pri" href="#test">Start the test</a><span class="note">Your answers stay in this browser. Nothing is sent anywhere.</span></div>
+</div></section>
+
+<!-- TEST -->
+<section class="view band" id="v-test"><div class="wrap narrow">
+ <div id="modePick"></div>
+ <div class="panel qcard" id="qcard">
+  <div class="qtop"><span class="pill" id="qDim"></span><span class="qcount" id="qCount"></span></div>
+  <div class="qprog" id="qProg" aria-hidden="true"></div>
+  <p class="qkind" id="qKind"></p>
+  <h3 class="qtext" id="qText"></h3>
+  <div id="qOpts" role="radiogroup"></div>
+  <div class="qnav"><button id="qBack" type="button">Back</button><span class="note" id="qHint">Tip: keys 1 to 4 pick an answer</span><button id="qNext" class="pri" type="button" disabled>Next</button></div>
+ </div>
+ <div id="qFoot"><p class="note center">Answer what you would really do. The score is only useful if it is honest.</p><p class="center"><button type="button" class="ghost sm" id="qRestart">Choose a different test</button></p></div>
+</div></section>
+
+<!-- RESULT -->
+<section class="view band" id="v-result"><div class="wrap">
+ <div id="noResult" class="panel center">
+  <h3>No score yet</h3><p class="mute">Take the quick check or the full assessment and your score, level and course path will appear here.</p>
+  <a class="btn pri" href="#test">Take the test</a>
+ </div>
+ <div id="hasResult" hidden>
+  <div class="vhead"><p class="eyebrow">Your AI Literacy Score</p><h2 id="rHead"></h2><p id="rLine"></p><div class="row" id="modeNote"></div></div>
+  <div class="grid2">
+   <div class="panel gaugebox">
+    <svg id="gauge" class="chart" viewBox="0 0 320 196" role="img"></svg>
+    <div class="why" id="rWhy"></div>
+   </div>
+   <div class="panel">
+    <h3>Your six dimensions</h3>
+    <svg id="radar" class="chart" viewBox="0 0 340 300" role="img"></svg>
+    <div class="legend"><span><i style="background:var(--pri)"></i>You</span><span><i class="ln dash"></i><span id="tgtLbl">Next level</span></span></div>
+   </div>
+  </div>
+  <div class="kpis mt" id="rKpis"></div>
+  <div class="panel">
+   <h3>Score by dimension</h3>
+   <p class="note">Lines mark the level thresholds: 35 for E1, 60 for E2 and 80 for E3.</p>
+   <div id="rBars" class="dbars"></div>
+  </div>
+
+  <div class="vhead mt2"><p class="eyebrow">Your journey</p><h2>From where you are to E3</h2></div>
+  <div class="panel"><svg id="journey" class="chart stair" viewBox="0 0 520 250" role="img"></svg><div id="jNote"></div></div>
+
+  <div class="vhead mt2"><p class="eyebrow">Start here</p><h2 id="recHead"></h2><p id="recLine"></p></div>
+  <div class="side">
+   <div class="panel" id="recCard"></div>
+   <div class="panel soft sticky" id="fastTrack"></div>
+  </div>
+
+  <div class="row mt actions">
+   <button class="pri" id="openCourse" type="button">Open my course plan</button>
+   <button id="retake" type="button">Retake the test</button>
+   <button id="copySum" type="button">Copy my summary</button>
+  </div>
+  <div class="panel soft mt" id="sumBox" hidden><label for="sumTxt">Your summary</label><textarea id="sumTxt" readonly style="font-family:var(--sans);min-height:110px"></textarea></div>
+  <div id="history" class="mt"></div>
+  <details class="mt" id="review"><summary>Review my answers</summary><div id="reviewList"></div></details>
+ </div>
+</div></section>
+
+<!-- COURSES -->
+<section class="view band" id="v-courses"><div class="wrap">
+ <div class="vhead"><p class="eyebrow">The course path</p><h2>One course for each step up</h2>
+  <p>Each course takes you one level higher. Your recommended course is marked once you have a score, and the modules for your weakest dimensions are flagged.</p></div>
+ <div class="cpick" id="cPick" role="tablist" aria-label="Courses"></div>
+ <div id="courseView"></div>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:24px 32px"><div class="wrap row" style="justify-content:space-between"><span>AI Literacy Score · part of the <a href="ai-literacy-module.html">AI Literacy Module</a> · designed by Pawan Maheshwari</span><span>Framework map drawn from public sources.</span></div><div class="wrap" style="margin-top:8px"><span>Your answers stay in this browser and are not sent to AI Academia. See the Terms &amp; Conditions and Privacy Policy linked at the foot of the <a href="index.html">AI Academia home page</a>.</span></div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+<button class="cbtn" id="cbtn" type="button" aria-expanded="false" aria-controls="cpanel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask the coach</span></button>
+<div class="cpanel" id="cpanel" role="dialog" aria-label="Score coach chat">
+ <div class="chd"><div><b>Score coach</b><small>Answers from this page and your result</small></div><button type="button" id="cclose" aria-label="Close chat">×</button></div>
+ <div class="clog" id="clog" aria-live="polite"></div>
+ <div class="chips" id="cchips"></div>
+ <form class="cin" id="cform"><input id="cq" type="text" autocomplete="off" placeholder="Ask about your score or a course" aria-label="Your question"><button type="submit" class="pri">Send</button></form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.AIA_BASE='';</script>
+<script>
+/* AI Literacy Score: data. Question bank, levels, courses. */
+const BASE = (typeof window!=="undefined" && window.AIA_BASE!=null) ? window.AIA_BASE : "https://ai-university.co.in/";
+
+const DIMS = [
+ {id:"U", name:"Understand", full:"How AI works", bloom:"Understand", col:"var(--s1)",
+  desc:"What a model is doing when it answers, why it can be confidently wrong, and what it cannot know.",
+  icon:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'},
+ {id:"P", name:"Use", full:"Prompting and getting results", bloom:"Apply", col:"var(--s2)",
+  desc:"Asking clearly, giving context and examples, and steering a first draft into something you can use.",
+  icon:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/>'},
+ {id:"J", name:"Judge", full:"Checking what AI gives you", bloom:"Evaluate", col:"var(--s3)",
+  desc:"Spotting made-up facts, bias and gaps, and checking what matters against a real source.",
+  icon:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11l2 2 4-4"/>'},
+ {id:"S", name:"Safeguard", full:"Safe and responsible use", bloom:"Evaluate", col:"var(--s7)",
+  desc:"Keeping personal and company data safe, knowing the rules, and knowing which uses need a human check.",
+  icon:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'},
+ {id:"H", name:"Human", full:"Human judgement and impact", bloom:"Evaluate", col:"var(--s4)",
+  desc:"Keeping decisions that need care and accountability in your hands, and seeing AI's effect on learning, work, society and the planet.",
+  icon:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/>'},
+ {id:"B", name:"Build", full:"Workflows and agents", bloom:"Create", col:"var(--s5)",
+  desc:"Turning repeat work into templates, assistants and agents that other people can rely on.",
+  icon:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'}
+];
+
+const LEVELS = [
+ {id:"E0", name:"Aware", min:0, max:34, col:"var(--q4)", ink:"var(--q1)",
+  line:"You know AI exists and have tried it, or are about to.",
+  can:["Recognise AI in tools you already use","Try a chatbot for a simple question","Know that AI answers can be wrong"],
+  next:"Learn what AI is doing, write a clear request, and keep data safe."},
+ {id:"E1", name:"User", min:35, max:59, col:"var(--q3)", ink:"var(--q1)",
+  line:"You use AI for one-off tasks and get useful first drafts.",
+  can:["Write a request with role, task and format","Ask for a second, better version","Avoid pasting personal data into public tools"],
+  next:"Make AI a weekly habit with templates, checks and your company's rules."},
+ {id:"E2", name:"Practitioner", min:60, max:79, col:"var(--q2)", ink:"#fff",
+  line:"AI is part of how you work every week, and you check what it gives you.",
+  can:["Reuse prompt templates for recurring work","Verify facts and spot bias before you share","Apply your organisation's AI policy to real cases"],
+  next:"Build assistants and workflows that other people use, and measure them."},
+ {id:"E3", name:"Builder", min:80, max:100, col:"var(--q1)", ink:"#fff",
+  line:"You design, test and govern AI workflows that other people rely on.",
+  can:["Pick use cases with value, data and pilot gates","Build grounded assistants and agents with limits","Measure accuracy, risk and return"],
+  next:"Lead and scale: run programmes, coach others and own the business case."}
+];
+/* Gate rules: a level also needs these dimension scores. */
+const GATES = {2:{J:50,S:50}, 3:{B:67,J:67,S:67,H:67}};
+
+/* Question bank: 8 per dimension (6 scenarios, 2 about how you work today).
+   Quick check draws 2 scenarios + 1 practice per dimension (18 questions);
+   the full assessment draws 4 scenarios + 2 practice (36 questions).
+   Points per option: 0, 1, 2 or 4. Option order is shuffled per attempt. */
+const PW = "This one is about how you work today. There is no trick answer.";
+const QS = [
+ /* ---- Understand ---- */
+ {id:"U1",d:"U",k:"s",q:"A chatbot answers your question with a confident statistic. What is it actually doing when it writes that sentence?",
+  o:[["Looking the number up in a database of checked facts",0],["Predicting likely next words from patterns in its training text, which can produce a number that sounds right but isn't",4],["Searching the internet each time, so the number is always current",1],["Copying a sentence it memorised word for word",1]],
+  why:"Language models generate text by predicting what usually comes next. That is why a figure can look precise and still be invented. Some tools add a web search, but the writing step is still prediction."},
+ {id:"U2",d:"U",k:"s",q:"Your team's AI tool knows nothing about a policy announced last month. What is the most likely reason?",
+  o:[["The tool is broken",0],["The policy is too long for AI to understand",1],["Its training data stops at a cutoff date, and nobody has given it the new document",4],["The AI decided to ignore it",0]],
+  why:"Models only know what was in their training data or what you give them in the conversation. New documents must be supplied, for example by uploading them or connecting a knowledge source."},
+ {id:"U3",d:"U",k:"s",q:"You ask the same question twice and get two differently worded answers. Why?",
+  o:[["The model picks from several likely next words each time, so wording can vary between runs",4],["It learned from your first message and changed its mind",1],["Someone at the company edits each answer",0],["It is a bug that should be reported",0]],
+  why:"Most chat tools add a little randomness when choosing words. That helps with creative work, and it is why important answers should be checked rather than trusted because they repeat."},
+ {id:"U4",d:"U",k:"s",q:"A tool's description says it has a large \u201ccontext window\u201d. What does that mean?",
+  o:[["The screen where you type is bigger",0],["How much text the model can take into account at once, including your files and the chat so far",4],["The hours of the day the model is available",0],["The list of websites it is allowed to read",1]],
+  why:"The context window is the model's working memory for one conversation. Anything outside it, such as an early part of a very long chat, can be forgotten."},
+ {id:"U5",d:"U",k:"s",q:"What does \u201ctraining\u201d an AI model mostly involve?",
+  o:[["Writing a rule for every possible question",1],["Adjusting its internal settings over a large set of examples until it predicts them well",4],["A human tutor teaching it in a classroom",0],["Installing it on a faster computer",0]],
+  why:"Training tunes millions or billions of numbers so the model's predictions match the examples. It learns patterns from data, including the data's gaps and biases, not rules written by hand."},
+ {id:"U6",d:"U",k:"s",q:"A tool says its answers are \u201cgrounded in your company documents\u201d. What does that usually mean?",
+  o:[["It has memorised every document perfectly",1],["It can never be wrong about company facts",0],["It looks up relevant passages in those documents and uses them in its answer, which lowers but does not remove the chance of errors",4],["It publishes your documents on the internet",0]],
+  why:"Grounding (often called retrieval) feeds matching passages into the prompt. It cuts made-up answers a lot, but the tool can still pick the wrong passage or misread it."},
+ {id:"U7",d:"U",k:"p",q:"Which is closest to how you think about the AI tools you use?",
+  o:[["I'm not sure how they work, so I mostly avoid them",0],["I know they are clever software, but not much more",1],["I know they predict text from patterns and can be wrong",2],["I can explain training data, context and why answers vary, and I choose tools with that in mind",4]],why:PW},
+ {id:"U8",d:"U",k:"p",q:"When a new AI tool appears at work, what do you usually do?",
+  o:[["Wait for someone else to try it",0],["Try it once to see what it does",1],["Try it on a real task and compare it with what I use now",2],["Test it on a few tasks, find out what it can't do, and share what I learned",4]],why:PW},
+ /* ---- Use ---- */
+ {id:"P1",d:"P",k:"s",q:"You need a summary of a 20-page report for your manager. Which request is most likely to give a useful first draft?",
+  o:[["\u201cSummarise this.\u201d",1],["\u201cYou are the best AI in the world. Summarise perfectly.\u201d",1],["\u201cSummarise this in 5 bullets for a busy finance director. Focus on cost risks, keep it under 120 words, and flag anything you are unsure about.\u201d",4],["\u201cMake it shorter and better.\u201d",0]],
+  why:"Good requests name the audience, the task, the focus, the format and the length, and invite the model to say what it is unsure of. Flattery adds nothing."},
+ {id:"P2",d:"P",k:"s",q:"The first answer is close but too generic. What do you do next?",
+  o:[["Tell it what is missing: give an example of the tone you want and the points it must cover",4],["Ask it to \u201ctry harder\u201d",1],["Send exactly the same request again",0],["Give up, because AI can't do this task",0]],
+  why:"Specific feedback and an example steer the next draft far better than a vague nudge or a fresh start."},
+ {id:"P3",d:"P",k:"s",q:"You want AI to write in your organisation's house style. What helps most?",
+  o:[["Write \u201cmake it professional\u201d",1],["Paste two short examples of the style and say what makes them right",4],["Use capital letters for emphasis",0],["Ask for ten versions and hope one fits",1]],
+  why:"Examples show the model what you mean far better than adjectives do. Saying what makes them right tells it which features to copy."},
+ {id:"P4",d:"P",k:"s",q:"You need a table comparing three suppliers from three long PDFs. What is the best approach?",
+  o:[["Ask for one big summary of all three",1],["Ask it which supplier is best",1],["Give it the columns you want, ask it to fill them from each PDF and write \u201cnot stated\u201d where a value is missing",4],["Paste only the first page of each PDF",0]],
+  why:"A fixed structure makes the output easy to check, and asking for \u201cnot stated\u201d stops the model from filling gaps with guesses."},
+ {id:"P5",d:"P",k:"s",q:"A long chat has drifted and the answers are getting worse. What is a good move?",
+  o:[["Keep correcting it in the same chat for another hour",1],["Switch to another device",0],["Start a fresh chat with a short summary of what you need and the key facts",4],["Type the request in capitals",0]],
+  why:"Long chats fill the context window with old detours. A clean start with a tight brief usually beats more corrections."},
+ {id:"P6",d:"P",k:"s",q:"You ask AI to help plan a complex project. Which way of working gets the best result?",
+  o:[["Ask it first to list the steps and the questions it needs answered, then work through them one by one",4],["Ask for the whole plan in one go",1],["Give it only the deadline",0],["Ask it to be as creative as possible",0]],
+  why:"Breaking a big task into steps, and letting the model ask for missing facts, gives you control and better plans than one giant request."},
+ {id:"P7",d:"P",k:"p",q:"How do you use AI in your work today?",
+  o:[["I don't use it yet",0],["Now and then, for one-off questions",1],["Weekly, for drafting, summarising or research, and I refine the answers",2],["Daily, with saved prompts or templates I reuse for recurring tasks",4]],why:PW},
+ {id:"P8",d:"P",k:"p",q:"What happens to a prompt that worked well for you?",
+  o:[["Nothing, I write a new one each time",0],["Sometimes I go back to an old chat to copy it",1],["I keep a few good prompts in a note",2],["I keep a tested set of prompts and improve them when results change",4]],why:PW},
+ /* ---- Judge ---- */
+ {id:"J1",d:"J",k:"s",q:"AI drafts a client email that quotes a regulation number and a deadline. Before you send it, you should\u2026",
+  o:[["Send it, because AI is good at legal wording",0],["Ask the AI \u201cAre you sure?\u201d and send it if it says yes",1],["Check the regulation and the date against the official source",4],["Remove the signature so it doesn't look like it came from you",0]],
+  why:"A model asked \u201care you sure?\u201d will often just agree with itself. Names, numbers, dates and citations need checking against the real source before anyone acts on them."},
+ {id:"J2",d:"J",k:"s",q:"An AI tool that ranks job applicants scores women lower than men with the same experience. What is the most likely cause?",
+  o:[["A random glitch that will fix itself",0],["The model learned patterns from past hiring data that carried bias",4],["The tool is measuring real differences in skill",0],["The computer is being deliberately unfair",1]],
+  why:"Models learn from historical data, including its unfairness. Bias needs testing for, by comparing outcomes across groups, before a tool like this is used."},
+ {id:"J3",d:"J",k:"s",q:"An AI meeting summary says the client \u201cagreed to the price\u201d. You weren't in the meeting. What do you do?",
+  o:[["Forward it to the finance team",0],["Check the notes or ask someone who was there before you rely on it",4],["Ask the AI to rewrite it more confidently",0],["Add \u201cprobably\u201d to the sentence",1]],
+  why:"Summaries can turn \u201cwe'll consider it\u201d into \u201cagreed\u201d. Anything that commits money or a promise needs a person who was there, or the record, to confirm it."},
+ {id:"J4",d:"J",k:"s",q:"AI gives you three sources for a claim. What is the best check?",
+  o:[["Three sources is enough, so use it",0],["Check that the links look professional",1],["Open each source and confirm it exists and actually says that",4],["Ask the AI to rate its own sources",1]],
+  why:"Models can invent sources or cite real ones that say something different. Only opening them tells you."},
+ {id:"J5",d:"J",k:"s",q:"Two AI tools give different answers to the same factual question. What is the best next step?",
+  o:[["Go to a primary source to settle it, and note which tool was wrong",4],["Pick the one that sounds more confident",0],["Ask a third tool and go with the majority",1],["Use the average of the two",0]],
+  why:"Agreement between models is not evidence: they can share the same mistake. A primary source settles it."},
+ {id:"J6",d:"J",k:"s",q:"An AI tool for screening loan applications is 95% accurate overall. What should you still ask?",
+  o:[["Nothing, 95% is excellent",0],["How fast it is",1],["Whether it has a good dashboard",0],["How accurate it is for different groups of applicants, and what happens to the cases it gets wrong",4]],
+  why:"An overall figure can hide much worse accuracy for one group, and the 5% of errors may fall on real people's lives. Both need checking."},
+ {id:"J7",d:"J",k:"p",q:"When AI gives you a fact or a figure you plan to use, what do you usually do?",
+  o:[["Use it as it is",0],["Use it if it sounds right",1],["Check the important ones against a source",2],["Check every fact that matters, ask for sources and note what I verified",4]],why:PW},
+ {id:"J8",d:"J",k:"p",q:"How much do you change AI-written work before you use it?",
+  o:[["Nothing",0],["I fix typos",1],["I rewrite parts so it says what I mean",2],["I check facts, tone and fit, and treat the final version as mine",4]],why:PW},
+ /* ---- Safeguard ---- */
+ {id:"S1",d:"S",k:"s",q:"You want help analysing a spreadsheet of customer names, phone numbers and complaints. What is the safest first step?",
+  o:[["Paste it into any free chatbot",0],["Paste it, then delete the chat afterwards",1],["Email it to a friend who knows AI",0],["Remove or mask the personal details, and use only the AI tool your organisation approves for this kind of data",4]],
+  why:"Deleting a chat does not undo sending the data. Mask what you can, and use the tool your organisation has approved for that class of data."},
+ {id:"S2",d:"S",k:"s",q:"Which of these uses of AI should get the most review before it goes live?",
+  o:[["Fixing grammar in an internal memo",0],["Suggesting subject lines for a newsletter",1],["Brainstorming names for a team event",0],["Helping decide who gets a loan, a job or medical priority",4]],
+  why:"Decisions that affect people's money, work, health or rights are high risk under the EU AI Act and similar rules, so they need human oversight, testing and records."},
+ {id:"S3",d:"S",k:"s",q:"A colleague asks you to paste an unreleased product plan into a public chatbot to polish the wording. What do you do?",
+  o:[["Paste it, it's only the wording",0],["Paste half of it",1],["Use an approved tool, or take out the confidential details first",4],["Paste it but don't mention it to anyone",0]],
+  why:"Confidential plans are company information. Public tools may keep or learn from what you paste, so use an approved tool or strip the sensitive parts."},
+ {id:"S4",d:"S",k:"s",q:"You used AI heavily to draft a report for a client. What is the right thing to do?",
+  o:[["Follow your organisation's and the client's rules on telling people AI helped, and check the content yourself",4],["Hide it, clients don't need to know",0],["List the AI tool as a co-author",1],["Send it without reading it",0]],
+  why:"Many contracts and policies now set rules on disclosing AI use. Either way, you are accountable for what you send."},
+ {id:"S5",d:"S",k:"s",q:"An AI image tool produces something very like a famous brand's logo. Can you use it in a campaign?",
+  o:[["Yes, AI made it, so it's free to use",0],["Yes, if you change the colour",1],["Not without checking: it may still infringe a trademark or copyright",4],["Yes, if nobody notices",0]],
+  why:"Who made an image does not change trademark or copyright law. A close copy of a protected mark is a legal risk."},
+ {id:"S6",d:"S",k:"s",q:"If your organisation operates in the EU, what does the EU AI Act ask it to do for staff who use AI?",
+  o:[["Nothing, the Act only applies to AI companies",0],["Take steps so staff have enough AI literacy for the AI systems they use",4],["Ban all chatbots",0],["Give every employee a coding course",1]],
+  why:"Article 4 of the EU AI Act asks providers and deployers of AI systems to ensure, as far as they can, a sufficient level of AI literacy among their staff."},
+ {id:"S7",d:"S",k:"p",q:"What do you know about your organisation's rules for using AI?",
+  o:[["I don't know whether we have any",0],["I know we have some, but I haven't read them",1],["I've read them and follow them for the data I use",2],["I follow them, and I raise risks or gaps with the right people",4]],why:PW},
+ {id:"S8",d:"S",k:"p",q:"If an AI tool at work gives a harmful or badly wrong answer, what do you do?",
+  o:[["Ignore it",0],["Stop using that tool",1],["Correct it and carry on",2],["Report it through the right channel with an example, so it can be fixed",4]],why:PW},
+ /* ---- Build ---- */
+ {id:"B1",d:"B",k:"s",q:"Your team answers the same 40 customer questions every week. What is the best way to start using AI on this?",
+  o:[["Replace the team with a fully automatic bot from day one",0],["Build a small assistant grounded in your approved answers, test it on real questions, and keep a person reviewing replies at first",4],["Ask everyone to type each question into a chatbot",1],["Wait until AI is perfect",0]],
+  why:"Start narrow, ground the assistant in answers you trust, test on real cases and keep a human in the loop until the error rate is known."},
+ {id:"B2",d:"B",k:"s",q:"An AI agent differs from a simple chatbot mainly because it\u2026",
+  o:[["Has a friendlier personality",0],["Is always more accurate",0],["Can plan steps and use tools such as search, apps and files to finish a task, which is why its permissions need limits",4],["Only works offline",0]],
+  why:"Agents act, not just answer. Because they can take steps in real systems, they need the least access that does the job and a person to approve risky actions."},
+ {id:"B3",d:"B",k:"s",q:"Before you automate a process with AI, what should you measure first?",
+  o:[["Which AI tool is most popular",0],["How long the task takes today, how often it happens and how often it goes wrong",4],["How many staff could be removed",0],["The price of the most expensive model",1]],
+  why:"Without a baseline you cannot show the AI helped. Time, volume and error rate today are the numbers you will compare against."},
+ {id:"B4",d:"B",k:"s",q:"Your AI assistant answers customer questions. How do you know it is good enough to launch?",
+  o:[["It answered your five favourite questions well",1],["The vendor says it is 99% accurate",0],["Staff say they like it",1],["Test it on a set of real past questions with known good answers, against an accuracy target you set before launch",4]],
+  why:"A test set of real cases and a target set in advance are the only fair way to judge. Favourite examples and vendor claims hide the failures."},
+ {id:"B5",d:"B",k:"s",q:"An AI agent can send emails for you. Which setup is safest to start with?",
+  o:[["It drafts each email and a person approves it before it goes",4],["It can send anything to anyone",0],["It sends only at weekends",0],["You give it your password so it can log in as you",0]],
+  why:"Start with approval on every outbound action. Loosen it only once the agent's error rate is known and low."},
+ {id:"B6",d:"B",k:"s",q:"Your team's AI workflow saved time in a pilot. What should happen before you roll it out widely?",
+  o:[["Roll it out to everyone tomorrow",0],["Turn off human review to save even more time",0],["Name an owner, write down how it works and its limits, and keep tracking errors",4],["Stop measuring, it clearly works",0]],
+  why:"Scaling needs an owner, documentation and monitoring, because errors that were rare in a pilot become frequent at volume."},
+ {id:"B7",d:"B",k:"p",q:"Have you built anything with AI?",
+  o:[["Not yet",0],["I've saved a few prompts that I reuse",1],["I've set up a custom assistant or an automation for myself",2],["I've built and measured an AI workflow or agent that other people use",4]],why:PW},
+ {id:"B8",d:"B",k:"p",q:"Have you connected AI to the other tools you use, such as email, documents or spreadsheets?",
+  o:[["No",0],["I copy and paste between them",1],["I use the AI features built into those tools",2],["I've set up connections or automations that pass work between AI and other tools",4]],why:PW},
+ /* ---- Human ---- */
+ {id:"H1",d:"H",k:"s",q:"AI recommends a decision that feels wrong to you, but you can't say why. What is the best response?",
+  o:[["Go with the AI, it has seen more data",0],["Ask it again until it agrees with you",1],["Pause, ask it to explain its reasoning, check the facts, and then decide yourself",4],["Let a colleague decide instead",0]],
+  why:"Your unease is a signal worth checking. Keep the decision yours: ask for the reasoning, check the facts, then choose."},
+ {id:"H2",d:"H",k:"s",q:"Which of these is it wise to keep in human hands, even if AI could help?",
+  o:[["Formatting a spreadsheet",0],["Delivering difficult personal feedback to someone you manage",4],["Translating a restaurant menu",0],["Summarising a public report",0]],
+  why:"AI can help you prepare, but conversations that depend on trust, care and accountability should come from you."},
+ {id:"H3",d:"H",k:"s",q:"A student uses AI to write every essay. What is the biggest risk to the student?",
+  o:[["The essays will be too long",0],["Teachers tend to dislike AI",1],["They may not build the thinking and writing skills the essays are meant to develop",4],["The AI will run out of ideas",0]],
+  why:"The point of many tasks is the learning they produce. Handing the whole task over can leave the skill undeveloped."},
+ {id:"H4",d:"H",k:"s",q:"Running large AI models uses a lot of energy. Which habit lowers your share?",
+  o:[["Use a smaller or simpler tool when it does the job, and don't generate things you won't use",4],["Use the largest model for every small task",0],["Run every request three times to be sure",0],["Only use AI at night",1]],
+  why:"Bigger models and repeated generations use more computing power. Matching the tool to the task is the simplest saving."},
+ {id:"H5",d:"H",k:"s",q:"A realistic video shows a politician saying something shocking a week before an election. What do you do first?",
+  o:[["Share it quickly so people know",0],["Assume it's real, because it looks real",0],["Comment on it to start a discussion",1],["Check whether the original source or trusted news outlets confirm it, since it may be AI-generated",4]],
+  why:"Convincing fake video and audio are now easy to make. Check the source before you react or share."},
+ {id:"H6",d:"H",k:"s",q:"Your organisation brings in AI that changes part of your role. What is the most useful response?",
+  o:[["Ignore it and hope it goes away",0],["Refuse to use it",1],["Let it do everything it can",0],["Learn what it does well and badly, and put more of your effort into the judgement and relationship work it can't do",4]],
+  why:"People who understand the tool's limits, and shift towards the work that needs a human, tend to gain the most from it."},
+ {id:"H7",d:"H",k:"p",q:"How often do you decide not to use AI for a task?",
+  o:[["I've never thought about it",0],["I avoid AI for most things",1],["I skip it when doing the task myself is faster",2],["I choose on purpose, keeping work that needs my judgement, care or accountability",4]],why:PW},
+ {id:"H8",d:"H",k:"p",q:"Do you talk with others about how AI affects work, learning or society?",
+  o:[["Never",0],["Rarely",1],["Sometimes, when it comes up",2],["Regularly, and I help others think it through",4]],why:PW}
+];
+const MODES = {
+ quick:{name:"Quick check", n:18, s:2, p:1, mins:"about 6 minutes", note:"Good for finding your level. Each dimension rests on three questions, so treat those scores as a first look."},
+ full:{name:"Full assessment", n:36, s:4, p:2, mins:"about 15 minutes", note:"Six questions per dimension give a firmer score for each one and for the level gates."}
+};
+
+const L = f => BASE + f;
+const RES = {
+ module:{name:"AI Literacy Module", href:L("ai-literacy-module.html")},
+ training:{name:"AI Literacy Module \u00b7 AI Associate training", href:L("ai-literacy-module.html#training")},
+ certify:{name:"AI Literacy Module \u00b7 Certification exam", href:L("ai-literacy-module.html#certify")},
+ usecases:{name:"AI Literacy Module \u00b7 Use case selection", href:L("ai-literacy-module.html#usecases")},
+ risk:{name:"AI Literacy Module \u00b7 Risk model", href:L("ai-literacy-module.html#risk")},
+ roi:{name:"AI Literacy Module \u00b7 ROI calculator", href:L("ai-literacy-module.html#roi")},
+ dash:{name:"AI Literacy Module \u00b7 Tracking dashboard", href:L("ai-literacy-module.html#dashboard")},
+ prompts:{name:"PM Prompt Library", href:L("pm-prompt-library-v2.html")},
+ calibre:{name:"AI Psychology & the CALIBRE Assessment", href:L("ai-psychology-calibre.html")},
+ claude:{name:"Claude Associate in One Day", href:L("claude-associate-one-day.html")},
+ steer:{name:"S.T.E.E.R. Framework", href:L("steer-framework.html")},
+ aiready:{name:"The AI-Ready Organisation (certificate)", href:L("certificate-course-ai-ready-organisation.html")},
+ academia:{name:"AI Academia tracks (Early Career, Mid-Career, Executive)", href:L("index.html")},
+ maturity:{name:"AI Maturity Assessment", href:L("ai-maturity-assessment.html")}
+};
+
+const BLOOM = ["Remember","Understand","Apply","Analyse","Evaluate","Create"];
+
+/* Courses, laid out the way the course-designer skill asks: basic info, goals,
+   Bloom-level objectives, modules with lessons and activities, formative and
+   summative assessment with a rubric, and resources. */
+const COURSES = [
+ {id:"C1", from:0, to:1, title:"AI Foundations", sub:"From Aware to User", hours:6.5, weeks:"1 to 2 weeks",
+  audience:"Anyone at E0: new to AI or unsure where to begin. No technical background needed.",
+  goal:"Use an approved AI tool safely and get a useful first draft for an everyday task.",
+  bloom:[0,1,2],
+  obj:[["Explain","Understand","in plain words how a language model produces an answer, and why it can be wrong"],
+       ["List","Remember","three things AI does well and three it often gets wrong"],
+       ["Write","Apply","a clear request with role, task, audience and format"],
+       ["Identify","Understand","which data must never go into a public AI tool"],
+       ["Decide","Evaluate","when a task should stay with you rather than AI"]],
+  mods:[
+   {t:"What AI is, and isn't", d:"U", m:75, ls:["Patterns, not facts: how next-word prediction works","Training cutoffs and why AI misses recent news","Why the same question gets different answers"], lab:"Next-word game: guess the model's next word, then see why it guessed it", r:"training"},
+   {t:"Your first useful prompt", d:"P", m:90, ls:["Role, task, context and format","Asking for a better second version","When to start a fresh chat"], lab:"Rewrite three weak requests and compare the answers", r:"training"},
+   {t:"Don't trust, verify", d:"J", m:75, ls:["What a hallucination looks like","Checking a number, a name and a date","Asking for sources, and checking them"], lab:"Find the three errors hidden in an AI answer", r:"module"},
+   {t:"Safe by default", d:"S", m:90, ls:["Personal and company data: paste, mask or never","Approved tools and why they matter","When to ask before you use AI"], lab:"Sort ten items into paste, mask or never", r:"risk"},
+   {t:"You stay in charge", d:"H", m:60, ls:["When not to use AI","Your judgement first, AI second","Spotting AI-made images, audio and video"], lab:"Take the CALIBRE assessment and note one habit to keep", r:"calibre"}],
+  formative:"A three-question check at the end of each module, with instant feedback.",
+  summative:"Complete one real task from your job with AI. Hand in your request, the output, and a note of what you checked and changed.",
+  rubric:[["Clear request","Vague or one line","Names task, audience and format","Adds an example and constraints"],
+          ["Checking","Nothing checked","Key facts checked","Every claim that matters checked, with sources"],
+          ["Data safety","Personal data pasted","No personal data used","Data masked and approved tool used"]],
+  exit:"Retake the AI Literacy Score and reach 35 or more.",
+  res:["training","academia","module"]},
+ {id:"C2", from:1, to:2, title:"Everyday AI Practice", sub:"From User to Practitioner", hours:10.5, weeks:"3 to 4 weeks",
+  audience:"People at E1 who use AI now and then and want it to be a reliable weekly habit.",
+  goal:"Use AI every week to produce work you can stand behind, with checks and within your organisation's rules.",
+  bloom:[2,3,4],
+  obj:[["Build","Apply","prompt templates for three tasks you repeat every week"],
+       ["Break down","Analyse","a complex task into steps and chain the requests"],
+       ["Compare","Analyse","answers from two tools and choose one with reasons"],
+       ["Check","Evaluate","AI output for errors, bias and missing context with a checklist"],
+       ["Apply","Apply","your organisation's AI policy to a real case"],
+       ["Justify","Evaluate","which parts of your work stay human and why"]],
+  mods:[
+   {t:"How models think, one level deeper", d:"U", m:90, ls:["Context windows: what the model can see","Why answers vary, and when that helps","Grounding answers in your own documents"], lab:"Run one request three times and explain the differences", r:"claude"},
+   {t:"Prompt patterns that repeat", d:"P", m:150, ls:["Examples in the prompt (few-shot)","Step-by-step and structured output","Turning a good chat into a template"], lab:"Build a personal library of three templates", r:"prompts"},
+   {t:"Checking work like an editor", d:"J", m:120, ls:["A five-point verification checklist","Spotting bias and one-sided answers","Calibrating how much to trust AI"], lab:"Take the CALIBRE assessment and pick two trust habits", r:"calibre"},
+   {t:"Data, privacy and policy", d:"S", m:90, ls:["Data classes and approved tools","Telling people when AI helped","Copyright and ownership of outputs"], lab:"Decide eight policy cases: allowed, allowed with care, or not allowed", r:"risk"},
+   {t:"AI, people and the planet", d:"H", m:60, ls:["What AI changes in your role, and what it doesn't","Learning with AI without losing the skill","The energy cost of AI and lighter habits"], lab:"Map your week: keep, share or hand over each task", r:"calibre"},
+   {t:"From task to mini-workflow", d:"B", m:120, ls:["Chaining three requests into a routine","Saving time you can measure","Where a person must stay in the loop"], lab:"Document one workflow that saves an hour a week", r:"training"}],
+  formative:"Weekly practice log: one task, the template used, and what you checked.",
+  summative:"A portfolio of three templates and one documented workflow, with the time saved and the checks you run.",
+  rubric:[["Templates","Ad-hoc requests","Three working templates","Templates others have reused"],
+          ["Verification","Occasional checks","Checklist used on key outputs","Checks logged, errors tracked"],
+          ["Policy","Unaware of the rules","Follows the rules","Raises gaps and risks"],
+          ["Workflow","Not documented","Documented with time saved","Measured over two weeks"]],
+  exit:"Retake the test and reach 60 or more, with Judge and Safeguard at 50 or more.",
+  res:["claude","prompts","calibre","certify"]},
+ {id:"C3", from:2, to:3, title:"Applied AI Builder", sub:"From Practitioner to Builder", hours:17.5, weeks:"5 to 6 weeks",
+  audience:"Practitioners at E2 ready to build AI workflows, assistants and agents for their team.",
+  goal:"Design, build and measure an AI workflow or agent that other people can use safely.",
+  bloom:[3,4,5],
+  obj:[["Select","Evaluate","a use case with value, data readiness and a 30-day pilot gate"],
+       ["Design","Create","an assistant grounded in approved knowledge, with human review"],
+       ["Specify","Create","permissions and guardrails for an agent that uses tools"],
+       ["Test","Evaluate","against real cases, measuring accuracy and time saved"],
+       ["Classify","Evaluate","the risk tier and write the controls it needs"],
+       ["Design","Create","human oversight into the workflow for the people it affects"]],
+  mods:[
+   {t:"Picking the right use case", d:"B", m:150, ls:["Value against feasibility","Three gates: data ready, named owner, 30-day pilot","Writing a one-page pilot brief"], lab:"Score five ideas in the use case selection model", r:"usecases"},
+   {t:"Grounded assistants", d:"U", m:210, ls:["Knowledge sources and retrieval, in plain words","Instructions, tone and refusals","Handing over to a person"], lab:"Build an assistant on ten approved answers", r:"claude"},
+   {t:"Agents and tools", d:"B", m:210, ls:["Plan, act, check: how agents work","Least access and approval steps","Logging what the agent did"], lab:"Write an agent spec with its tools, limits and approval points", r:"claude"},
+   {t:"Testing and measuring", d:"J", m:180, ls:["Building a test set from real cases","Error logs and accuracy targets","Time saved and return on investment"], lab:"Run your test set, then model the return in the ROI calculator", r:"roi"},
+   {t:"Human oversight by design", d:"H", m:90, ls:["Where people must approve, and why","Designing for the people affected, not just users","Telling people when they deal with AI"], lab:"Add approval points and an impact note to your agent spec", r:"steer"},
+   {t:"Governance and risk", d:"S", m:210, ls:["EU AI Act tiers and NIST AI RMF in practice","Controls, records and human oversight","Validating governance before launch"], lab:"Risk-check your pilot, then run it through S.T.E.E.R.", r:"steer"}],
+  formative:"Peer review at the end of each module: brief, spec, test results, risk assessment.",
+  summative:"Capstone: ship a pilot to at least three users, with test results, a risk assessment and an ROI estimate.",
+  rubric:[["Use case","No clear owner or data","Passes all three gates","Ranked against alternatives"],
+          ["Design","Works on happy path","Grounded, with hand-over","Agent limits and approvals set"],
+          ["Evidence","Anecdotes","Test set with accuracy","Accuracy and ROI tracked over time"],
+          ["Risk","Not assessed","Tier and controls written","Validated with S.T.E.E.R."]],
+  exit:"Retake the test and reach 80 or more, with Build, Judge and Safeguard at 67 or more.",
+  res:["usecases","risk","roi","steer","claude"]},
+ {id:"C4", from:3, to:3, title:"Lead and Scale", sub:"Beyond Builder", hours:45, weeks:"8 to 10 weeks",
+  audience:"Builders at E3 who will lead AI adoption for a team or a business.",
+  goal:"Lead an AI programme: own the business case, raise the literacy of others and govern at scale.",
+  bloom:[4,5],
+  obj:[["Build","Create","an AI business case with build-or-buy and payback"],
+       ["Plan","Create","a literacy programme that moves colleagues up one level"],
+       ["Judge","Evaluate","AI governance at organisation scale"],
+       ["Coach","Create","two colleagues from their current level to the next"]],
+  mods:[
+   {t:"Strategy and the business case", d:"B", m:900, ls:["Matching AI to business needs","Build or buy","ROI and payback"], lab:"The AI-Ready Organisation simulators", r:"aiready"},
+   {t:"Run a literacy programme", d:"P", m:600, ls:["Baseline with this test","Training path and certification","Tracking enrolment and completion"], lab:"Set up the tracking dashboard for your team", r:"dash"},
+   {t:"Governance at scale", d:"S", m:600, ls:["Portfolio risk view","Policy, records and audits","Board-ready reporting"], lab:"Validate your governance with S.T.E.E.R.", r:"steer"},
+   {t:"Mentor two colleagues", d:"H", m:600, ls:["Use the score as before and after","Pair on one real task a week","Review with the rubric"], lab:"Move two people up one level in eight weeks", r:"module"}],
+  formative:"Monthly programme review: score movement, completions, incidents.",
+  summative:"The AI-Ready Organisation final assessment and certificate, plus two colleagues moved up a level.",
+  rubric:[["Business case","Benefits only","Costs, benefits and payback","Tested against build-or-buy"],
+          ["People","Self only","Two colleagues coached","Programme running with tracking"],
+          ["Governance","Informal","Policy and records","Validated and reported to leaders"]],
+  exit:"Keep your score at 80 or more and see your team's average score rise.",
+  res:["aiready","dash","steer","certify"]}
+];
+
+/* Framework map: mapped by us from each organisation's public descriptions. */
+const FRAMEWORKS = [
+ {name:"EU–OECD AI Literacy Framework", sub:"Four domains, published 2026; it feeds the PISA 2029 AI literacy assessment",
+  items:[["Engaging with AI",["U","J","H"],2],["Creating with AI",["P","B"],2],["Managing AI",["J","S","B"],2],["Designing AI",["U","B"],1]]},
+ {name:"UNESCO AI competency framework", sub:"Four aspects, at three levels: Understand, Apply, Create",
+  items:[["Human-centred mindset",["H"],2],["Ethics of AI",["S","H"],2],["AI techniques and applications",["U","P"],2],["AI system design",["B","U"],1]]},
+ {name:"Gartner, public material", sub:"Its public article on AI literacy and its AI maturity assessment page",
+  items:[["Using AI responsibly",["S","H"],2],["Understanding AI risks",["J","S"],2],["Linking AI to business outcomes",["B"],1],["Paths by role: executive, analyst, specialist, end user",[],0]]},
+ {name:"EU AI Act, Article 4", sub:"Staff who use AI need enough AI literacy for the systems they use",
+  items:[["AI literacy of staff",["U","J","S","H"],2]]}
+];
+const LEVELMAP = [
+ ["E0 Aware","Before UNESCO's first level","Not yet one of Gartner's groups"],
+ ["E1 User","UNESCO: Understand","Gartner: end users"],
+ ["E2 Practitioner","UNESCO: Apply","Gartner: end users and business analysts"],
+ ["E3 Builder","UNESCO: Create","Gartner: AI specialists; executives via Lead and Scale"]
+];
+const SRC = [
+ ["Gartner: Fix AI Literacy to Unlock ROI","https://www.gartner.com/en/articles/ai-literacy"],
+ ["Gartner: AI Maturity Assessment","https://www.gartner.com/en/chief-information-officer/research/ai-maturity-model-toolkit"],
+ ["EU–OECD AI Literacy Framework","https://digital-skills-jobs.europa.eu/en/latest/research/ailit-framework"],
+ ["UNESCO AI competency framework for students","https://raise.mit.edu/wp-content/uploads/2025/04/391105eng.pdf"]
+];
+
+/* AI Literacy Score: app */
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SVGNS="http://www.w3.org/2000/svg";
+const DIM=Object.fromEntries(DIMS.map(d=>[d.id,d]));
+const KEY="aiLiteracyScore.v2";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return mem}},set(v){mem=v;try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+let mem={};
+let S=Object.assign({att:null,result:null,history:[],course:null,seen:[]},store.get());
+if(S.att&&(!Array.isArray(S.att.items)||S.att.items.some(it=>!QS[it.i])))S.att=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* Draw an attempt: per dimension, prefer questions not seen in the last attempts. */
+function draw(mode){
+ const M=MODES[mode],seen=new Set(S.seen||[]),items=[];
+ DIMS.forEach(d=>{[["s",M.s],["p",M.p]].forEach(([k,n])=>{
+  const pool=QS.map((q,i)=>[q,i]).filter(([q])=>q.d===d.id&&q.k===k);
+  const fresh=shuffle(pool.filter(([q])=>!seen.has(q.id))),old=shuffle(pool.filter(([q])=>seen.has(q.id)));
+  fresh.concat(old).slice(0,n).forEach(([q,i])=>items.push({i,o:shuffle([0,1,2,3])}));
+ })});
+ /* interleave dimensions so the test doesn't run one dimension at a time */
+ const by={};items.forEach(it=>(by[QS[it.i].d]=by[QS[it.i].d]||[]).push(it));
+ const order=[];for(let r=0;order.length<items.length;r++)DIMS.forEach(d=>{const x=(by[d.id]||[])[r];if(x)order.push(x)});
+ return {mode,items:order,answers:Array(order.length).fill(null),idx:0};
+}
+const qAt=j=>{const it=S.att.items[j],q=QS[it.i];return {q,opts:it.o.map(k=>q.o[k])}};
+const save=()=>store.set(S);
+const icon=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)}
+
+/* ---------- scoring ---------- */
+function compute(att){
+ const raw={},max={};DIMS.forEach(d=>{raw[d.id]=0;max[d.id]=0});
+ att.items.forEach((it,j)=>{const q=QS[it.i],a=att.answers[j];max[q.d]+=4;if(a!=null)raw[q.d]+=q.o[it.o[a]][1]});
+ const pct={};DIMS.forEach(d=>pct[d.id]=Math.round(raw[d.id]/(max[d.id]||1)*100));
+ const overall=Math.round(DIMS.reduce((a,d)=>a+raw[d.id]/(max[d.id]||1)*100,0)/DIMS.length);
+ const band=LEVELS.filter(l=>overall>=l.min).length-1;
+ let lvl=band;const caps=[];
+ while(lvl>=2){const g=GATES[lvl];const fails=Object.keys(g).filter(k=>pct[k]<g[k]);if(!fails.length)break;caps.push({level:lvl,fails:fails.map(k=>[k,g[k]])});lvl--}
+ return {pct,overall,band,lvl,caps,at:Date.now(),mode:att.mode,n:att.items.length};
+}
+const tagOf=v=>v>=67?["Strong","tagS"]:v>=40?["Developing","tagD"]:["Gap","tagG"];
+const sortedDims=r=>DIMS.map(d=>d.id).sort((a,b)=>r.pct[a]-r.pct[b]);
+
+/* ---------- SVG helpers ---------- */
+function el(n,a,t){const e=document.createElementNS(SVGNS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+function polar(cx,cy,r,a){return[cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+function arcPath(cx,cy,r,a0,a1){const[x0,y0]=polar(cx,cy,r,a0),[x1,y1]=polar(cx,cy,r,a1);return`M${x0} ${y0}A${r} ${r} 0 ${Math.abs(a1-a0)>Math.PI?1:0} 1 ${x1} ${y1}`}
+
+/* Staircase: E0..E3 rising steps. Used in the hero and the journey. */
+function drawStair(svg,opt){
+ opt=opt||{};svg.innerHTML="";
+ const W=+svg.viewBox.baseVal.width,H=+svg.viewBox.baseVal.height;
+ const pad=opt.wide?28:14,n=4,gap=opt.wide?14:8;
+ const sw=(W-pad*2-gap*(n-1))/n,base=H-26,stepH=(H-90)/n;
+ const you=opt.result?opt.result.lvl:null;
+ for(let i=0;i<n;i++){
+  const L=LEVELS[i],x=pad+i*(sw+gap),h=stepH*(i+1)+18,y=base-h;
+  const g=el("g",{class:"stp"});
+  const dim=(you!=null&&i<you);
+  g.appendChild(el("rect",{x,y,width:sw,height:h,rx:16,fill:L.col,opacity:dim?.55:1}));
+  g.appendChild(el("rect",{x:x+1,y:y+1,width:sw-2,height:Math.min(28,h/3),rx:15,fill:"#fff",opacity:.18}));
+  const tx=x+sw/2;
+  g.appendChild(el("text",{x:tx,y:y+30,"text-anchor":"middle",fill:L.ink,style:"fill:"+L.ink+";font-weight:700;font-size:"+(opt.wide?22:20)+"px"},L.id));
+  g.appendChild(el("text",{x:tx,y:y+50,"text-anchor":"middle",style:"fill:"+L.ink+";font-size:13px;font-weight:600"},L.name));
+  if(opt.wide){g.appendChild(el("text",{x:tx,y:base+18,"text-anchor":"middle",class:"lab",style:"font-size:12px"},L.min+(i<3?"–"+L.max:"+")))}
+  svg.appendChild(g);
+  if(opt.wide&&i<3){
+   const ax=x+sw*.7,ay=y-8,bx=x+sw+gap+sw*.3,by=y-stepH-10;
+   const p=el("path",{d:`M${ax} ${ay}Q${(ax+bx)/2} ${by-26} ${bx} ${by}`,fill:"none",stroke:you!=null&&i===you?"var(--pri)":"var(--faint)","stroke-width":you!=null&&i===you?3:1.6,"stroke-dasharray":you!=null&&i===you?"0":"5 5","marker-end":"url(#ah"+svg.id+")"});
+   svg.appendChild(p);
+  }
+ }
+ const defs=el("defs",{});const m=el("marker",{id:"ah"+svg.id,viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"});
+ m.appendChild(el("path",{d:"M0 0L10 5L0 10z",fill:"context-stroke"}));defs.appendChild(m);svg.prepend(defs);
+ if(you!=null){
+  const x=pad+you*(sw+gap)+sw/2,y=base-(stepH*(you+1)+18)+(opt.wide?-26:-20);
+  const g=el("g",{});
+  g.appendChild(el("circle",{cx:x,cy:y,r:17,fill:"var(--pri)",stroke:"#fff","stroke-width":3}));
+  g.appendChild(el("text",{x,y:y+5,"text-anchor":"middle",style:"fill:#fff;font-weight:700;font-size:12px"},"You"));
+  svg.appendChild(g);
+ }else if(!opt.wide){
+  // hero: dotted climbing path
+  const pts=[];for(let i=0;i<n;i++){pts.push([pad+i*(sw+gap)+sw/2,base-(stepH*(i+1)+18)-16])}
+  svg.appendChild(el("path",{d:"M"+pts.map(p=>p.join(" ")).join("L"),fill:"none",stroke:"var(--pri)","stroke-width":2.5,"stroke-dasharray":"2 7","stroke-linecap":"round"}));
+  pts.forEach((p,i)=>svg.appendChild(el("circle",{cx:p[0],cy:p[1],r:i===3?7:5,fill:i===3?"var(--pri)":"var(--solid)",stroke:"var(--pri)","stroke-width":2.5})));
+ }
+}
+
+function drawBloom(){
+ const pos={U:1,P:2,J:4,S:4,H:4,B:5};
+ $("bloomSvg").innerHTML=BLOOM.map((b,i)=>`<div class="bcol"><div class="bchips">${DIMS.filter(d=>pos[d.id]===i).map(d=>`<span style="background:${d.col}">${d.name}</span>`).join("")}</div><div class="bbar" style="height:${24+i*16}px;opacity:${.25+i*.12}"></div><small>${b}</small></div>`).join("");
+}
+function drawGauge(r){
+ const svg=$("gauge");svg.innerHTML="";
+ const cx=160,cy=160,R=124;
+ const ang=v=>Math.PI*(1+v/100);
+ LEVELS.forEach((L,i)=>{const a0=ang(L.min)+(i?0.02:0),a1=ang(i<3?L.max+1:100)-(i<3?0.02:0);
+  svg.appendChild(el("path",{d:arcPath(cx,cy,R,a0,a1),stroke:L.col,"stroke-width":24,fill:"none","stroke-linecap":"butt",opacity:i===r.lvl?.95:.4}));
+  const mid=(a0+a1)/2,[lx,ly]=polar(cx,cy,R+28,mid);
+  svg.appendChild(el("text",{x:lx,y:ly+4,"text-anchor":"middle",class:"lab",style:"font-weight:"+(i===r.lvl?700:500)},L.id));
+ });
+ [0,35,60,80,100].forEach(v=>{const[x,y]=polar(cx,cy,R-24,ang(v));svg.appendChild(el("text",{x,y:y+4,"text-anchor":"middle",style:"font-size:11px"},v))});
+ const prog=el("path",{d:arcPath(cx,cy,R,ang(0),ang(0.01)),stroke:"var(--pri)","stroke-width":8,fill:"none","stroke-linecap":"round"});svg.appendChild(prog);
+ const knob=el("circle",{cx:cx-R,cy,r:15,fill:"var(--solid)",stroke:"var(--pri)","stroke-width":6});svg.appendChild(knob);
+ svg.appendChild(el("text",{x:cx,y:cy-18,"text-anchor":"middle",style:"fill:var(--ink);font-size:56px;font-weight:700;letter-spacing:-2px"},"0"));
+ svg.appendChild(el("text",{x:cx,y:cy+8,"text-anchor":"middle",style:"font-size:13px"},"out of 100 · "+LEVELS[r.lvl].id+" "+LEVELS[r.lvl].name));
+ svg.setAttribute("aria-label",`Score ${r.overall} out of 100, level ${LEVELS[r.lvl].id} ${LEVELS[r.lvl].name}`);
+ const num=svg.querySelectorAll("text");const big=num[num.length-2];
+ const t0=performance.now();(function tick(t){const k=Math.min(1,(t-t0)/1100),v=r.overall*(1-Math.pow(1-k,3));big.textContent=Math.round(v);
+  prog.setAttribute("d",arcPath(cx,cy,R,ang(0),ang(Math.max(.5,v))));const[x,y]=polar(cx,cy,R,ang(v));knob.setAttribute("cx",x);knob.setAttribute("cy",y);
+  if(k<1)requestAnimationFrame(tick)})(t0);
+}
+
+function drawRadar(r){
+ const svg=$("radar");svg.innerHTML="";
+ const cx=170,cy=150,R=105,n=DIMS.length;
+ const a=i=>-Math.PI/2+i*2*Math.PI/n;
+ [25,50,75,100].forEach(v=>{svg.appendChild(el("polygon",{points:DIMS.map((d,i)=>polar(cx,cy,R*v/100,a(i)).join(",")).join(" "),fill:"none",stroke:"var(--grid)"}))});
+ DIMS.forEach((d,i)=>{const[x,y]=polar(cx,cy,R,a(i));svg.appendChild(el("line",{x1:cx,y1:cy,x2:x,y2:y,stroke:"var(--grid)"}));
+  const[lx,ly]=polar(cx,cy,R+24,a(i));const anc=Math.abs(lx-cx)<8?"middle":lx>cx?"start":"end";
+  svg.appendChild(el("text",{x:lx,y:ly+4,"text-anchor":anc,class:"lab",style:"font-weight:600"},d.name));
+  svg.appendChild(el("text",{x:lx,y:ly+19,"text-anchor":anc,style:"font-size:12px"},r.pct[d.id]));
+ });
+ const tgtLvl=Math.min(3,r.lvl+1),tgt=LEVELS[tgtLvl].min;
+ const tv=DIMS.map(d=>{let v=tgt;const g=GATES[tgtLvl];if(g&&g[d.id])v=Math.max(v,g[d.id]);return v});
+ svg.appendChild(el("polygon",{points:DIMS.map((d,i)=>polar(cx,cy,R*tv[i]/100,a(i)).join(",")).join(" "),fill:"none",stroke:"var(--ink)","stroke-width":1.5,"stroke-dasharray":"4 3",opacity:.6}));
+ const poly=el("polygon",{points:DIMS.map((d,i)=>polar(cx,cy,0,a(i)).join(",")).join(" "),fill:"var(--pri-soft)",stroke:"var(--pri)","stroke-width":2.5,"stroke-linejoin":"round"});
+ svg.appendChild(poly);
+ const dots=DIMS.map((d,i)=>{const c=el("circle",{cx,cy,r:5,fill:d.col,stroke:"#fff","stroke-width":2});c.appendChild(el("title",{},d.name+": "+r.pct[d.id]));svg.appendChild(c);return c});
+ $("tgtLbl").textContent=r.lvl>=3?"Builder line (80)":"Needed for "+LEVELS[tgtLvl].id;
+ svg.setAttribute("aria-label","Radar chart of five dimension scores: "+DIMS.map(d=>d.name+" "+r.pct[d.id]).join(", "));
+ const t0=performance.now();(function tick(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);
+  poly.setAttribute("points",DIMS.map((d,i)=>polar(cx,cy,R*r.pct[d.id]/100*e,a(i)).join(",")).join(" "));
+  dots.forEach((c,i)=>{const[x,y]=polar(cx,cy,R*r.pct[DIMS[i].id]/100*e,a(i));c.setAttribute("cx",x);c.setAttribute("cy",y)});
+  if(k<1)requestAnimationFrame(tick)})(t0);
+}
+
+/* ---------- overview ---------- */
+function renderOverview(){
+ $("glance").innerHTML=`<div><b>18 or 36</b><span>quick or full</span></div><div><b>6</b><span>dimensions</span></div><div><b>E0–E3</b><span>four levels, four courses</span></div>`;
+ $("dimCards").innerHTML=DIMS.map((d,i)=>{const ex=QS.find(q=>q.d===d.id&&q.k==="s");const best=ex.o.find(o=>o[1]===4)[0];
+  return `<button class="glass dcard" type="button" aria-expanded="false" data-i="${i}"><span class="ic" style="background:${d.col}">${icon(d.icon)}</span><b>${d.name}</b><small>${d.full}</small><span class="tg">Bloom: ${d.bloom}</span><span class="more">${esc(d.desc)}<br><br><b style="font-size:13px">Strong answer looks like:</b> ${esc(best)}</span></button>`}).join("");
+ $("dimCards").onclick=e=>{const b=e.target.closest(".dcard");if(!b)return;b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")==="true"?"false":"true")};
+ renderLevelCards();
+ drawBloom();
+ renderFrameworks();
+ drawStair($("heroStair"),{});
+}
+function renderLevelCards(){
+ const me=S.result?S.result.lvl:-1;
+ $("lvlCards").innerHTML=LEVELS.map((L,i)=>`<div class="lcard${i===me?" me":""}"><span class="badge"><i style="background:${L.col};color:${L.ink}">${L.id}</i></span><h3>${L.name}</h3><p>${esc(L.line)}</p><ul>${L.can.map(c=>`<li>${esc(c)}</li>`).join("")}</ul><div class="rng" aria-hidden="true"><span style="left:${L.min}%;width:${(i<3?L.max+1:100)-L.min}%;background:${L.col}"></span></div><div class="rl"><span>Score ${L.min}${i<3?"–"+L.max:"+"}</span><span>${i<3?"Next: "+COURSES[i].title:"Then: "+COURSES[3].title}</span></div></div>`).join("");
+}
+
+/* ---------- test ---------- */
+function renderQ(){
+ const A=S.att;$("modePick").hidden=!!A;$("qcard").hidden=!A;$("qFoot").hidden=!A;if(!A){renderModes();return}
+ const i=A.idx,{q,opts}=qAt(i),d=DIM[q.d],N=A.items.length;
+ $("qDim").innerHTML=`<span style="width:10px;height:10px;border-radius:50%;background:${d.col};display:inline-block"></span>${d.name} · ${d.full}`;
+ $("qCount").textContent=`${MODES[A.mode].name} · ${i+1} of ${N}`;
+ $("qProg").style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;
+ $("qProg").innerHTML=A.items.map((it,j)=>`<span style="--c:${DIM[QS[it.i].d].col}" class="${A.answers[j]!=null?"done":""}${j===i?" cur":""}"></span>`).join("");
+ $("qKind").textContent=q.k==="s"?"Scenario":"How you work today";
+ $("qText").textContent=q.q;
+ $("qOpts").innerHTML=opts.map((o,j)=>`<button type="button" class="qopt" role="radio" aria-checked="${A.answers[i]===j}" data-j="${j}"><span class="k">${j+1}</span><span>${esc(o[0])}</span></button>`).join("");
+ $("qBack").disabled=i===0;
+ $("qNext").disabled=A.answers[i]==null;
+ $("qNext").textContent=i===N-1?"See my score":"Next";
+ const c=$("qcard");c.classList.remove("fadein");void c.offsetWidth;c.classList.add("fadein");
+}
+function renderModes(){
+ $("modePick").innerHTML=`<div class="vhead"><p class="eyebrow">Choose your test</p><h2>Quick check or full assessment</h2><p>Both use the same six dimensions and levels. Questions are drawn from a bank of ${QS.length}, so a retake brings new ones.</p></div><div class="modes">${Object.entries(MODES).map(([k,M])=>`<button type="button" class="glass mode${k==="full"?" rec":""}" data-mode="${k}"><span class="mn">${M.n}</span><b>${M.name}</b><small>${M.n} questions · ${M.mins}</small><span class="mdots" aria-hidden="true">${DIMS.map(d=>`<i style="--c:${d.col}" title="${d.name}">${"<u></u>".repeat(M.s+M.p)}</i>`).join("")}</span><span class="note">${M.note}</span>${k==="full"?`<span class="pill accent">Best for a reliable score</span>`:`<span class="pill">Best for a first look</span>`}</button>`).join("")}</div>`;
+}
+function startTest(mode){S.att=draw(mode);save();renderQ();scrollTo({top:0})}
+function pick(j){
+ const A=S.att;A.answers[A.idx]=j;save();
+ [...$("qOpts").children].forEach((b,k)=>b.setAttribute("aria-checked",k===j));
+ $("qNext").disabled=false;
+ clearTimeout(pick.t);
+ if(A.idx<A.items.length-1)pick.t=setTimeout(()=>{A.idx++;save();renderQ()},380);
+}
+function finish(){
+ const A=S.att;
+ if(A.answers.some(a=>a==null)){A.idx=A.answers.findIndex(a=>a==null);save();renderQ();toast("One question still needs an answer");return}
+ const r=compute(A);r.items=A.items;r.answers=A.answers;
+ S.seen=[...new Set((S.seen||[]).concat(A.items.map(it=>QS[it.i].id)))].slice(-40);S.att=null;
+ const prev=S.result;
+ S.result=r;S.history=(S.history||[]).concat([{at:r.at,overall:r.overall,lvl:r.lvl}]).slice(-8);
+ S.course=Math.min(r.lvl,3);
+ save();location.hash="#result";
+ if(prev)toast(`Score saved. Last time: ${prev.overall}`);
+}
+
+/* ---------- result ---------- */
+function renderResult(){
+ const r=S.result;
+ $("noResult").hidden=!!r;$("hasResult").hidden=!r;
+ if(!r)return;
+ const L=LEVELS[r.lvl],C=COURSES[Math.min(r.lvl,3)],low=sortedDims(r),hi=low[low.length-1];
+ $("rHead").innerHTML=`${r.overall} out of 100 · <span style="color:var(--pri)">${L.id} ${L.name}</span>`;
+ $("rLine").textContent=L.line;
+ let why=`<b>Why ${L.id}:</b> your overall score of ${r.overall} sits in the ${LEVELS[r.band].id} band (${LEVELS[r.band].min}${r.band<3?"–"+LEVELS[r.band].max:"+"}).`;
+ if(r.caps.length){why+=" "+r.caps.map(c=>`${LEVELS[c.level].id} also needs ${c.fails.map(([k,v])=>`${DIM[k].name} of ${v}+ (yours is ${r.pct[k]})`).join(" and ")}`).join("; ")+`, so you are placed at ${L.id} until ${new Set(r.caps.flatMap(c=>c.fails.map(f=>f[0]))).size>1?"those scores rise":"that score rises"}.`}
+ else if(r.lvl<3){const nx=LEVELS[r.lvl+1],g=Object.entries(GATES[r.lvl+1]||{}),un=g.filter(([k,v])=>r.pct[k]<v);why+=` You need ${nx.min-r.overall} more points for ${nx.id}.`;if(g.length)why+=un.length?` ${nx.id} also needs ${un.map(([k,v])=>`${DIM[k].name} of ${v}+ (yours is ${r.pct[k]})`).join(" and ")}.`:` Your ${g.map(([k])=>DIM[k].name).join(", ").replace(/, ([^,]*)$/," and $1")} scores already meet the ${nx.id} gates.`}
+ else why+=" You meet every gate for Builder.";
+ $("rWhy").innerHTML=why;
+ drawGauge(r);drawRadar(r);
+ const nextPts=r.lvl<3?Math.max(0,LEVELS[r.lvl+1].min-r.overall):0;
+ $("rKpis").innerHTML=`<div class="kpi"><b>${r.overall}</b><span>Overall score</span></div><div class="kpi"><b>${L.id}</b><span>${L.name}</span></div><div class="kpi"><b>${DIM[hi].name}</b><span>Strongest · ${r.pct[hi]}</span></div><div class="kpi"><b>${DIM[low[0]].name}</b><span>${r.pct[low[0]]<80?"Biggest gap":"Lowest"} · ${r.pct[low[0]]}</span></div><div class="kpi"><b>${hoursToE3(r.lvl)}h</b><span>${r.lvl<3?"Learning time to E3":"Lead and Scale course"}</span></div>`;
+ $("rBars").innerHTML=DIMS.map(d=>{const v=r.pct[d.id],[t,c]=tagOf(v);return `<div class="b"><span class="nm">${d.name}<small>${d.full}</small></span><div class="t" role="img" aria-label="${d.name} ${v} out of 100"><div class="f" style="background:${d.col}" data-w="${v}"></div>${[35,60,80].map(m=>`<span class="mk" style="left:${m}%"></span>`).join("")}</div><span class="v">${v}<small class="${c}">${t}</small></span></div>`}).join("");
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("#rBars .f").forEach(f=>f.style.width=f.dataset.w+"%")));
+ drawStair($("journey"),{wide:true,result:r});
+ $("journey").setAttribute("aria-label",`You are at ${L.id}. ${r.lvl<3?"Courses ahead: "+COURSES.slice(r.lvl,3).map(c=>c.title).join(", "):"You are at the top step."}`);
+ $("jNote").innerHTML=`<div class="jpath">${COURSES.map((c,i)=>`<div class="${i<r.lvl&&i<3?"past":i===Math.min(r.lvl,3)?"now":""}"><span class="lv"><i style="background:${LEVELS[c.from].col};color:${LEVELS[c.from].ink}">${LEVELS[c.from].id}</i>→<i style="background:${LEVELS[c.to].col};color:${LEVELS[c.to].ink}">${c.id==="C4"?"Lead":LEVELS[c.to].id}</i></span><b>${c.title}</b><small>${i<r.lvl&&i<3?"Already past this step":i===Math.min(r.lvl,3)?"Your next step · "+c.hours+"h":c.hours+"h"}</small></div>`).join("")}</div>`;
+ $("recHead").textContent=`${C.title}: ${C.sub}`;
+ $("recLine").textContent=r.lvl<3?`This course is built for ${L.id} ${L.name}s and ends at ${LEVELS[r.lvl+1].id} ${LEVELS[r.lvl+1].name}.`:`You've reached Builder. This course is about leading others and scaling AI across a team.`;
+ $("recCard").innerHTML=`<div class="rc"><div class="top"><span class="lv"><i style="background:${LEVELS[C.from].col};color:${LEVELS[C.from].ink}">${LEVELS[C.from].id}</i>→<i style="background:${LEVELS[C.to].col};color:${LEVELS[C.to].ink}">${C.id==="C4"?"Lead":LEVELS[C.to].id}</i></span></div><h3>${C.title}</h3><p class="mute">${esc(C.goal)}</p>${courseFacts(C)}${ribbon(C)}<ul class="obj">${C.obj.slice(0,3).map(o=>`<li><span class="vb">${o[0]}</span><span>${esc(o[2])}</span></li>`).join("")}</ul></div>`;
+ const focus=focusDims(r);
+ const fmods=C.mods.map((m,k)=>[m,k]).filter(([m])=>focus.includes(m.d)).slice(0,3);
+ const gaps=r.lvl>=1?DIMS.filter(d=>r.pct[d.id]<35).map(d=>d.id):[];
+ $("fastTrack").innerHTML=`<div class="ft"><h3>Your fast track</h3><p class="note">${focus.length?`Start with the modules for your weakest ${focus.length>1?"dimensions":"dimension"}: ${focus.map(k=>DIM[k].name).join(" and ")}.`:"You are strong in every dimension, so take the modules in order."}</p><ol>${(fmods.length?fmods:C.mods.slice(0,2).map((m,k)=>[m,k])).map(([m,k])=>`<li><b>Module ${k+1}: ${esc(m.t)}</b><span>${DIM[m.d].name} · ${fmtM(m.m)} · ${esc(m.lab)}</span></li>`).join("")}</ol>${gaps.length?`<div class="gap"><b>Fill a gap first</b><p class="note" style="margin:4px 0 0">${gaps.map(k=>{const m=COURSES[0].mods.find(x=>x.d===k)||COURSES[1].mods.find(x=>x.d===k);return `${DIM[k].name} is ${r.pct[k]}. Take “${m.t}” from ${COURSES.find(c=>c.mods.includes(m)).title} before you start.`}).join(" ")}</p></div>`:""}</div>`;
+ const h=S.history||[];
+ $("history").innerHTML=h.length>1?`<div class="hist"><span class="note">Your scores in this browser:</span>${h.map((x,k)=>`<span class="h">${new Date(x.at).toLocaleDateString(undefined,{day:"numeric",month:"short"})} · ${x.overall} ${LEVELS[x.lvl].id}${k===h.length-1&&k>0?` (${x.overall-h[k-1].overall>=0?"+":""}${x.overall-h[k-1].overall})`:""}</span>`).join("")}</div>`:"";
+ $("reviewList").innerHTML=(r.items||[]).map((it,i)=>{const q=QS[it.i];if(!q)return"";const a=r.answers[i],oa=a!=null?it.o[a]:null,pts=oa!=null?q.o[oa][1]:0;const best=q.o.reduce((m,o,k)=>o[1]>q.o[m][1]?k:m,0);
+  return `<div class="rv"><div class="row" style="justify-content:space-between"><span class="pill"><span style="width:9px;height:9px;border-radius:50%;background:${DIM[q.d].col};display:inline-block"></span>${DIM[q.d].name}</span><span class="pts">${pts} / 4</span></div><p><b>${i+1}. ${esc(q.q)}</b></p><p>Your answer: ${oa!=null?esc(q.o[oa][0]):"—"}</p>${q.k==="s"&&oa!==best?`<p class="go">Strongest answer: ${esc(q.o[best][0])}</p>`:""}<p class="note">${esc(q.why)}</p></div>`}).join("");
+ const M=MODES[r.mode]||MODES.quick;
+ $("modeNote").innerHTML=`<span class="pill${r.mode==="full"?" accent":""}">${M.name} · ${r.n} questions</span> <span class="note">${M.note}</span>${r.mode!=="full"?` <button type="button" class="sm" id="goFull">Take the full assessment</button>`:""}`;
+ const gf=$("goFull");if(gf)gf.onclick=()=>{location.hash="#test";startTest("full")};
+ renderLevelCards();
+}
+function focusDims(r){return sortedDims(r).filter(k=>r.pct[k]<80).slice(0,2)}
+const fmtM=m=>m>=120?(m/60)+"h":m+" min";
+function hoursToE3(l){return l>=3?COURSES[3].hours:COURSES.slice(l,3).reduce((a,c)=>a+c.hours,0)}
+function courseFacts(C){return `<div class="facts"><div><b>${C.hours}h</b><span>learning time</span></div><div><b>${C.mods.length}</b><span>modules + labs</span></div><div><b>${C.weeks.replace(" weeks","")}</b><span>weeks, part-time</span></div></div>`}
+function ribbon(C){const tot=C.mods.reduce((a,m)=>a+m.m,0);return `<div class="ribbon" role="img" aria-label="Time by dimension: ${C.mods.map(m=>DIM[m.d].name+" "+m.m+" minutes").join(", ")}">${C.mods.map(m=>`<span title="${esc(m.t)} · ${m.m} min" style="width:${m.m/tot*100}%;background:${DIM[m.d].col}"></span>`).join("")}</div><div class="legend" style="margin-top:4px">${[...new Set(C.mods.map(m=>m.d))].map(k=>`<span><i style="background:${DIM[k].col}"></i>${DIM[k].name}</span>`).join("")}</div>`}
+
+/* ---------- courses ---------- */
+function renderCourses(){
+ const rec=S.result?Math.min(S.result.lvl,3):null;
+ if(S.course==null)S.course=rec!=null?rec:0;
+ $("cPick").innerHTML=COURSES.map((C,i)=>`<button type="button" role="tab" aria-selected="${i===S.course}" data-i="${i}">${i===rec?`<span class="st">Recommended for you</span>`:`<span class="st" style="color:var(--faint)">${LEVELS[C.from].id} → ${C.id==="C4"?"Lead":LEVELS[C.to].id}</span>`}<b>${C.title}</b><small>${C.sub} · ${C.hours}h</small></button>`).join("");
+ const C=COURSES[S.course],focus=S.result&&S.course===rec?focusDims(S.result):[];
+ const bl=BLOOM.map((b,i)=>`<span style="flex:1;text-align:center;font-size:11px;padding:6px 2px;border-radius:8px;letter-spacing:0;${C.bloom.includes(i)?"background:var(--pri);color:#fff;font-weight:700":"background:var(--soft);color:var(--faint)"}">${b}</span>`).join("");
+ $("courseView").innerHTML=`
+ <div class="panel chead fadein">
+  <div><p class="eyebrow">${LEVELS[C.from].id} ${LEVELS[C.from].name} → ${C.id==="C4"?"leading others":LEVELS[C.to].id+" "+LEVELS[C.to].name}</p><h3>${C.title}</h3><p class="mute">${esc(C.goal)}</p>
+   <p class="note"><b>Who it's for:</b> ${esc(C.audience)}</p>
+   <div style="display:flex;gap:3px;margin-top:10px" role="img" aria-label="Bloom levels this course targets: ${C.bloom.map(i=>BLOOM[i]).join(", ")}">${bl}</div></div>
+  <div>${courseFacts(C)}<p class="note" style="margin:0">Where the time goes</p>${ribbon(C)}</div>
+ </div>
+ <div class="grid2 mt">
+  <div class="panel"><h3>By the end you will be able to</h3><ul class="obj">${C.obj.map(o=>`<li><span class="vb" title="Bloom: ${o[1]}">${o[0]}</span><span>${esc(o[2])} <span class="note">(${o[1]})</span></span></li>`).join("")}</ul></div>
+  <div class="panel"><h3>How you'll be assessed</h3><p><b>Along the way.</b> ${esc(C.formative)}</p><p><b>At the end.</b> ${esc(C.summative)}</p><p style="margin:0"><b>Done when.</b> ${esc(C.exit)}</p></div>
+ </div>
+ <div class="vhead mt2" style="margin-bottom:14px"><h3 style="font-size:24px">Modules</h3>${focus.length?`<p class="note">Highlighted modules match your weakest ${focus.length>1?"dimensions":"dimension"}: ${focus.map(k=>DIM[k].name).join(" and ")}.</p>`:""}</div>
+ <div class="tl">${C.mods.map((m,k)=>{const d=DIM[m.d],R=RES[m.r];return `<div class="mrow${focus.includes(m.d)?" focus":""}"><span class="dot" style="background:${d.col}">${k+1}</span><div class="mc"><div class="mh"><b>${esc(m.t)}</b><span class="row" style="gap:6px">${focus.includes(m.d)?`<span class="pill focus">Start here</span>`:""}<span class="pill">${d.name}</span><span class="pill">${fmtM(m.m)}</span></span></div><ul>${m.ls.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="lab"><b>Lab:</b> ${esc(m.lab)}</div>${R?`<a class="res" href="${R.href}" target="_blank" rel="noopener">Practise in ${esc(R.name)} ↗</a>`:""}</div></div>`}).join("")}</div>
+ <details class="mt"><summary>Capstone rubric</summary><div class="scroll"><table class="stack"><thead><tr><th>Criterion</th><th>Not yet</th><th>Meets</th><th>Exceeds</th></tr></thead><tbody>${C.rubric.map(r=>`<tr><td data-l="Criterion"><b>${esc(r[0])}</b></td><td data-l="Not yet">${esc(r[1])}</td><td data-l="Meets">${esc(r[2])}</td><td data-l="Exceeds">${esc(r[3])}</td></tr>`).join("")}</tbody></table></div></details>
+ <div class="panel mt"><h3>On AI Academia</h3><p class="note">Courses and tools already live that this course uses.</p><div class="rlist">${C.res.map(k=>RES[k]).map(R=>`<a href="${R.href}" target="_blank" rel="noopener">${esc(R.name)}<small>Open ↗</small></a>`).join("")}</div></div>
+ <div class="row mt"><a class="btn pri" href="#test" data-retake="1">${S.result?"Retake the test":"Take the test to see your level"}</a>${S.course<3?`<button type="button" id="nextC">Next course: ${COURSES[S.course+1].title}</button>`:""}</div>`;
+ const n=$("nextC");if(n)n.onclick=()=>{S.course++;save();renderCourses();scrollTo({top:$("v-courses").offsetTop-80,behavior:"smooth"})};
+}
+$("cPick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.course=+b.dataset.i;save();renderCourses()});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-retake]");if(a&&S.result){resetTest()}});
+
+function resetTest(){S.att=null;save()}
+
+/* ---------- routing ---------- */
+const VIEWS=["overview","test","result","courses"];
+function route(){
+ let v=(location.hash||"#overview").slice(1);if(!VIEWS.includes(v))v="overview";
+ VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
+ document.querySelectorAll("#navin a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
+ document.body.classList.toggle("inner",v!=="overview");
+ if(v==="test")renderQ();
+ if(v==="result")renderResult();
+ if(v==="courses")renderCourses();
+ if(v==="overview")renderLevelCards();
+ scrollTo({top:0});
+}
+addEventListener("hashchange",route);
+
+/* ---------- events ---------- */
+$("qOpts").addEventListener("click",e=>{const b=e.target.closest(".qopt");if(b)pick(+b.dataset.j)});
+$("qBack").onclick=()=>{clearTimeout(pick.t);if(S.att.idx>0){S.att.idx--;save();renderQ()}};
+$("qNext").onclick=()=>{clearTimeout(pick.t);if(S.att.idx<S.att.items.length-1){S.att.idx++;save();renderQ()}else finish()};
+$("modePick").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(b)startTest(b.dataset.mode)});
+$("qRestart").onclick=()=>{clearTimeout(pick.t);resetTest();renderQ()};
+document.addEventListener("keydown",e=>{if(!$("v-test").classList.contains("on")||!S.att||e.target.closest("input,textarea"))return;const n=+e.key;if(n>=1&&n<=4)pick(n-1);else if(e.key==="Enter"&&!$("qNext").disabled)$("qNext").click()});
+$("retake").onclick=()=>{resetTest();location.hash="#test"};
+function renderFrameworks(){
+ $("fwmap").innerHTML=FRAMEWORKS.map(F=>`<div class="fw panel"><h3>${esc(F.name)}</h3><p class="note">${esc(F.sub)}</p><div class="fwi">${F.items.map(([t,ds,c])=>`<div class="fwc c${c}"><b>${esc(t)}</b><span class="fwd">${ds.length?ds.map(k=>`<i style="background:${DIM[k].col}" title="${DIM[k].name}"></i>${DIM[k].name}`).join(" "):"Not in the test yet"}</span><small>${["Gap","Partly covered","Covered"][c]}</small></div>`).join("")}</div></div>`).join("")
+ +`<div class="fw panel"><h3>Levels side by side</h3><p class="note">Our mapping of E0 to E3 to UNESCO's three levels and the groups Gartner names.</p><div class="fwlv">${LEVELMAP.map((r,i)=>`<div><span class="badge"><i style="background:${LEVELS[i].col};color:${LEVELS[i].ink}">${LEVELS[i].id}</i></span><b>${esc(r[0].slice(3))}</b><small>${esc(r[1])}</small><small>${esc(r[2])}</small></div>`).join("")}</div></div>`;
+ $("fwsrc").innerHTML=`Mapped from each organisation's public descriptions, read in December 2026. Not endorsed by Gartner, UNESCO, the European Commission or the OECD. Sources: ${SRC.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}.`;
+}
+$("openCourse").onclick=()=>{S.course=Math.min(S.result.lvl,3);save();location.hash="#courses"};
+$("copySum").onclick=()=>{const r=S.result,L=LEVELS[r.lvl],C=COURSES[Math.min(r.lvl,3)];
+ const t=`My AI Literacy Score: ${r.overall}/100, ${L.id} ${L.name}.\n${DIMS.map(d=>`${d.name} ${r.pct[d.id]}`).join(" · ")}\nNext course: ${C.title} (${C.sub}, ${C.hours}h).`;
+ const show=()=>{const p=$("sumBox");p.hidden=false;p.querySelector("textarea").value=t;p.querySelector("textarea").select();toast("Select and copy the summary below")};
+ try{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Summary copied"),show)}catch(e){show()}};
+
+/* back to top */
+const tt=$("totop");addEventListener("scroll",()=>tt.classList.toggle("show",scrollY>500),{passive:true});tt.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+/* ---------- coach ---------- */
+const cb=$("cbtn"),cp=$("cpanel"),log=$("clog");
+function say(t,who,acts){const m=document.createElement("div");m.className="msg "+(who||"b");m.innerHTML=t;if(acts){const a=document.createElement("div");a.className="acts";acts.forEach(([l,f])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=f;a.appendChild(b)});m.appendChild(a)}log.appendChild(m);log.scrollTop=log.scrollHeight}
+function openChat(o){cp.classList.toggle("open",o);cb.setAttribute("aria-expanded",o);document.body.classList.toggle("chat-open",o);if(o&&!log.children.length)greet();if(o)setTimeout(()=>$("cq").focus({preventScroll:true}),50)}
+cb.onclick=()=>openChat(!cp.classList.contains("open"));$("cclose").onclick=()=>openChat(false);
+const go=h=>()=>{openChat(false);location.hash=h};
+function greet(){say(S.result?`Your score is <b>${S.result.overall}</b>, which puts you at <b>${LEVELS[S.result.lvl].id} ${LEVELS[S.result.lvl].name}</b>. Ask me what it means or what to do first.`:"Hi! I can explain the five dimensions, the E0 to E3 levels, how the score is worked out, and which course fits you.")}
+const CHIPS=["What does my level mean?","What should I do first?","How is the score worked out?","How does it map to Gartner and UNESCO?","Quick or full test?","How long to reach E3?","What are the six dimensions?","Why was I capped?"];
+$("cchips").innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join("");
+$("cchips").onclick=e=>{const b=e.target.closest("button");if(b)ask(b.textContent)};
+$("cform").onsubmit=e=>{e.preventDefault();const q=$("cq").value.trim();if(q){ask(q);$("cq").value=""}};
+function ask(q){say(esc(q),"u");const a=answer(q.toLowerCase());setTimeout(()=>say(a[0],"b",a[1]),220)}
+function answer(q){
+ const r=S.result,has=w=>w.some(x=>q.includes(x));
+ const need=["You haven't taken the test yet. The quick check is 18 questions, about six minutes. The full assessment is 36, about fifteen.",[["Take the test",go("#test")]]];
+ const lvlM=q.match(/\be([0-3])\b/);
+ if(lvlM&&!has(["long","reach","time"])){const L=LEVELS[+lvlM[1]];return[`<b>${L.id} ${L.name}</b> (score ${L.min}${+lvlM[1]<3?"–"+L.max:"+"}): ${esc(L.line)}<br>At this level you can: ${L.can.map(esc).join("; ")}.<br><b>Next:</b> ${esc(L.next)}`,[["See the course",()=>{S.course=Math.min(+lvlM[1],3);save();go("#courses")()}]]]}
+ if(has(["cap","gate","why was","why am i","why not"])){if(!r)return need;return r.caps.length?[`Your overall score reached ${LEVELS[r.band].id}, but ${r.caps.map(c=>LEVELS[c.level].id+" also needs "+c.fails.map(([k,v])=>DIM[k].name+" of "+v+"+ (you have "+r.pct[k]+")").join(" and ")).join("; ")}. The gates stop anyone reaching the higher levels on prompting skill alone.`,[["See my breakdown",go("#result")]]]:[`You weren't capped. Your level comes straight from your overall score of ${r.overall}.`]}
+ if(has(["level","mean","where am i","my score","result"])){if(!r)return need;const L=LEVELS[r.lvl];return[`You scored <b>${r.overall}</b>, so you're at <b>${L.id} ${L.name}</b>. ${esc(L.line)}<br>Strongest: ${DIM[sortedDims(r)[4]].name} (${r.pct[sortedDims(r)[4]]}). Biggest gap: ${DIM[sortedDims(r)[0]].name} (${r.pct[sortedDims(r)[0]]}).`,[["Open my result",go("#result")]]]}
+ if(has(["first","start","next","do now","recommend","which course","what course"])){if(!r)return need;const C=COURSES[Math.min(r.lvl,3)],f=focusDims(r);const m=C.mods.find(x=>f.includes(x.d))||C.mods[0];return[`Start <b>${C.title}</b> (${C.hours}h). Begin with module “${esc(m.t)}”, because it works on ${DIM[m.d].name}${f.length?", one of your weakest dimensions":""}. Its lab: ${esc(m.lab)}.`,[["Open my course plan",()=>{S.course=Math.min(r.lvl,3);save();go("#courses")()}]]]}
+ if(has(["long","hours","time","reach e3","how much"])){const l=r?r.lvl:0;return[l>=3?`You're already at E3. Lead and Scale is about ${COURSES[3].hours} hours.`:`From ${LEVELS[l].id} to E3 is about <b>${hoursToE3(l)} hours</b> of learning: ${COURSES.slice(l,3).map(c=>`${c.title} ${c.hours}h (${c.weeks})`).join(", ")}. Part-time, that's roughly ${l===0?"10 to 12":l===1?"8 to 10":"5 to 6"} weeks.`]}
+ if(has(["score","work","calculat","point","formula","how is"]))return[`Each answer earns 0, 1, 2 or 4 points. Each dimension's points are shown as 0 to 100, and your overall score is the average of the six. The quick check has 3 questions per dimension and the full assessment 6. Bands: E0 0–34, E1 35–59, E2 60–79, E3 80+. E2 also needs Judge and Safeguard of 50+, and E3 needs Build, Judge, Safeguard and Human of 67+.`];
+ if(has(["gartner","unesco","oecd","framework","eu ai act","article 4","pisa"]))return[`The six dimensions are mapped to the EU–OECD AI Literacy Framework (engaging, creating, managing and designing AI), UNESCO's AI competency framework (human-centred mindset, ethics, techniques and applications, system design), Gartner's public material on AI literacy, and Article 4 of the EU AI Act. The map is on the Overview tab. It was made from public descriptions and isn't endorsed by those organisations. One gap: Gartner's role-based paths aren't covered yet.`,[["See the framework map",()=>{openChat(false);location.hash="#overview";setTimeout(()=>{const f=$("fwmap");if(f)f.scrollIntoView({behavior:"smooth"})},80)}]]];
+ if(has(["quick","full","how many question","enough"]))return[`The quick check (18 questions) is good for finding your level. The full assessment (36) asks six questions per dimension, so each dimension score and the level gates are firmer.`,[["Take the full assessment",()=>{openChat(false);location.hash="#test";startTest("full")}]]];
+ if(has(["dimension","six","measure","understand","judge","safeguard","build","human"]))return[DIMS.map(d=>`<b>${d.name}</b> (${d.full}): ${esc(d.desc)}`).join("<br><br>")];
+ if(has(["retake","again","redo"]))return["You can retake as often as you like. Each score is kept in this browser so you can see your progress.",[["Retake now",()=>{resetTest();go("#test")()}]]];
+ if(has(["private","data","stored","save","send"]))return["Your answers and scores stay in this browser only. Nothing is sent anywhere."];
+ const C=COURSES.find(c=>q.includes(c.title.toLowerCase().split(" ")[0].toLowerCase())&&q.length>3);
+ if(C)return[`<b>${C.title}</b> (${C.sub}, ${C.hours}h): ${esc(C.goal)}`,[["Open it",()=>{S.course=COURSES.indexOf(C);save();go("#courses")()}]]];
+ return["I can help with your level, the five dimensions, how scoring works, the four courses and how long it takes to reach E3. Try one of the suggestions below."];
+}
+
+/* ---------- init ---------- */
+const H=window.claude&&window.claude.hot;
+if(H&&H.snapshot)H.snapshot(()=>S);
+function start(d){if(d&&(d.att||d.result)&&!store.get().result&&!store.get().att){S=Object.assign(S,d)}renderOverview();route()}
+if(H&&H.ready)H.ready(start);else start(H&&H.data);
+})();
+
+</script>
+</body>
+</html>
