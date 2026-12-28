@@ -1,6 +1,255 @@
 {
- "updated": "2026-12-21T13:00:20Z",
+ "updated": "2026-12-28T14:20:54Z",
  "weeks": [
+  {
+   "date": "2026-12-28",
+   "label": "Week of 21 Dec – 27 Dec 2026",
+   "title": "Weekly AI Research & Policy Brief — 21 Dec – 27 Dec 2026",
+   "file": "research-updates/2026-12-28.html",
+   "research_overview": null,
+   "policy_overview": null,
+   "editorial": false,
+   "research": [
+    {
+     "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+     "authors": "Yuanhang Xiao, Weijia Zhang, Qiyi Wang et al.",
+     "cat": "Agents",
+     "note": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.41291",
+     "date": "2026-12-24",
+     "score": 240,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+     "authors": "Yuxuan Zhang, Yiwen Xie, Haoxiang Cao et al.",
+     "cat": "Agents",
+     "note": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.39766",
+     "date": "2026-12-23",
+     "score": 236,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+     "authors": "Heng You, Jinyi Liu, Haoran Li et al.",
+     "cat": "Agents",
+     "note": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.37536",
+     "date": "2026-12-22",
+     "score": 221,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+     "authors": "Xinglang Zhang, Hang Li, Donglin Bai et al.",
+     "cat": "Agents",
+     "note": "Teams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in doing it. Yet most multi-agent systems hand the work to the whole team but leave the organizing to a single mind: a…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.34628",
+     "date": "2026-12-21",
+     "score": 204,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+     "authors": "Yuxuan Zhang, Haoxiang Cao, Weicheng Gu et al.",
+     "cat": "Agents",
+     "note": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.41450",
+     "date": "2026-12-24",
+     "score": 191,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+     "authors": "Yiyang Chen, Longfei Chen, Junjie Li et al.",
+     "cat": "Agents",
+     "note": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism. More fundamentally, with inflexible designs and outcome-only…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.18102",
+     "date": "2026-12-11",
+     "score": 142,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Demystifying Thinking With Images",
+     "authors": "Bingyang Wang, Xinyan Velocity Yu, Yunjie Tian et al.",
+     "cat": "Reasoning",
+     "note": "Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.12272",
+     "date": "2026-12-08",
+     "score": 128,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+     "authors": "Maria Ivanova, Vitaly Kadulin, Dmitrii Babaev",
+     "cat": "Evaluation",
+     "note": "Text-code embeddings underpin modern code intelligence systems, but progress in this area is held back by a systemic problem: code retrieval benchmarks routinely treat valid alternative implementations as negatives, making cross-model comparison unstable and depressing measured performance. In a six-benchmark audit of…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.33656",
+     "date": "2026-12-20",
+     "score": 114,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+     "authors": "DreamX Team, Yong Wang, Xiangxiang Chu et al.",
+     "cat": "Agents",
+     "note": "As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. Recent advances have enabled on-device models to handle a wide range of desktop tasks. However, complex, long-horizon tasks often require the complementary…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.36899",
+     "date": "2026-12-22",
+     "score": 101,
+     "source": "Hugging Face Daily Papers"
+    },
+    {
+     "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+     "authors": "Chang Nie, Xiaoyu Liu, Yuhao Ji et al.",
+     "cat": "Agents",
+     "note": "Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken…",
+     "why": null,
+     "link": "https://arxiv.org/abs/2612.35593",
+     "date": "2026-12-21",
+     "score": 92,
+     "source": "Hugging Face Daily Papers"
+    }
+   ],
+   "policy": [
+    {
+     "region": "European Union",
+     "title": "EU AI Act after the Digital Omnibus, the 2026 to 2028 dates for businesses",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUzlxRkkyVy03ZkNncnViT09pVGY3b1RaT0w4ekhhaG1OUm5KajdzRk1Hck94MDliUXNZakJxNkFqU19iUkZHVjVXMndESURCUmVCd2V4U1IyYjN2Y21hMjd1ZW5jNXJVLXVJTXBidWxGNjU0UFFEZ0Y2LVJTVXRKX1VNUVVnWXRqRmFVZVZ6U2tDMUd4Z2c?oc=5",
+     "source": "Pasquale Pillitteri",
+     "date": "2026-12-26"
+    },
+    {
+     "region": "European Union",
+     "title": "EU AI Act 2027 Deadlines: 2 Dec 2027 and 2 Aug 2028",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOaFd0bnEyQ2xqTUotX3B2R1JCLXN4M0xMc2FjLWJxaHJqVFNZWXNXRWpXcW1uaFJBYTBvZTFEbkNyYkJaeGJweWVINnB6VUhoZDRxUUplSVZxUDhLb3FmRmJSZ1A5aWR2MXd0MFJDQW1LOWNadDN2Y0d6NmlIdUFwWkJJQnYxZzdwaWpYYV9RRFMtUQ?oc=5",
+     "source": "explainx.ai",
+     "date": "2026-12-27"
+    },
+    {
+     "region": "United Kingdom",
+     "title": "PM chairs first Cabinet Committee on Artificial Intelligence at Downing Street: Monday 21 December",
+     "desc": "The Prime Minister chaired the first meeting of the Cabinet Committee on Artificial Intelligence yesterday.",
+     "why": null,
+     "link": "https://www.gov.uk/government/news/pm-chairs-first-cabinet-committee-on-artificial-intelligence-at-downing-street-monday-21-december",
+     "source": "GOV.UK",
+     "date": "2026-12-22"
+    },
+    {
+     "region": "United Kingdom",
+     "title": "Chinese banks to boost cybersecurity spending to counter AI-driven attacks",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOYVU1TmlzVVRfc1NaM0lCVVBiZVV6TXhfOXF6ZjdURklBQl9nWG8xSnVmbGYwek1pb09HRnZmdENrN1M2andfb3NILTZFaFB1cGg5Z3Bnd1dRelBzVEJMcEFBV1dFV0ZVbFVFV3BzX3dSdXNmbnhaRXFtb2VoeTlidVpiSkZuc09WR2Z2alVFNWRYMTFlem0tVlpITkQ1UnROc0l0dTZOZER3bENyRVR5TzJR?oc=5",
+     "source": "China Labour Bulletin",
+     "date": "2026-12-28"
+    },
+    {
+     "region": "United States",
+     "title": "California revises AI oversight rules as agencies prepare for emerging technologies",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSmo5WkxXbmxVVGVEeldnWGs3TTBHbGVST2thTDU1elhLVDVnNng2WkkwWGNrb2FndHpGVXpNZkRWSmlMdWxRQnRTbTI4Z2dPY3oyZGtfZEhyVkFoeVZtZHllOXBhNHV1bDd2WTNNNE1wSUdaOGtsdGsteG5hODVGS0haNWl1bFJvZ2IwVjJZbHZXTExGYkpwZkxPMDhtMnRIbFVrYzUyYlFkVTg?oc=5",
+     "source": "StateScoop",
+     "date": "2026-12-28"
+    },
+    {
+     "region": "United States",
+     "title": "Nine Months Of Progress – President Biden's Landmark AI Executive Order",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNN2IxVTFJbHBVZkFYWW5WMFU1Rm5rZGlBckEyYUNPREFMazRadFZ4dm5jMGZoY3JITzhGYVN2MVRxNFRtRXpPUFFLNHZ4ZnQ2M0FsQzFVdlJrUWY1RUdBRXRlaHJOQmFpZzk4bUVCTkJXZ1p4ZFhDRzB6clU3RG5IdWdPM09qcE5BVVNCal9DdHpDaHZYUjdQRzAxbmVoY3dEU2ZmM2tfQWhzcUFNeTR1MXotbzV2aE9pUE5odlBjYng2Qm1QdWtKaWpIMlRhVkxmUWhNV2ZJTG1RUQ?oc=5",
+     "source": "Legal 500",
+     "date": "2026-12-28"
+    },
+    {
+     "region": "China",
+     "title": "China submits draft AI bill to top legislature for first review, Xinhua reports",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPN3M0YlZWdWhPZEV4LVc5TUUxaC12THVZY3Y1c3lYS1dIaThpeXp4X2g0MHZ5S2JwZ0lrZ0t3dzI1NW81UEl1ZVBQSkxfOEE5WDc2MFFLUml1dVU4VlFXcm9ucmNWODRHQ0JqOHJWb0g1LTNVU0RvTm1iRUJpUHJlZDJqdUw1aVdhS3VySlJyVk9DR1l4bHRFWXRfY1BoWEZpOXVwSFcwbWVvRUptQ3JoVzRpeHl1bElBOUE?oc=5",
+     "source": "Reuters",
+     "date": "2026-12-28"
+    },
+    {
+     "region": "China",
+     "title": "China’s Legislature Reviews Draft AI Law",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcERPMEQ4YmR6aFY4WXpIWlFXWDBIQmZ4U2tMVkZhV0htWlUwYUJPS3JiQmNnN3VKNzZyZU84bEN1LUV4bWJib3kzdk5aZkNTWHpLS0hHSlhPbHBjZ25SUlVSWTBZNmVzUnZRWUpQTWlRVTNGcHAzQVBsWDRUUWZQRGNxZjZsMjQ?oc=5",
+     "source": "The Information",
+     "date": "2026-12-28"
+    },
+    {
+     "region": "India",
+     "title": "MeitY Seeks Public Comments on AI Regulation and Need for AI-Specific Law in India",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE81cVFlWHZJeTBlUVM1U0lZbFJkbTZnSXdwSFg5Z2t6UjVuSWl3VTJ6bVFRNXBncmFmaGFsM2dpSHZOdVVvN3ptYU0xUXBKb05yYkN3OXNXdmtVcXNjaWR0NGp2OXpUaEhYbjlHZjZqeU55RHBKM0RSdWoxT00?oc=5",
+     "source": "The Bar Bulletin",
+     "date": "2026-12-28"
+    },
+    {
+     "region": "India",
+     "title": "India asks whether it needs a dedicated law to regulate artificial intelligence",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBqOWExQjdjYzBNdHoyQ1pBWnZ5SUg0R1NCUENmbXAzbXp5VXRKY3JCMVFud0ZNb3oxMEVmSkFfbjhqM1FTblJMbjdKNGppUkpYV2Y2WDJhNGpLcHB1RWdTWmduVkhkU1dFN3YyRFN3Z3RSX3lWMGpn?oc=5",
+     "source": "PRESS Insider",
+     "date": "2026-12-28"
+    },
+    {
+     "region": "Africa",
+     "title": "Arbitration Law Reform: When Artificial Intelligence Fabricates Justice -By Fransiscus Nanga Roka",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQbnRwWERPNFBhcEF4QWgxc1gtRllKd2xwMzBsc1g5bE9keldSandDVVFzV1VjWUlRM2RFOXItNzZWbXI4Q1lmOExMYXVYZjRjTnFuYmFHYlNKSjNmc0pNMFNweGhSbDFUdlE0QmNCRnZrZUM3ZnY5ZmFJc0d2aXlQQnVyMnUwSkhUajhqdFl2clBLYkFwamd5eUlaQjBDOUlNLUh0Y1RZQWRRNWYzM2QwWlV5NHVNeVY2dXNidDU2UTFDTHFnNGc?oc=5",
+     "source": "Opinion Nigeria",
+     "date": "2026-12-27"
+    },
+    {
+     "region": "Africa",
+     "title": "Must Hospitals Collapse Before Congress Regulates Artificial Intelligence? -By Fransiscus Nanga Roka",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSHoxUVRwSmk0c2ZxOElQNmtCeGowdm4yRXJnQlI3b1JyekVFbDJGNVBQWWtKNE5fb3l6ck5oVnhwVVUyY2dkaTk1aU00cGFFTVduQmpEM1BPMUNNQkx4UU96c2taQVEzUlRuYVhQcnM5T1BQV0l6a0xsanlBblV4U3RKWHVvbE9feVpFcVdWOE9vRnV4azF0LUoydE1ienpvZlQ0QjVZU1lQbloyck82WDA5NkpRcHFDMktxVHBqVzNBRlFTMnBVNXh3?oc=5",
+     "source": "Opinion Nigeria",
+     "date": "2026-12-28"
+    },
+    {
+     "region": "Multilateral",
+     "title": "Fiji develops three AI frameworks",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBGWVhNQ3pNQ25ZRVFQNXU2WXpESUo0eTBUNzV0QXFkM0U0QzlqWlVYY2ZvZzdrd2Y3UmhOVVRvV2xNbkxBWWRHTjE4RFY4d0thUGEyam0xSU5wZG1OUFRjWHZpbEVxU3lYTzJ2TDRzRDkzenhV?oc=5",
+     "source": "FBC News",
+     "date": "2026-12-27"
+    },
+    {
+     "region": "Multilateral",
+     "title": "OECD highlights Türkiye’s 5 AI initiatives in education, governance | Daily Sabah",
+     "desc": "",
+     "why": null,
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUXlGZUNZTFh6ckZEZ3ZaeHRNb2YzRjNBZjJkU0lRR3Rkcl9GeVhHRHliYjl6Q0NQbmFkamN6bF9yM3VNNmtKTE5qZ2h6WmJ4RmVDejdZdjJVX2NBYjE0aWFRTG9BWlBLdUF4dFE5dzNiXzBvakFwZVlvOWlLYWFtbTJqMG5jVVhDdGp2SWNxUnlYWklERGh0VWN6STVTQmlLbUNsWE10eVXSAa4BQVVfeXFMUHVCeUhMcjUwOFAxU2pIMVdZM1JZUUsxUjYxTzc2cmYxRkw5WTJPM2NWLVViZHZzckVHWmoyYUE2MllXYXFuaHpuQ0J3OS1LSDgybDRMOG5RMms4Z28xSmJIRC1fZHFmSEluNXZqSnpNc21Odk16dDBfWTJwNG9YZTgtTHBXc0IxTjB5X3lPMHFUSDBoTEo3cHFXWkhZWTZrUGtqQjVrUkhTemltb1dn?oc=5",
+     "source": "Daily Sabah",
+     "date": "2026-12-28"
+    }
+   ]
+  },
   {
    "date": "2026-12-21",
    "label": "Week of 14 Dec – 20 Dec 2026",
