@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude Associate in one day</title>
-<meta name="description" content="Pass the Claude Certified Associate – Foundations exam in one day from zero: hour-by-hour plan, six visual lessons, a rollout simulator, a timed mock test, an exam coach chat and a cheat sheet.">
-<meta name="claude:search" content="A one-day study guide for the Claude Certified Associate Foundations exam, written for complete beginners. It has an hour-by-hour plan, six visual lessons built around exam-style scenario questions, a ten-decision rollout simulator, a timed 35-question mock test, a chat coach that answers from the guide, a one-page cheat sheet and exam-day tips. It looks like a clean report with a large exam blueprint bar, a yellow pass-mark figure and interactive sorters. Also known as a cram guide, exam prep course, crash course or certification study plan.">
+<meta name="description" content="Pass the Claude Certified Associate – Foundations exam in one day from zero: hour-by-hour plan, six visual lessons, a rollout simulator, two timed mock tests (35 and 70 questions), an exam coach chat and a cheat sheet.">
+<meta name="claude:search" content="A one-day study guide for the Claude Certified Associate Foundations exam, written for complete beginners. It has an hour-by-hour plan, six visual lessons built around exam-style scenario questions, a ten-decision rollout simulator, a timed 35-question mock test, a link to a full 70-question, 120-minute mock exam, a chat coach that answers from the guide, a one-page cheat sheet and exam-day tips. It looks like a clean report with a large exam blueprint bar, a yellow pass-mark figure and interactive sorters. Also known as a cram guide, exam prep course, crash course or certification study plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -168,6 +168,13 @@ ol.tips,ul.tips{padding-left:20px}ol.tips li,ul.tips li{margin-bottom:8px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
 .src li{margin-bottom:6px;overflow-wrap:anywhere}
 footer{font-size:14px}
+/* 70-question mock link */
+.m70{--c1:#2f5d8a;--c2:#1f7a5c;--c3:#7a4fa0;--c4:#b0591d;--c5:#3d6b2f;--c6:#a33a4f}
+.m70bp{display:flex;height:40px;border-radius:6px;overflow:hidden;max-width:760px}
+.m70bp span{display:flex;align-items:center;padding-left:8px;color:#fff;font-weight:800;font-size:15px;border-right:2px solid var(--bg)}
+.m70list{margin:0 0 20px;padding-left:20px;max-width:72ch}
+.m70list li{margin:0 0 6px}
+#mock70 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 /* brand (AI Academia) */
 .brand{display:flex;align-items:center;gap:12px;margin:0 0 18px}
 .brand img{width:56px;height:56px;border-radius:50%;flex:none}
@@ -224,7 +231,7 @@ body.chat-open .totop{opacity:0;visibility:hidden}
       <div class="brand"><a href="index.html" aria-label="AI Academia home"><img src="img/ai-academia-logo.webp" alt="AI Academia crest" width="56" height="56"></a><div><b>AI Academia</b><a href="index.html#exclusive-courses">← All exclusive courses</a></div></div>
       <p class="tag">One-day coach · Claude Certified Associate – Foundations (exam code CCAO-F)</p>
       <h1>Pass the Claude Associate exam in one day, starting from zero</h1>
-      <p class="lead">Six skills, each taught through the kind of work story the exam asks about. Follow the plan top to bottom, take the mock test, read the cheat sheet, and you're ready.</p>
+      <p class="lead">Six skills, each taught through the kind of work story the exam asks about. Follow the plan top to bottom, take the mock tests, read the cheat sheet, and you're ready.</p>
     </div>
     <div class="facts">
       <div class="slab"><b>720</b>out of 1,000 to pass</div>
@@ -242,7 +249,7 @@ body.chat-open .totop{opacity:0;visibility:hidden}
 </header>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#plan">Plan</a><a href="#method">The one move</a><a href="#d2">Evaluate</a><a href="#d4">Workflow</a><a href="#d6">Responsible use</a><a href="#d1">Prompting</a><a href="#d3">Capabilities</a><a href="#d5">Configuration</a><a href="#sim">Simulator</a><a href="#mock">Mock test</a><a href="#cheat">Cheat sheet</a><a href="#day">Exam day</a><a href="#sources">Sources</a>
+  <a href="#plan">Plan</a><a href="#method">The one move</a><a href="#d2">Evaluate</a><a href="#d4">Workflow</a><a href="#d6">Responsible use</a><a href="#d1">Prompting</a><a href="#d3">Capabilities</a><a href="#d5">Configuration</a><a href="#sim">Simulator</a><a href="#mock">Mock test</a><a href="#mock70">70-question mock</a><a href="#cheat">Cheat sheet</a><a href="#day">Exam day</a><a href="#sources">Sources</a>
 </nav>
 
 <section class="band alt" id="plan">
@@ -321,6 +328,26 @@ body.chat-open .totop{opacity:0;visibility:hidden}
       <button class="btn" id="msub" type="button">Mark my test</button>
       <button class="btn ghost" id="mredo" type="button" hidden>Retry only the ones I missed</button>
       <button class="btn ghost" id="mclear" type="button">Clear answers</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mock70" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Full-length mock: 70 questions in 120 minutes</h2>
+    <p>The dress rehearsal. Same length, same clock and same domain weights as the real exam, with 70 new practice questions that don't repeat anything in the 35-question test above. These are revision questions written for this course, not real exam questions.</p>
+    <div class="m70">
+      <div class="m70bp" role="img" aria-label="70 questions by domain: Prompting 10, Evaluate 14, Capabilities 11, Workflow 13, Configuration 10, Responsible use 12">
+        <span style="flex:10;background:var(--c1)">10</span><span style="flex:14;background:var(--c2)">14</span><span style="flex:11;background:var(--c3)">11</span><span style="flex:13;background:var(--c4)">13</span><span style="flex:10;background:var(--c5)">10</span><span style="flex:12;background:var(--c6)">12</span>
+      </div>
+      <p class="small muted" style="margin:6px 0 16px">Questions per domain, left to right: Prompting, Evaluate output, Capabilities, Workflow, Configuration, Responsible use.</p>
+      <ul class="m70list">
+        <li><b>Exam conditions:</b> a 120-minute countdown, one question per screen, flags and a question map.</li>
+        <li><b>A real score:</b> an estimate on the 1,000 scale against the 720 line. 49 or more right out of 70 clears it.</li>
+        <li><b>Every answer explained:</b> a result for each domain, then a review of each miss.</li>
+        <li><b>Fix the gaps:</b> an untimed round of only the questions you got wrong.</li>
+      </ul>
+      <a class="btn" href="claude-associate-mock.html">Start the 70-question mock</a>
     </div>
   </div>
 </section>
@@ -441,11 +468,12 @@ const PLAN=[
  ['15:20',60,'Review every miss: reread its lesson, open the variants','#mock'],
  ['16:20',25,'Rollout simulator: ten decisions as a team lead','#sim'],
  ['16:45',15,'Retry only the questions you missed','#mock'],
- ['17:00',20,'Cheat sheet twice; say each lesson sentence out loud','#cheat']
+ ['17:00',20,'Cheat sheet twice; say each lesson sentence out loud','#cheat'],
+ ['20:00',120,'Dress rehearsal: the 70-question, 120-minute mock','#mock70']
 ];
 const pr=document.getElementById('planrows');
 const drawPlan=()=>{
- pr.innerHTML=PLAN.map((p,i)=>{const on=!!S.plan[i],brk=!p[3];return `<div class="row${brk?' brk':''}${on?' done':''}"><input type="checkbox" id="pl${i}" ${on?'checked':''} aria-label="Done: ${p[2]}"><time>${p[0]}</time><div><div class="what">${p[3]?`<a href="${p[3]}">${p[2]}</a>`:p[2]}</div><div class="bar" style="width:${Math.round(p[1]/60*100)}%"></div></div><span class="len">${p[1]} min</span></div>`}).join('');
+ pr.innerHTML=PLAN.map((p,i)=>{const on=!!S.plan[i],brk=!p[3];return `<div class="row${brk?' brk':''}${on?' done':''}"><input type="checkbox" id="pl${i}" ${on?'checked':''} aria-label="Done: ${p[2]}"><time>${p[0]}</time><div><div class="what">${p[3]?`<a href="${p[3]}">${p[2]}</a>`:p[2]}</div><div class="bar" style="width:${Math.min(100,Math.round(p[1]/60*100))}%"></div></div><span class="len">${p[1]} min</span></div>`}).join('');
  const n=PLAN.filter((p,i)=>S.plan[i]).length;
  document.getElementById('pbar').style.width=(n/PLAN.length*100)+'%';
  document.getElementById('ptext').textContent=`${n} of ${PLAN.length} blocks done`;
@@ -817,6 +845,7 @@ const strip=s=>s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const KB=[
  ['Exam format','The Claude Certified Associate – Foundations exam (CCAO-F) has 70 scenario-based multiple-choice questions in 120 minutes. 60 count toward your score and 10 are unscored trial questions you can\'t spot, so answer every one. Each question says how many answers to pick.','exam format questions how many time minutes long duration items','#day'],
  ['Pass mark and scoring','You need a scaled score of 720 on a 100 to 1,000 scale. It is not a plain percentage. Domain scores on your report are guidance only. In this guide\'s mock test, aim for 30 of 35 or better.','pass mark score passing 720 scaled percentage marks result','#mock'],
+ ['70-question mock','There is a full-length mock on its own page: 70 new practice questions in 120 minutes, weighted like the real exam, scored on the 1,000 scale against 720 (49 or more right clears it), with every answer explained. Take it as a dress rehearsal after the lessons and the 35-question test.','full length mock 70 questions 120 minutes dress rehearsal practice exam simulator second mock another test','#mock70'],
  ['Cost, retakes and validity','$99 per attempt. After a fail you wait 14 days, then 30, then 90. At most 4 attempts in 12 months, each paid. The credential lasts 12 months; renewal is a free, unproctored check if done on time.','cost fee price pay retake fail again validity expire renew renewal','#day'],
  ['Who can take it','The exam is open to employees of Claude Partner Network organisations who register with a recognised company email. Check with your company whether it is a partner.','eligible eligibility who can take register partner network company email sign up book','#day'],
  ['Is there a leaders certificate?','Anthropic has no certificate named for leaders. The closest is the Associate – Foundations exam, aimed at team leads, project managers, operations leads, consultants and other knowledge workers who use Claude daily.','leader leaders leadership executive manager which certificate','#exam'],

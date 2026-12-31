@@ -23,11 +23,12 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `ai-library.html` | 142 KB | 1307 | 2 |
 | `sap-migration-studio.html` | 138 KB | 1001 |  |
 | `cloud-cost-calculator.html` | 129 KB | 1745 |  |
+| `ai-literacy-score.html` | 127 KB | 1313 |  |
 | `leadership-style.html` | 124 KB | 1368 | 2 |
 | `four-futures.html` | 116 KB | 1059 | 1 |
 | `ai-maturity-assessment.html` | 115 KB | 814 | 1 |
 | `desynced.html` | 109 KB | 2475 |  |
-| `claude-associate-one-day.html` | 99 KB | 893 |  |
+| `claude-associate-one-day.html` | 101 KB | 922 |  |
 | `s4hana-novice-to-expert.html` | 97 KB | 881 |  |
 | `elder-companion.html` | 93 KB | 2051 |  |
 | `steer-framework.html` | 92 KB | 1243 |  |
@@ -51,6 +52,7 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 | `research-updates/2026-11-20.html` | 20 KB | 49 | 2 |
 | `research-updates/2026-11-23.html` | 20 KB | 49 | 2 |
 | `ai-maturity.sql` | 19 KB | 360 |  |
+| `research-updates/2026-12-28.html` | 19 KB | 49 | 2 |
 | `research-updates/2026-12-07.html` | 18 KB | 49 | 2 |
 | `research-updates/2026-11-30.html` | 18 KB | 49 | 2 |
 | `04_ml_pet_trainer.html` | 18 KB | 315 |  |
@@ -621,6 +623,39 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L1706 script
 - L1743 script
 - functions (86): clone@623, num@624, fin@625, clamp@626, $@627, esc@628, sum@629, round@630, estimateCosts@633, applyPreset@650, fieldBounds@655, sanitize@656, estateTotals@714, groupsFromMix@723, model@735, shareBy@742, g@801, lump@847, cum@871, beOf@873, supportCost@894, ranges@907, sensitivity@917, money@928, trim@938, full@939, pct@940, rel@941, mrange@942, beTxt@943, fieldHTML@948, buildForm@969, cellState@981, buildRateTables@986, onField@1009, fmtRange@1022, syncForm@1026, isGrpField@1051, clearPreset@1052, renderGroups@1055, niceMax@1080, niceMin@1081, runRateChart@1083, billMixChart@1103, cumChart@1120, X@1128, tornado@1146, X@1150, gantt@1166, X@1176, update@1193, showIssues@1281, renderMix@1297, confidenceOf@1310, renderQuoteCount@1319, renderCashFlow@1333, row@1341, renderMigTable@1354, renderInsights@1379, refScenario@1418, renderConfidence@1422, snapshot@1440, exportDoc@1446, loadInputs@1455, readStore@1467, writeStore@1468, renderScenarios@1469, download@1476, b64e@1480, b64d@1481, toast@1482, csvAll@1484, row@1496, runTests@1521, T@1523, base@1524, M@1526, allFinite@1527, close@1533, init@1654, costs@1710, load@1711, cl@1713, post@1728, height@1735, soon@1736
+### `ai-literacy-score.html`
+- L9 style
+- L502 h2 `AI Literacy Score`
+- L521 section `v-overview`
+- L522 h2 `Six dimensions, from knowing to building`
+- L530 h2 `E0 to E3`
+- L534 h2 `No black box`
+- L542 h2 `Mapped to recognised frameworks`
+- L550 section `v-test`
+- L564 section `v-result`
+- L589 h2 `From where you are to E3`
+- L610 section `v-courses`
+- L611 h2 `One course for each step up`
+- L630 script
+- L631 script
+- L633 data `BASE`
+- L635 data `DIMS`
+- L656 data `LEVELS`
+- L675 data `GATES`
+- L822 data `MODES`
+- L828 data `RES`
+- L845 data `BLOOM`
+- L850 data `COURSES`
+- L946 data `FRAMEWORKS`
+- L956 data `LEVELMAP`
+- L962 data `SRC`
+- L973 data `SVGNS`
+- L974 data `DIM`
+- L975 data `KEY`
+- L1140 h2 `Quick check or full assessment`
+- L1236 data `VIEWS`
+- L1279 data `CHIPS`
+- functions (46): L@827, $@971, esc@972, shuffle@980, draw@982, qAt@994, save@995, icon@996, toast@997, compute@1000, tagOf@1010, sortedDims@1011, el@1014, polar@1015, arcPath@1016, drawStair@1019, drawBloom@1058, drawGauge@1062, ang@1065, drawRadar@1083, a@1086, renderOverview@1108, renderLevelCards@1118, renderQ@1124, renderModes@1139, startTest@1142, pick@1143, finish@1150, renderResult@1163, focusDims@1199, fmtM@1200, hoursToE3@1201, courseFacts@1202, ribbon@1203, renderCourses@1206, resetTest@1233, route@1237, renderFrameworks@1258, show@1266, say@1274, openChat@1275, go@1277, greet@1278, ask@1283, answer@1284, start@1307
 ### `leadership-style.html`
 - L15 style
 - L492 h2 `LPI`
@@ -711,33 +746,35 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L616 script
 ### `claude-associate-one-day.html`
 - L11 style
-- L248 section `plan`
-- L250 h2 `Your day, hour by hour: heaviest topics first`
-- L259 section `method`
-- L292 section `lessons`
-- L294 section `sim`
-- L296 h2 `Rollout simulator: lead your team's first month with Claude`
-- L310 section `mock`
-- L312 h2 `Full mock test: 35 questions in 60 minutes`
-- L328 section `cheat`
-- L330 h2 `Cheat sheet: everything on one page`
-- L336 section `day`
-- L339 h2 `Exam day`
-- L352 h2 `Rules worth knowing`
-- L365 section `sources`
-- L368 h2 `Sources`
-- L384 h2 `What this guide can't promise`
-- L407 script
-- L409 data `DOM`
-- L429 data `PLAN`
-- L546 data `SORTS`
-- L578 h2 `${d.name}`
-- L743 data `SIM`
-- L839 data `STOP`
-- L840 data `SYN`
-- L851 data `AISYS`
-- L872 data `CHIPS`
-- functions (27): dm@417, save@422, drawPlan@447, lessonHTML@577, sorter@604, draw@606, draw@621, draw@636, draw@648, drawMock@692, same@697, mark@698, fmt@719, tick@720, stopT@721, cl@787, drawMeters@788, drawScene@791, onScroll@811, strip@816, toks@841, findKB@844, say@846, askAI@852, quiz@859, answer@865, toggle@877
+- L255 section `plan`
+- L257 h2 `Your day, hour by hour: heaviest topics first`
+- L266 section `method`
+- L299 section `lessons`
+- L301 section `sim`
+- L303 h2 `Rollout simulator: lead your team's first month with Claude`
+- L317 section `mock`
+- L319 h2 `Full mock test: 35 questions in 60 minutes`
+- L335 section `mock70`
+- L337 h2 `Full-length mock: 70 questions in 120 minutes`
+- L355 section `cheat`
+- L357 h2 `Cheat sheet: everything on one page`
+- L363 section `day`
+- L366 h2 `Exam day`
+- L379 h2 `Rules worth knowing`
+- L392 section `sources`
+- L395 h2 `Sources`
+- L411 h2 `What this guide can't promise`
+- L434 script
+- L436 data `DOM`
+- L456 data `PLAN`
+- L574 data `SORTS`
+- L606 h2 `${d.name}`
+- L771 data `SIM`
+- L868 data `STOP`
+- L869 data `SYN`
+- L880 data `AISYS`
+- L901 data `CHIPS`
+- functions (27): dm@444, save@449, drawPlan@475, lessonHTML@605, sorter@632, draw@634, draw@649, draw@664, draw@676, drawMock@720, same@725, mark@726, fmt@747, tick@748, stopT@749, cl@815, drawMeters@816, drawScene@819, onScroll@839, strip@844, toks@870, findKB@873, say@875, askAI@881, quiz@888, answer@894, toggle@906
 ### `s4hana-novice-to-expert.html`
 - L11 style
 - L215 script
@@ -1120,6 +1157,11 @@ Files with *long lines* contain inline base64/minified blobs — never print tho
 - L91 table `public.aim_config`
 - L92 table `public.aim_events`
 - L95 table `public.aim_tickets`
+### `research-updates/2026-12-28.html`
+- L8 style
+- L40 h2 `Week of 21 Dec – 27 Dec 2026`
+- L45 h2 `Research Library — this week`
+- L46 h2 `Policy Lab — this week`
 ### `research-updates/2026-12-07.html`
 - L8 style
 - L40 h2 `Week of 30 Nov – 6 Dec 2026`
