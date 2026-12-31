@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340">
+<rect width="640" height="340" fill="#1a4bff"/>
+<path d="M40 290 C 150 270, 170 170, 260 180 S 400 290, 470 210 S 560 80, 610 70" fill="none" stroke="#ffc83d" stroke-width="5" stroke-linecap="round"/>
+<g fill="#ffffff" stroke="#ffc83d" stroke-width="4">
+<circle cx="70" cy="282" r="14"/><circle cx="150" cy="240" r="14"/><circle cx="220" cy="185" r="14"/><circle cx="300" cy="200" r="14"/><circle cx="370" cy="262" r="14"/><circle cx="440" cy="235" r="14"/><circle cx="500" cy="170" r="14"/><circle cx="555" cy="105" r="14"/><circle cx="605" cy="72" r="14"/>
+</g>
+<g font-family="Manrope,Segoe UI,Arial,sans-serif" font-weight="800" fill="#ffffff">
+<text x="40" y="78" font-size="44">Claude FDE path</text>
+<text x="40" y="118" font-size="24" fill="#ffc83d">9 courses · one sitting</text>
+</g>
+</svg>
