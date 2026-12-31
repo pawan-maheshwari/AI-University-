@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude FDE path, the fast way · AI Academia</title>
+<meta name="description" content="An independent interactive study guide to the nine courses of the Claude Forward Deployed Engineer learning path: visual modules, scenario quizzes, a cheat sheet, a 24-question mock test and a coach chat.">
+<link rel="icon" href="img/ai-academia-logo.webp">
+<meta name="claude:search" content="An interactive study guide that sums up the nine courses of the Claude Forward Deployed Engineer learning path, from AI fluency through the Claude Platform, Claude Code, MCP, agent skills, delivery and enterprise adoption. Each module has a diagram or animation, hover definitions and a short scenario quiz. It ends with a one-page cheat sheet and a scored 24-question mock test with a mistake review, and has a floating coach chat and progress tracking. Styled in bright cobalt with white cards and a gold accent, with line-drawn animated illustrations for every module and scroll-in motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f8fc,#090c17);--card:light-dark(#ffffff,#111628);--ink:light-dark(#0c1020,#e9ecf7);--mut:light-dark(#525a70,#a2aac2);
+--zone:light-dark(#eaf0ff,#151c38);--zone2:light-dark(#f1f4fd,#0d1224);--line:light-dark(#dbe2f3,#232c50);
+--co:#1a4bff;--co-d:#0d2fc4;--co2:light-dark(#1238d6,#8aa6ff);--acc:light-dark(#e2531f,#ff8a5c);--gold:#ffc83d;
+--ok:light-dark(#0b7a43,#56d697);--okb:light-dark(#e2f6ec,#0f2a1e);--bad:light-dark(#b42318,#ff8f85);--badb:light-dark(#fdeceb,#2e1515);
+--code:#0f1530;--codeink:#dbe2ff;--sh:0 1px 2px rgba(16,24,64,.06),0 8px 24px rgba(16,24,64,.07);--r:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(26px,4.2vw,40px)}h3{font-size:20px;margin-top:1.6em}h4{font-size:17px}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--co2)}
+code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--zone);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+pre code,.tr pre code{background:none;padding:0}
+pre,.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.tb{display:flex;align-items:center;gap:12px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font:600 16px "Space Grotesk";color:var(--ink);text-decoration:none;flex:1}
+.brand i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--co);color:#fff;font-style:normal;font-size:15px}
+.ring{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:500}
+.ring svg{width:34px;height:34px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .bgc{stroke:var(--line)}.ring .fg{stroke:var(--co);stroke-linecap:round;transition:stroke-dashoffset .4s}
+.top nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none;color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);display:flex;gap:6px;align-items:center}
+.top nav a b{font-weight:600;color:var(--co2)}
+.top nav a.on{background:var(--co);border-color:var(--co);color:#fff}.top nav a.on b{color:#fff}
+.top nav a.dn::after{content:"✓";color:var(--ok);font-weight:700}
+.top nav a.on.dn::after{color:#fff}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--acc);width:0;border-radius:0 3px 3px 0}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 0%,#3d6bff 0%,var(--co) 45%,var(--co-d) 100%);color:#fff;padding:clamp(36px,6vw,64px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.04;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#dfe7ff;font-size:17.5px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 18px}
+.stats div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px}
+.stats b{display:block;font:700 26px "Space Grotesk";color:#fff;line-height:1}
+.stats span{font-size:13px;color:#d6e0ff}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none}
+.cta .p1{background:var(--gold);color:#14130b}.cta .p2{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px}
+.src::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.src.c{color:var(--ok);background:var(--okb)}.src.a{color:var(--acc);background:light-dark(#fff1ea,#2d170e)}
+.hero .src.c{background:#e2f6ec;color:#0b7a43}.hero .src.a{background:#fff1ea;color:#c2410c}
+.route{background:var(--card);color:var(--ink);border-radius:22px;padding:18px 18px 10px;box-shadow:0 20px 50px rgba(5,15,70,.35)}
+.route h4{font-size:14px;color:var(--mut);font-family:Inter;font-weight:600;margin:0 0 6px}
+.stn{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 4px;text-decoration:none;color:var(--ink);border-radius:12px}
+.stn:hover{background:var(--zone2)}
+.stn::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:3px;background:var(--line)}
+.stn:first-of-type::before{top:50%}.stn:last-of-type::before{bottom:50%}
+.stn i{position:relative;z-index:1;display:grid;place-items:center;width:30px;height:30px;margin-left:4px;border-radius:50%;background:var(--co);color:#fff;font:700 13px "Space Grotesk";font-style:normal;box-shadow:0 0 0 4px var(--card)}
+.stn.p i{background:var(--acc)}
+.stn.dn i{background:var(--ok)}
+.stn b{font-weight:600;font-size:15px;display:block;line-height:1.25}
+.stn small{color:var(--mut);font-size:12.5px}
+.stn em{font-style:normal;font-size:12px;font-weight:600;color:var(--mut);background:var(--zone2);padding:2px 8px;border-radius:99px}
+/* modules */
+section.mod{padding:clamp(44px,6vw,72px) 0;border-bottom:1px solid var(--line)}
+section.mod:nth-of-type(even){background:var(--zone2)}
+.mh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.num{font:700 14px "Space Grotesk";background:var(--co);color:#fff;border-radius:10px;padding:5px 11px}
+.mh .time{font-size:13px;color:var(--mut);font-weight:500}
+.mod .lead{font-size:17.5px;color:var(--mut)}
+.key{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:14px 18px;margin:18px 0 8px;box-shadow:var(--sh)}
+.key span{flex:none;font:700 12px Inter;color:#8a5a00;background:#fff3cf;border-radius:6px;padding:3px 8px;margin-top:2px}
+.key p{margin:0;font-weight:500;font-size:16.5px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.cards .card:hover{transform:translateY(-3px)}
+.card h4{color:var(--ink);margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.card h4 .ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--zone);color:var(--co2);font:700 14px "Space Grotesk"}
+.card p{font-size:15px;margin:0;color:var(--mut)}
+.card .tag{display:inline-block;font:600 12.5px Inter;color:var(--co2);background:var(--zone);border-radius:7px;padding:3px 9px;margin-top:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,24px);margin:22px 0;box-shadow:var(--sh)}
+.panel>h4:first-child{display:flex;align-items:center;gap:8px}
+.panel>h4:first-child::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--acc)}
+.note{border-left:4px solid var(--acc);background:var(--card);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0;font-size:15px;box-shadow:var(--sh)}
+.note b{color:var(--acc)}
+.term{border-bottom:1.5px dashed var(--co2);cursor:pointer}
+.term:hover{color:var(--co2)}
+.tip{position:fixed;z-index:1000;max-width:min(320px,86vw);background:var(--code);color:var(--codeink);font-size:14px;line-height:1.45;padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--co);color:#fff;border:0;border-radius:12px;padding:10px 18px;min-height:46px;font-weight:600;transition:background .15s}
+.btn:hover{background:var(--co-d)}
+.btn.ghost{background:transparent;color:var(--co2);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--co2);background:var(--zone2)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.done-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:28px;padding:16px 18px;border-radius:16px;background:var(--zone);border:1px dashed var(--co2)}
+.done-row p{margin:0;font-weight:500}
+.done-row .btn.is{background:var(--ok)}
+/* steps */
+.steps{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:16px 0;counter-reset:s}
+.step{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative;box-shadow:var(--sh)}
+.step::before{content:"";position:absolute;left:14px;right:14px;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--co)}
+.step b{font-family:"Space Grotesk";display:block;margin-top:4px}
+.step span{font-size:14px;color:var(--mut)}
+/* translation */
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:18px 0;box-shadow:var(--sh)}
+.tr pre{margin:0;background:var(--code);color:var(--codeink);padding:18px;font:13.5px/1.75 "JetBrains Mono",monospace;white-space:pre-wrap;word-break:break-word}
+.tr ol{margin:0;padding:18px 18px 18px 36px;background:var(--card);font-size:14.5px;line-height:1.75}
+.tr ol li{margin:2px 0}
+.tr .lbl{display:block;font:600 12px Inter;opacity:.7;margin-bottom:8px;color:inherit;list-style:none;margin-left:-18px}
+.k{color:#ff9bd2}.s{color:#a6f0a0}.f{color:#8fb8ff}.c{color:#7d86ad}
+/* flow */
+.flow{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px 0;box-shadow:var(--sh)}
+.actors{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;position:relative}
+.actor{text-align:center;padding:12px 6px;border-radius:14px;border:2px solid var(--line);font-size:13.5px;font-weight:600;transition:all .25s;background:var(--zone2)}
+.actor i{display:grid;place-items:center;margin:0 auto 6px;width:38px;height:38px;border-radius:50%;background:var(--zone);color:var(--co2);font:700 14px "Space Grotesk";font-style:normal}
+.actor.on{border-color:var(--co);background:var(--zone);transform:translateY(-3px);box-shadow:0 6px 18px rgba(26,75,255,.18)}
+.actor.on i{background:var(--co);color:#fff}
+.lane{position:relative;height:16px;margin:8px 0}
+.lane::before{content:"";position:absolute;left:4%;right:4%;top:7px;border-top:2px dashed var(--line)}
+.pkt{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(226,83,31,.2);transition:left .6s ease;left:0;opacity:0}
+.flabel{min-height:56px;background:var(--zone);border-radius:12px;padding:12px 14px;font-size:15px;margin:12px 0}
+/* chat demo */
+.chat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:18px 0;box-shadow:var(--sh)}
+.msgs{display:flex;flex-direction:column;gap:10px;min-height:80px}
+.msg{display:flex;gap:10px;align-items:flex-start;animation:pop .3s ease}
+.msg.me{flex-direction:row-reverse}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px "Space Grotesk"}
+.bub{background:var(--zone);border-radius:16px;padding:9px 13px;font-size:15px;max-width:80%}
+.msg.me .bub{background:var(--co);color:#fff}
+.bub small{display:block;font-weight:600;font-size:12px;opacity:.75}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,24px);margin:26px 0 0;box-shadow:var(--sh)}
+.quiz>h4{display:flex;gap:10px;align-items:center}
+.quiz>h4::before{content:"?";display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--acc);color:#fff;font-size:15px}
+.qb{padding:14px 0;border-top:1px solid var(--line)}
+.qb:first-of-type{border-top:0}
+.qq{font-weight:600;margin-bottom:8px}
+.sc{font-size:12.5px;font-weight:700;color:var(--acc);display:block;margin-bottom:3px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--zone2);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin:7px 0;min-height:48px;transition:border-color .15s,background .15s}
+.opt::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.opt:hover{border-color:var(--co2)}
+.opt.sel{border-color:var(--co);background:var(--zone)}.opt.sel::before{border-color:var(--co);background:var(--co);box-shadow:inset 0 0 0 3px var(--card)}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok::before{border-color:var(--ok);background:var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--badb)}.opt.no::before{border-color:var(--bad);background:var(--bad)}
+.fb{display:none;font-size:14.5px;padding:10px 12px;border-radius:12px;margin-top:6px}
+.fb.ok{display:block;background:var(--okb);color:var(--ok)}
+.fb.no{display:block;background:var(--badb);color:var(--bad)}
+/* dnd */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:var(--co);color:#fff;border:0;border-radius:99px;padding:8px 16px;min-height:44px;font-weight:600}
+.chip.pick{outline:3px solid var(--gold);outline-offset:2px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.zone{border:2px dashed var(--line);border-radius:14px;padding:12px 14px;background:var(--zone2);text-align:left;color:var(--ink);min-height:88px}
+.zone p{font-size:14.5px;margin:0 0 6px}
+.zone .slot{font-weight:700;color:var(--co2);font-size:13.5px}
+.zone.ok{border-color:var(--ok);border-style:solid;background:var(--okb)}.zone.no{border-color:var(--bad);border-style:solid;background:var(--badb)}
+/* widgets */
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+label.f span{color:var(--co2)}
+select{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px}
+input[type=range]{width:100%;min-height:40px;accent-color:var(--co)}
+.meter{height:24px;background:var(--zone);border-radius:99px;overflow:hidden;margin:14px 0 10px}
+.meter div{height:100%;background:linear-gradient(90deg,var(--acc),var(--gold) 50%,var(--ok));border-radius:99px;transition:width .4s}
+.big{font:700 36px "Space Grotesk";color:var(--co2);line-height:1.1}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:600}
+.tabs button.on{background:var(--co);border-color:var(--co);color:#fff}
+.layers{display:flex;flex-direction:column;gap:8px}
+.layer{border-radius:14px;padding:12px 14px;border:2px solid var(--line);transition:all .3s;opacity:.4;background:var(--card)}
+.layer.on{opacity:1;border-color:var(--co);background:var(--zone)}
+.layer b{font-family:"Space Grotesk"}
+.check{padding-left:0;list-style:none}
+.check li{margin:6px 0;padding:8px 12px 8px 38px;border-radius:10px;background:var(--zone2);position:relative;transition:opacity .2s}
+.check li::before{content:"✓";position:absolute;left:12px;top:8px;color:var(--ok);font-weight:700}
+.check li.off{opacity:.35}
+.check li.off::before{content:"–";color:var(--mut)}
+table.stack{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+table.stack th{text-align:left;padding:10px 12px;background:var(--co);color:#fff;font-weight:600}
+table.stack td{padding:10px 12px;border-top:1px solid var(--line)}
+/* cheat + mock */
+#cheat{background:var(--zone)}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.cs .card ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.cs .card li{margin:3px 0}
+.cue{font-size:14px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--mut)}
+.cue b{color:var(--acc)}
+#mockQ .qb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:var(--sh)}
+.mbar{position:sticky;top:112px;z-index:5;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0;box-shadow:var(--sh)}
+.mbar .meter{flex:1;margin:0;height:10px}
+.mbar .meter div{background:var(--co)}
+#mock .bar{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+#mock .bar div{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+#mock .bar div i{display:block;height:100%;background:var(--co)}
+.res{display:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:20px 0;box-shadow:var(--sh)}
+.mist .card{margin:10px 0}
+footer{padding:28px 0 120px;font-size:14px;color:var(--mut)}
+/* floating: back to top + coach */
+.totop{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:50px;height:50px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:22px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.25);z-index:40;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.cbtn{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 8px;border-radius:30px;border:0;background:var(--gold);color:#14130b;font-weight:700;font-size:15.5px;box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:41}
+.cbtn i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#14130b;color:var(--gold);font:700 15px "Space Grotesk";font-style:normal}
+body.chat-open .totop{opacity:0;visibility:hidden}
+.cpanel{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));height:min(600px,calc(100dvh - 120px));display:none;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.3);z-index:60;overflow:hidden}
+.cpanel.open{display:flex;animation:pop .2s ease}
+.chd{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;background:var(--co);color:#fff}
+.chd .av{background:var(--gold);color:#14130b}
+.chd div{flex:1}
+.chd b{font:600 16px "Space Grotesk"}.chd small{display:block;font-size:12px;opacity:.85}
+.chd button{background:rgba(255,255,255,.15);border:0;color:#fff;font-size:22px;width:44px;height:44px;border-radius:12px}
+.clog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.cm{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-wrap}
+.cm.u{align-self:flex-end;background:var(--co);color:#fff;border-bottom-right-radius:5px}
+.cm.b{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.cm .from{display:block;font-size:12.5px;margin-top:6px;white-space:normal}
+.cm .note2{display:block;font-size:12px;color:var(--mut);margin-top:6px;white-space:normal}
+.cm .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;white-space:normal}
+.cm .acts button{min-height:38px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600;text-align:left}
+.cm .acts button.right{border-color:var(--ok);background:var(--okb)}.cm .acts button.wrong{border-color:var(--bad);background:var(--badb)}
+.cchips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;border-top:1px solid var(--line);background:var(--card)}
+.cchips button{flex:none;min-height:38px;padding:4px 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600}
+.cin{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card)}
+.cin input{flex:1;font:inherit;font-size:16px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+.cin button{min-height:46px;padding:0 16px;border-radius:14px;border:0;background:var(--co);color:#fff;font-weight:700}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tb 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes tb{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
+@media(max-width:900px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ body{font-size:15.5px}
+ .tb{height:52px}.ring span{display:none}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats b{font-size:22px}
+ .route{padding:14px 10px 6px}.stn em{display:none}
+ .actors{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}.lane{display:none}
+ .actor{font-size:12.5px;padding:10px 4px}
+ #mock .bar{grid-template-columns:105px minmax(0,1fr) 38px}
+ .mbar{top:104px}
+ .cpanel{right:0;left:0;bottom:0;width:100%;height:86dvh;border-radius:22px 22px 0 0}
+ .cbtn{padding:0 16px 0 8px;font-size:15px}
+ .key{flex-direction:column;gap:6px}
+ table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-top:1px solid var(--line)}table.stack td{border:0;padding:3px 12px}
+ table.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--mut)}
+}
+@media print{.totop,.cbtn,.cpanel,.top{display:none!important}}
+/* ===== motion layer on the cobalt design ===== */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.heroart{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.6;pointer-events:none}
+.heroart .ln{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1.5}
+.heroart .lc{fill:none;stroke:#ffc83d;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s .3s cubic-bezier(.6,0,.2,1) forwards}
+.heroart circle.nd{fill:#1a4bff;stroke:#ffc83d;stroke-width:2.5;opacity:0;animation:pop .5s ease forwards}
+.word{display:inline-block;opacity:0;transform:translateY(.4em);animation:wordin .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wordin{to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.marquee{overflow:hidden;background:var(--co-d);color:#fff;padding:11px 0;font:600 16px "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.marquee div{display:inline-flex;gap:26px;animation:mq 40s linear infinite;padding-left:26px}
+.marquee span::after{content:"●";margin-left:26px;color:var(--gold);font-size:9px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,48px);align-items:center}
+.art{background:var(--card);border:1px solid var(--line);border-radius:24px;aspect-ratio:4/3;display:grid;place-items:center;padding:10px;box-shadow:var(--sh);overflow:hidden}
+.art svg{width:100%;height:100%}
+.art text{font:600 12px Inter,sans-serif;fill:var(--ink)}
+.art .t2{font:500 11px Inter,sans-serif;fill:var(--mut)}
+.art .st{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .d{stroke-dasharray:1;stroke-dashoffset:1}
+.art.in .d{animation:draw 1.6s cubic-bezier(.6,0,.2,1) forwards}
+.art .pp{opacity:0;transform-box:fill-box;transform-origin:center}
+.art.in .pp{animation:popin .6s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes popin{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.art .spin{transform-box:view-box;transform-origin:160px 120px;animation:spin 14s linear infinite}
+.art .blink{animation:blink 1s steps(1) infinite}
+.art .grow{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}
+.art.in .grow{animation:grow 1s cubic-bezier(.2,.8,.2,1) forwards}
+.art .needle{transform-box:view-box;transform-origin:160px 170px;animation:sweep 5s ease-in-out infinite alternate}
+.art .type{transform-box:fill-box;transform-origin:left;transform:scaleX(0)}
+.art.in .type{animation:typex 1.2s steps(14) forwards}
+.art .fall{animation:fall 3s cubic-bezier(.5,0,.6,1) infinite;opacity:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes grow{to{transform:scaleY(1)}}
+@keyframes sweep{from{transform:rotate(-70deg)}to{transform:rotate(70deg)}}
+@keyframes typex{to{transform:scaleX(1)}}
+@keyframes fall{0%{opacity:0;transform:translateY(-20px)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(110px)}}
+.art:not(.in) *{animation-play-state:paused}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.mhead{grid-template-columns:minmax(0,1fr)}.art{aspect-ratio:16/9;max-height:260px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.word{opacity:1;transform:none}.marquee div{animation:none}.art .d{stroke-dashoffset:0}.art .pp,.art .grow,.art .type{opacity:1;transform:none}.heroart .lc{stroke-dashoffset:0}.heroart circle.nd{opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="tb">
+      <a class="brand" href="index.html" aria-label="AI Academia home"><img src="img/ai-academia-logo.webp" alt="" width="32" height="32" style="border-radius:8px"><span>Claude FDE guide</span></a>
+      <div class="ring" title="Modules marked done"><span id="ringTxt">0 of 9 done</span><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bgc" cx="18" cy="18" r="15"/><circle class="fg" id="ringFg" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg></div>
+    </div>
+    <nav id="nav" aria-label="Modules">
+      <a href="#m1"><b>1</b>Fluency</a><a href="#m2"><b>2</b>Foundations</a><a href="#m3"><b>3</b>Platform</a><a href="#m4"><b>4</b>Code 101</a><a href="#m5"><b>5</b>Code in Action</a><a href="#m6"><b>6</b>MCP</a><a href="#m7"><b>7</b>Skills</a><a href="#m8"><b>8</b>Delivery</a><a href="#m9"><b>9</b>Adoption</a><a href="#cheat"><b>★</b>Cheat sheet</a><a href="#mock"><b>✎</b>Mock test</a>
+    </nav>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<div class="hero" id="top">
+<svg class="heroart" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path class="ln" d="M-20 520 C 180 470, 260 300, 420 330 S 640 520, 800 380 S 1000 120, 1220 160"/>
+  <path class="ln" d="M-20 140 C 200 180, 320 60, 520 110 S 860 260, 1220 60"/>
+  <path id="hr" class="lc" pathLength="1" d="M-20 520 C 180 470, 260 300, 420 330 S 640 520, 800 380 S 1000 120, 1220 160"/>
+  <circle class="nd" cx="180" cy="452" r="7" style="animation-delay:.9s"/><circle class="nd" cx="420" cy="330" r="7" style="animation-delay:1.3s"/>
+  <circle class="nd" cx="640" cy="452" r="7" style="animation-delay:1.8s"/><circle class="nd" cx="800" cy="380" r="7" style="animation-delay:2.2s"/>
+  <circle class="nd" cx="1000" cy="200" r="7" style="animation-delay:2.7s"/>
+  <circle r="6" fill="#ffc83d"><animateMotion dur="9s" begin="3s" repeatCount="indefinite"><mpath href="#hr"/></animateMotion></circle>
+</svg>
+
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Claude Forward Deployed Engineer path · study guide</span>
+      <h1><span class="word" style="animation-delay:0.10s">Nine</span> <span class="word" style="animation-delay:0.22s">courses.</span> <em><span class="word" style="animation-delay:0.40s">One</span> <span class="word" style="animation-delay:0.52s">sitting.</span></em></h1>
+      <p>Everything that matters from the Claude FDE learning path, from working well with AI to getting a whole company using it. Each module has a picture, something to try, and a scenario quiz.</p>
+      <div class="stats">
+        <div><b>9</b><span>modules</span></div>
+        <div><b>~60</b><span>minutes</span></div>
+        <div><b>27</b><span>quiz questions</span></div>
+        <div><b>24</b><span>mock questions</span></div>
+      </div>
+      <div class="cta"><a class="p1" href="#m1">Start module 1 →</a><a class="p2" href="#mock">Jump to the mock test</a></div>
+      <div class="legend"><span class="src c">From the course outline</span><span class="src a">Added from public Anthropic material</span></div>
+    </div>
+    <nav class="route" aria-label="The nine courses">
+      <h4>Your route</h4>
+      <a class="stn" href="#m1" data-m="1"><i>1</i><span><b>AI Fluency for Builders</b><small>Mindset</small></span><em>6 min</em></a>
+      <a class="stn p" href="#m2" data-m="2"><i>2</i><span><b>Platform &amp; Model Foundations</b><small>Platform · partner-only</small></span><em>6 min</em></a>
+      <a class="stn" href="#m3" data-m="3"><i>3</i><span><b>Claude Platform 101</b><small>Platform</small></span><em>8 min</em></a>
+      <a class="stn" href="#m4" data-m="4"><i>4</i><span><b>Claude Code 101</b><small>Build</small></span><em>7 min</em></a>
+      <a class="stn" href="#m5" data-m="5"><i>5</i><span><b>Claude Code in Action</b><small>Build</small></span><em>6 min</em></a>
+      <a class="stn" href="#m6" data-m="6"><i>6</i><span><b>Intro to MCP</b><small>Build</small></span><em>7 min</em></a>
+      <a class="stn" href="#m7" data-m="7"><i>7</i><span><b>Intro to agent skills</b><small>Build</small></span><em>6 min</em></a>
+      <a class="stn p" href="#m8" data-m="8"><i>8</i><span><b>Delivery Methodology</b><small>Deliver · partner-only</small></span><em>6 min</em></a>
+      <a class="stn p" href="#m9" data-m="9"><i>9</i><span><b>Driving enterprise adoption</b><small>Deliver · partner-only</small></span><em>5 min</em></a>
+    </nav>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div><span>Delegation</span><span>Description</span><span>Discernment</span><span>Diligence</span><span>Entry point</span><span>Context window</span><span>Agent loop</span><span>tool_use</span><span>Managed Agents</span><span>Plan Mode</span><span>CLAUDE.md</span><span>Subagents</span><span>Hooks</span><span>Rewind</span><span>Headless</span><span>Routines</span><span>Plugins</span><span>MCP tools</span><span>Resources</span><span>Prompts</span><span>SKILL.md</span><span>Progressive disclosure</span><span>Baselines</span><span>Pilots</span><span>Champions</span><span>Adoption signals</span><span>Delegation</span><span>Description</span><span>Discernment</span><span>Diligence</span><span>Entry point</span><span>Context window</span><span>Agent loop</span><span>tool_use</span><span>Managed Agents</span><span>Plan Mode</span><span>CLAUDE.md</span><span>Subagents</span><span>Hooks</span><span>Rewind</span><span>Headless</span><span>Routines</span><span>Plugins</span><span>MCP tools</span><span>Resources</span><span>Prompts</span><span>SKILL.md</span><span>Progressive disclosure</span><span>Baselines</span><span>Pilots</span><span>Champions</span><span>Adoption signals</span></div></div>
+<main>
+
+<!-- ============ M1 ============ -->
+<section class="mod" id="m1"><div class="wrap">
+  <div class="mhead"><div><div class="mh"><span class="num">1</span><span class="time">· about 6 min</span><span class="src c">From the course outline</span></div>
+  <h2>AI Fluency for Builders: the 4D framework</h2>
+  <p class="lead">Working well with AI comes down to four habits. Builders use them across the whole arc, from framing a customer problem to shipping.</p>
+  <div class="key"><span>In one line</span><p>Use the 4Ds on every AI task: decide what to hand over, describe it well, judge the result, and stand behind what you ship.</p></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 320 240"><circle class="st d" pathLength="1" cx="160" cy="120" r="80"/><g class="pp" style="animation-delay:0.30s"><circle cx="160" cy="40" r="20" fill="#8aa6ff"/><text x="160" y="45" text-anchor="middle" style="fill:#141413;font-size:15px">1</text><text x="160" y="22" text-anchor="middle">Delegation</text></g><g class="pp" style="animation-delay:0.55s"><circle cx="240" cy="120" r="20" fill="#ffc83d"/><text x="240" y="125" text-anchor="middle" style="fill:#141413;font-size:15px">2</text><text x="240" y="162" text-anchor="middle">Description</text></g><g class="pp" style="animation-delay:0.80s"><circle cx="160" cy="200" r="20" fill="#7fd8a8"/><text x="160" y="205" text-anchor="middle" style="fill:#141413;font-size:15px">3</text><text x="160" y="234" text-anchor="middle">Discernment</text></g><g class="pp" style="animation-delay:1.05s"><circle cx="80" cy="120" r="20" fill="#ff9a7a"/><text x="80" y="125" text-anchor="middle" style="fill:#141413;font-size:15px">4</text><text x="80" y="162" text-anchor="middle">Diligence</text></g><g class="spin"><circle cx="160" cy="40" r="5" fill="var(--ink)" transform="rotate(45 160 120)"/></g><text x="160" y="128" text-anchor="middle" style="font:italic 500 26px Newsreader,serif;fill:var(--ink)">4D</text></svg></div></div>
+
+  <div class="cards">
+    <div class="card"><h4><span class="ic">D</span>Delegation</h4><p>Decide what to hand to AI, what to keep, and which tool fits. Know the problem, the platform and its limits first.</p><span class="tag">Should AI do this?</span></div>
+    <div class="card"><h4><span class="ic">D</span>Description</h4><p>Say clearly what you want (the product), how to approach it (the process) and how Claude should behave (performance).</p><span class="tag">Did I say it clearly?</span></div>
+    <div class="card"><h4><span class="ic">D</span>Discernment</h4><p>Judge the output, the reasoning behind it and how the collaboration went. For builders: review the code and the user experience, not just the demo.</p><span class="tag">Is this actually good?</span></div>
+    <div class="card"><h4><span class="ic">D</span>Diligence</h4><p>Own the result: be open about AI's part, check it before it reaches users, and stand behind what you ship.</p><span class="tag">Can I stand behind it?</span></div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>Three ways to work with AI</h3>
+      <div class="steps">
+        <div class="step"><b>Automation</b><span>AI does a defined task you specified.</span></div>
+        <div class="step"><b>Augmentation</b><span>You and AI think and build together.</span></div>
+        <div class="step"><b>Agency</b><span>AI works on its own within limits you set.</span></div>
+      </div>
+      <p>Delegation sets which mode you're in. The more agency you give, the more Discernment and Diligence you owe.</p>
+    </div>
+    <div class="note"><b>Builder's lens.</b> A demo that works isn't the finish line. Discernment for code means reading what was written (security, edge cases, tests). Discernment for UX means checking that real users can actually use it. The course ends on one idea: stand behind what you build.</div>
+  </div>
+
+  <div class="panel">
+    <h4>Match each moment to its D</h4>
+    <p style="font-size:14px">Tap a chip, then tap the situation it fits.</p>
+    <div class="dnd" data-set="d4"></div>
+  </div>
+  <div class="quiz" data-q="m1"></div>
+  <div class="done-row"><p>Finished module 1? Next: module 2.</p><button class="btn" type="button" data-m="1">Mark as done</button></div>
+</div></section>
+
+<!-- ============ M2 ============ -->
+<section class="mod" id="m2"><div class="wrap">
+  <div class="mhead"><div><div class="mh"><span class="num" style="background:#e0461a">2</span><span class="time">· about 6 min</span><span class="src a">Partner-only course: built from its description + public material</span></div>
+  <h2>Claude Platform &amp; Model Foundations: four decisions set the ceiling</h2>
+  <p class="lead">The course description says it covers four choices that cap how good any Claude session can be: the entry point, the capability features, the model and the context. Get one wrong and no prompt rescues it.</p>
+  <div class="key"><span>In one line</span><p>Four choices made before you prompt cap the quality: where you work, which features are on, which model, and what context Claude can see.</p></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 320 240" role="img" aria-label="Four bars with a ceiling at the lowest"><line class="st d" pathLength="1" x1="30" y1="206" x2="290" y2="206"/><rect class="grow" style="animation-delay:0.20s" x="32" y="56" width="40" height="150" rx="8" fill="#8aa6ff"/><text class="t2" x="52" y="224" text-anchor="middle">Entry</text><rect class="grow" style="animation-delay:0.38s" x="102" y="86" width="40" height="120" rx="8" fill="#ffc83d"/><text class="t2" x="122" y="224" text-anchor="middle">Features</text><rect class="grow" style="animation-delay:0.56s" x="172" y="46" width="40" height="160" rx="8" fill="#7fd8a8"/><text class="t2" x="192" y="224" text-anchor="middle">Model</text><rect class="grow" style="animation-delay:0.74s" x="242" y="116" width="40" height="90" rx="8" fill="#ff9a7a"/><text class="t2" x="262" y="224" text-anchor="middle">Context</text><line class="st d" pathLength="1" style="stroke:#1a4bff;stroke-dasharray:1;animation-delay:1.3s" x1="24" y1="116" x2="296" y2="116"/><text class="pp" style="animation-delay:1.8s;fill:var(--co2)" x="296" y="108" text-anchor="end">quality ceiling = weakest link</text></svg></div></div>
+
+  <div class="cards">
+    <div class="card"><h4><span class="ic">1</span>Entry point</h4><p>Where the work happens: the Claude apps (web, desktop, mobile), Claude Code for software work, or the <span class="term" data-d="Application Programming Interface: a way for your own software to send requests to Claude and get answers back, without a chat window.">API</span> on the Claude Developer Platform or a cloud provider.</p></div>
+    <div class="card"><h4><span class="ic">2</span>Capability features</h4><p>What to switch on: Projects with knowledge, web search and Research, file creation, <span class="term" data-d="Connectors link Claude to outside apps such as Drive, Slack or a CRM, usually through MCP, so it can read and act on live data.">connectors</span>, Skills, extended thinking.</p></div>
+    <div class="card"><h4><span class="ic">3</span>Model</h4><p>Opus for the hardest reasoning, Sonnet as the balanced workhorse, Haiku for fast, high-volume, low-cost work.</p></div>
+    <div class="card"><h4><span class="ic">4</span>Context</h4><p>What Claude can see: instructions, files, project knowledge, connected data. Claude only knows what's in its <span class="term" data-d="The context window is everything Claude can see at once in one session: instructions, conversation, files and tool results. It has a size limit, measured in tokens.">context window</span>.</p></div>
+  </div>
+
+  <div class="panel">
+    <h4>Try it: set up a session for this task</h4>
+    <p style="font-size:15px"><b>Task:</b> A bank's risk team wants a weekly 20-page review of new regulator circulars, compared against their internal policies.</p>
+    <div class="ctl" id="ceil">
+      <label class="f">Entry point<select data-k="e"><option value="1">Claude app, Project with policies loaded</option><option value="0">Claude Code in a terminal</option><option value="0.5">One-off chat, no project</option></select></label>
+      <label class="f">Features<select data-k="f"><option value="0.5">None</option><option value="1">Research + web search</option><option value="0.2">Image generation only</option></select></label>
+      <label class="f">Model<select data-k="m"><option value="0.6">Haiku</option><option value="0.85">Sonnet</option><option value="1">Opus</option></select></label>
+      <label class="f">Context<select data-k="c"><option value="0.2">Just the question</option><option value="1">Policies + last review + circulars</option><option value="0.6">Circulars only</option></select></label>
+    </div>
+    <div class="meter"><div id="ceilbar"></div></div>
+    <p id="ceiltxt" style="font-size:15px;margin:0"></p>
+  </div>
+  <div class="note"><b>Added, not from the course:</b> the widget's scoring is our own illustration of the idea that each decision multiplies the others. A weak link drags the whole session down.</div>
+  <div class="quiz" data-q="m2"></div>
+  <div class="done-row"><p>Finished module 2? Next: module 3.</p><button class="btn" type="button" data-m="2">Mark as done</button></div>
+</div></section>
+
+<!-- ============ M3 ============ -->
+<section class="mod" id="m3"><div class="wrap">
+  <div class="mhead"><div><div class="mh"><span class="num">3</span><span class="time">· about 8 min</span><span class="src c">From the course outline</span><span class="src a">Code sample added</span></div>
+  <h2>Claude Platform 101: from one API call to a managed agent</h2>
+  <p class="lead">The course goes from first principles to agents: what a request contains, how the agent loop works, why the context window matters, how tools and permissions control what Claude can do, and how to keep costs in check. Its demos use TypeScript.</p>
+  <div class="key"><span>In one line</span><p>An agent is a loop: Claude asks for a tool, your code runs it and sends back the result, and this repeats until Claude ends its turn.</p></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 320 240" role="img" aria-label="The agent loop"><path id="lp3" class="st d" pathLength="1" d="M160 36 A84 84 0 1 1 159.9 36"/><g class="pp" style="animation-delay:0.4s"><rect x="118" y="22" width="84" height="28" rx="14" fill="#8aa6ff"/><text x="160" y="40" text-anchor="middle" style="fill:#141413">Ask</text></g><g class="pp" style="animation-delay:0.7s"><rect x="202" y="106" width="84" height="28" rx="14" fill="#ffc83d"/><text x="244" y="124" text-anchor="middle" style="fill:#141413">tool_use</text></g><g class="pp" style="animation-delay:0.9s"><rect x="118" y="190" width="84" height="28" rx="14" fill="#7fd8a8"/><text x="160" y="208" text-anchor="middle" style="fill:#141413">Run tool</text></g><g class="pp" style="animation-delay:1.1s"><rect x="34" y="106" width="84" height="28" rx="14" fill="#ff9a7a"/><text x="76" y="124" text-anchor="middle" style="fill:#141413">tool_result</text></g><circle r="7" fill="var(--ink)"><animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#lp3"/></animateMotion></circle><text x="160" y="116" text-anchor="middle" style="font:500 22px Newsreader,serif;fill:var(--ink)">agent loop</text><text class="t2" x="160" y="136" text-anchor="middle">until end_turn</text></svg></div></div>
+
+  <h3>Anatomy of a request</h3>
+  <div class="tr">
+    <pre><span class="lbl">CODE (illustrative TypeScript)</span><span class="k">const</span> msg = <span class="k">await</span> client.messages.<span class="f">create</span>({
+  model: MODEL_ID,
+  max_tokens: <span class="s">1024</span>,
+  system: <span class="s">"You are a support triage bot."</span>,
+  tools: [lookupOrderTool],
+  messages: [{ role: <span class="s">"user"</span>, content: <span class="s">"Where is order 812?"</span> }],
+});
+<span class="c">// msg.content  -> text / tool_use blocks</span>
+<span class="c">// msg.stop_reason -> "end_turn" or "tool_use"</span>
+<span class="c">// msg.usage -> input + output tokens</span></pre>
+    <ol><span class="lbl">PLAIN ENGLISH</span>
+      <li>Send one request and wait for Claude's reply.</li>
+      <li>Pick the model: Opus, Sonnet or Haiku, trading quality against cost and speed.</li>
+      <li>Cap how long the answer can be.</li>
+      <li>The <span class="term" data-d="A system prompt is the standing instruction for the whole conversation: Claude's role, rules and tone.">system prompt</span> sets the role.</li>
+      <li>Tools Claude may ask you to run.</li>
+      <li>The conversation so far, as alternating user and assistant turns.</li>
+      <li>The reply comes back as blocks; <code>stop_reason</code> tells you whether Claude is done or wants a tool; <code>usage</code> is what you pay for.</li>
+    </ol>
+  </div>
+
+  <h3>The agent loop, step by step</h3>
+  <div class="flow" id="flow1"></div>
+
+  <div class="cards">
+    <div class="card"><h4><span class="ic">T</span>Tool use</h4><p>You describe tools (name, description, input schema). Claude asks for one; your code runs it and returns a <code>tool_result</code>. The SDK's Tool Runner does the loop for you.</p></div>
+    <div class="card"><h4><span class="ic">T</span>Thinking</h4><p>Extended thinking gives Claude room to reason before answering. Worth it on hard problems; costs tokens and time.</p></div>
+    <div class="card"><h4><span class="ic">E</span>Extend the agent</h4><p>Built-in tools that run on Anthropic's side (web search, web fetch, code execution), Skills, MCP servers, and context management for long runs.</p></div>
+    <div class="card"><h4><span class="ic">M</span>Managed Agents</h4><p>Anthropic runs the loop in a sandbox; you consume an event stream. Choose them over your own loop when you'd rather not host and maintain it.</p></div>
+    <div class="card"><h4><span class="ic">C</span>Cost control</h4><p>Workspaces, spend limits and the Console <span class="term" data-d="The Workbench is a page in the Claude Console where you can try prompts and settings against a model before writing code.">Workbench</span>. Test models on your own examples before you commit.</p></div>
+  </div>
+  <div class="quiz" data-q="m3"></div>
+  <div class="done-row"><p>Finished module 3? Next: module 4.</p><button class="btn" type="button" data-m="3">Mark as done</button></div>
+</div></section>
+
+<!-- ============ M4 ============ -->
+<section class="mod" id="m4"><div class="wrap">
+  <div class="mhead"><div><div class="mh"><span class="num">4</span><span class="time">· about 7 min</span><span class="src c">From the course outline</span></div>
+  <h2>Claude Code 101: an agent that works in your codebase</h2>
+  <p class="lead">Unlike a chat window, Claude Code reads files, runs commands and edits code itself, in a loop: gather context, act, check. You set how much it can do without asking. It runs in the terminal, VS Code, JetBrains, Claude Desktop and on the web.</p>
+  <div class="key"><span>In one line</span><p>Claude Code acts in your repo in a loop. Explore and plan before it codes, keep the context clean, and customise it with CLAUDE.md, subagents, skills, MCP and hooks.</p></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 320 240" role="img" aria-label="A terminal and the four-step workflow"><rect class="pp" x="30" y="30" width="260" height="150" rx="14" fill="#0f1530"/><circle cx="48" cy="46" r="4" fill="#8aa6ff"/><circle cx="62" cy="46" r="4" fill="#ff9a7a"/><circle cx="76" cy="46" r="4" fill="#7fd8a8"/><rect class="type" style="animation-delay:0.3s" x="48" y="66" width="150" height="8" rx="4" fill="#ffc83d"/><rect class="type" style="animation-delay:0.8s" x="48" y="86" width="200" height="8" rx="4" fill="#dbe2ff"/><rect class="type" style="animation-delay:1.3s" x="48" y="106" width="120" height="8" rx="4" fill="#7fd8a8"/><rect class="type" style="animation-delay:1.8s" x="48" y="126" width="180" height="8" rx="4" fill="#dbe2ff"/><rect class="type" style="animation-delay:2.3s" x="48" y="146" width="90" height="8" rx="4" fill="#ffc83d"/><rect class="blink" x="48" y="166" width="9" height="10" fill="#ffc83d"/><g class="pp" style="animation-delay:2.6s"><rect x="30" y="196" width="62" height="26" rx="13" fill="var(--zone)"/><text x="61" y="213" text-anchor="middle">Explore</text></g><g class="pp" style="animation-delay:2.9s"><rect x="97" y="196" width="62" height="26" rx="13" fill="var(--zone)"/><text x="128" y="213" text-anchor="middle">Plan</text></g><g class="pp" style="animation-delay:3.2s"><rect x="164" y="196" width="62" height="26" rx="13" fill="var(--zone)"/><text x="195" y="213" text-anchor="middle">Code</text></g><g class="pp" style="animation-delay:3.5s"><rect x="231" y="196" width="62" height="26" rx="13" fill="var(--zone)"/><text x="262" y="213" text-anchor="middle">Commit</text></g></svg></div></div>
+
+  <h3>The core workflow: Explore → Plan → Code → Commit</h3>
+  <div class="chat" id="chat1">
+    <div class="msgs"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" data-a="next">Next message</button><button class="btn ghost" data-a="all">Play all</button><button class="btn ghost" data-a="reset">Replay</button><span class="cnt" style="font-size:14px;color:var(--mut)"></span></div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>Three ways to drive it</h3>
+      <div class="steps">
+        <div class="step"><b>Approval</b><span>Asks before each edit or command. Safest start.</span></div>
+        <div class="step"><b>Auto-accept</b><span>Applies edits without asking. For trusted, scoped work.</span></div>
+        <div class="step"><b>Plan Mode</b><span>Reads and plans only, no changes. Use before big work.</span></div>
+      </div>
+      <p style="font-size:14px;color:var(--mut)">Shift+Tab cycles between them.</p>
+      <h3>Keep context clean</h3>
+      <div class="badge" style="display:grid;gap:8px">
+        <div class="card"><code>/context</code> &nbsp;see what's filling the window</div>
+        <div class="card"><code>/compact</code> &nbsp;summarise the session so far and keep going</div>
+        <div class="card"><code>/clear</code> &nbsp;start fresh for an unrelated task</div>
+      </div>
+    </div>
+    <div>
+      <h3>Five ways to customise</h3>
+      <div class="cards" style="grid-template-columns:minmax(0,1fr);margin-top:0">
+        <div class="card"><h4><span class="ic">C</span>CLAUDE.md</h4><p>Project memory loaded every session: commands, conventions, gotchas. <code>/init</code> drafts one.</p></div>
+        <div class="card"><h4><span class="ic">S</span><span class="term" data-d="A subagent is a helper Claude with its own context window, prompt and tools. The main session hands it a job and gets back only the result, so the main context stays clean.">Subagents</span></h4><p>Delegate a side task (search, review) without cluttering the main context.</p></div>
+        <div class="card"><h4><span class="ic">S</span>Skills</h4><p>Reusable procedures Claude loads when relevant (module 7).</p></div>
+        <div class="card"><h4><span class="ic">M</span>MCP</h4><p>Connect outside tools and data (module 6).</p></div>
+        <div class="card"><h4><span class="ic">H</span><span class="term" data-d="A hook is a script that runs automatically at a set moment, for example before a tool runs or when Claude stops. It always runs, unlike an instruction Claude might forget.">Hooks</span></h4><p>Deterministic scripts: format after edits, block risky commands, send notifications.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="quiz" data-q="m4"></div>
+  <div class="done-row"><p>Finished module 4? Next: module 5.</p><button class="btn" type="button" data-m="4">Mark as done</button></div>
+</div></section>
+
+<!-- ============ M5 ============ -->
+<section class="mod" id="m5"><div class="wrap">
+  <div class="mhead"><div><div class="mh"><span class="num">5</span><span class="time">· about 6 min</span><span class="src c">From the course outline</span></div>
+  <h2>Claude Code in Action: long, hands-off runs you can trust</h2>
+  <p class="lead">Past single prompts: four skills for letting Claude work longer with less watching. Steer the work, configure Claude, automate repeat work, and verify and share.</p>
+  <div class="key"><span>In one line</span><p>The less you watch a run, the more you verify. Steer with plan mode and rewind, enforce rules with hooks, and automate with routines and headless mode.</p></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 320 240" role="img" aria-label="A trust dial"><path class="st d" pathLength="1" d="M60 170 A100 100 0 0 1 260 170" style="stroke-width:14;stroke:var(--zone)"/><path class="st d" pathLength="1" d="M60 170 A100 100 0 0 1 260 170" style="stroke-width:14;stroke:url(#g5);animation-delay:.4s"/><defs><linearGradient id="g5"><stop offset="0" stop-color="#7fd8a8"/><stop offset=".5" stop-color="#ff9a7a"/><stop offset="1" stop-color="#8aa6ff"/></linearGradient></defs><g class="needle"><line x1="160" y1="170" x2="160" y2="88" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g><circle cx="160" cy="170" r="9" fill="var(--ink)"/><text class="t2" x="60" y="198" text-anchor="middle">watched</text><text class="t2" x="260" y="198" text-anchor="middle">unwatched</text><text x="160" y="224" text-anchor="middle" style="font:500 18px Newsreader,serif;fill:var(--ink)">less watching, more verifying</text></svg></div></div>
+
+  <div class="cards">
+    <div class="card"><h4><span class="ic">S</span>Steer</h4><p>Scope with plan mode. Direct compaction so the summary keeps what matters (<code>/compact keep the API decisions</code>). Use the rewind menu to roll back a wrong turn. Choose hands-on steering or an autonomous goal or loop run.</p></div>
+    <div class="card"><h4><span class="ic">C</span>Configure</h4><p>A lean CLAUDE.md that Claude actually follows. Package checks as verification skills. Pick a permission mode per job. Enforce non-negotiables with hooks.</p></div>
+    <div class="card"><h4><span class="ic">A</span>Automate</h4><p>Schedule prompts as routines on Anthropic's infrastructure. Headless mode (<code>claude -p</code>) for your own pipelines. Managed code review and the GitHub Action for pull requests.</p></div>
+    <div class="card"><h4><span class="ic">V</span>Verify &amp; share</h4><p>Check harder the less you watched. Gate turns on real test results with hooks. Package a trusted setup as a plugin the team can install.</p></div>
+  </div>
+
+  <div class="panel">
+    <h4>Trust dial: how much did you watch?</h4>
+    <p style="font-size:15px">The course's rule: verification scales with how little you supervised. Move the dial.</p>
+    <input type="range" id="dial" min="0" max="3" value="0" aria-label="How much you watched the run" style="width:100%">
+    <div class="row" style="justify-content:space-between;font-size:13px;color:var(--mut)"><span>Watched every step</span><span>Checked in now and then</span><span>Ran while I was away</span><span>Scheduled, nobody watching</span></div>
+    <ul class="check" id="dialList">
+      <li data-l="0">Read the diff before committing</li>
+      <li data-l="1">Run the full test suite yourself</li>
+      <li data-l="1">Ask Claude for a summary of every change and why</li>
+      <li data-l="2">A Stop hook that only lets the run finish when tests pass</li>
+      <li data-l="2">A verification skill that checks the result against the spec</li>
+      <li data-l="3">Changes land as a pull request with managed code review, never straight to main</li>
+      <li data-l="3">Locked permission mode and hooks that block risky commands</li>
+    </ul>
+  </div>
+  <div class="note"><b>Instruction vs enforcement.</b> CLAUDE.md is advice Claude usually follows. A hook is a rule that always runs. Anything non-negotiable (no pushes to main, tests must pass) belongs in a hook.</div>
+  <div class="quiz" data-q="m5"></div>
+  <div class="done-row"><p>Finished module 5? Next: module 6.</p><button class="btn" type="button" data-m="5">Mark as done</button></div>
+</div></section>
+
+<!-- ============ M6 ============ -->
+<section class="mod" id="m6"><div class="wrap">
+  <div class="mhead"><div><div class="mh"><span class="num">6</span><span class="time">· about 7 min</span><span class="src c">From the course outline</span><span class="src a">Code sample added</span></div>
+  <h2>Introduction to MCP: one plug for every outside service</h2>
+  <p class="lead">The <span class="term" data-d="Model Context Protocol: an open standard for connecting AI apps to outside tools and data. Write a server once and any MCP-aware app can use it.">Model Context Protocol</span> moves the work of defining and running tools out of your app and into dedicated MCP servers. The course builds servers and clients in Python.</p>
+  <div class="key"><span>In one line</span><p>MCP servers package tools (model-controlled), resources (app-controlled) and prompts (user-controlled) so any MCP client can use them.</p></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 320 240" role="img" aria-label="An MCP client connected to four servers"><path id="sp0" class="st d" pathLength="1" style="animation-delay:0.0s" d="M160 120 L60 60"/><path id="sp1" class="st d" pathLength="1" style="animation-delay:0.2s" d="M160 120 L260 60"/><path id="sp2" class="st d" pathLength="1" style="animation-delay:0.4s" d="M160 120 L60 180"/><path id="sp3" class="st d" pathLength="1" style="animation-delay:0.6s" d="M160 120 L260 180"/><g class="pp" style="animation-delay:0.6s"><rect x="22" y="43" width="76" height="34" rx="10" fill="#ffc83d"/><text x="60" y="64" text-anchor="middle" style="fill:#141413">Drive</text></g><circle r="5" fill="#1a4bff"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sp0"/></animateMotion></circle><g class="pp" style="animation-delay:0.8s"><rect x="222" y="43" width="76" height="34" rx="10" fill="#7fd8a8"/><text x="260" y="64" text-anchor="middle" style="fill:#141413">Tickets</text></g><circle r="5" fill="#1a4bff"><animateMotion dur="2.8s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sp1"/></animateMotion></circle><g class="pp" style="animation-delay:1.0s"><rect x="22" y="163" width="76" height="34" rx="10" fill="#ff9a7a"/><text x="60" y="184" text-anchor="middle" style="fill:#141413">Docs</text></g><circle r="5" fill="#1a4bff"><animateMotion dur="3.1s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sp2"/></animateMotion></circle><g class="pp" style="animation-delay:1.2s"><rect x="222" y="163" width="76" height="34" rx="10" fill="#8aa6ff"/><text x="260" y="184" text-anchor="middle" style="fill:#141413">CRM</text></g><circle r="5" fill="#1a4bff"><animateMotion dur="3.4s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#sp3"/></animateMotion></circle><g class="pp"><circle cx="160" cy="120" r="36" fill="var(--ink)"/><text x="160" y="117" text-anchor="middle" style="fill:var(--bg)">MCP</text><text x="160" y="132" text-anchor="middle" style="fill:var(--bg);font-size:10px;font-weight:500">client</text></g></svg></div></div>
+
+  <h3>Follow one question through MCP</h3>
+  <div class="flow" id="flow2"></div>
+
+  <h3>Three primitives, three owners</h3>
+  <div class="cards">
+    <div class="card" style="border-top:4px solid var(--co)"><h4><span class="ic">T</span>Tools</h4><p>Actions Claude decides to call, like <i>edit_document</i>.</p><span class="tag">Model-controlled</span></div>
+    <div class="card" style="border-top:4px solid var(--acc)"><h4><span class="ic">R</span>Resources</h4><p>Read-only data your app pulls in, like a document list. Direct (fixed URI) or templated (with a parameter).</p><span class="tag">App-controlled</span></div>
+    <div class="card" style="border-top:4px solid var(--ok)"><h4><span class="ic">P</span>Prompts</h4><p>Ready-made workflows a user picks, like "format this doc".</p><span class="tag">User-controlled</span></div>
+  </div>
+
+  <div class="tr">
+    <pre><span class="lbl">CODE (illustrative Python SDK)</span>mcp = <span class="f">FastMCP</span>(<span class="s">"DocumentMCP"</span>)
+
+<span class="k">@mcp.tool</span>(name=<span class="s">"read_doc"</span>, description=<span class="s">"Read a document"</span>)
+<span class="k">def</span> <span class="f">read_doc</span>(doc_id: str = Field(description=<span class="s">"Id of the doc"</span>)):
+    <span class="k">return</span> docs[doc_id]
+
+<span class="k">@mcp.resource</span>(<span class="s">"docs://documents/{doc_id}"</span>, mime_type=<span class="s">"text/plain"</span>)
+<span class="k">def</span> <span class="f">fetch_doc</span>(doc_id: str):
+    <span class="k">return</span> docs[doc_id]</pre>
+    <ol><span class="lbl">PLAIN ENGLISH</span>
+      <li>Create a server with a name.</li>
+      <li>The decorator turns a plain function into a tool. No hand-written JSON schema.</li>
+      <li>Type hints and <code>Field</code> descriptions tell Claude what to pass in.</li>
+      <li>Return the data; the SDK wraps it.</li>
+      <li>A templated resource: <code>{doc_id}</code> is filled in by the client. The MIME type tells the client how to read it.</li>
+      <li>Test it all in the browser with the MCP Server Inspector before wiring up a client.</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h4>Which primitive?</h4>
+    <div class="dnd" data-set="mcp"></div>
+  </div>
+  <div class="quiz" data-q="m6"></div>
+  <div class="done-row"><p>Finished module 6? Next: module 7.</p><button class="btn" type="button" data-m="6">Mark as done</button></div>
+</div></section>
+
+<!-- ============ M7 ============ -->
+<section class="mod" id="m7"><div class="wrap">
+  <div class="mhead"><div><div class="mh"><span class="num">7</span><span class="time">· about 6 min</span><span class="src c">From the course outline</span></div>
+  <h2>Introduction to agent skills: expertise that loads itself</h2>
+  <p class="lead">A Skill is a folder with a <code>SKILL.md</code> file: reusable instructions Claude applies automatically when a task matches. Write it once, and every session (and teammate) gets it.</p>
+  <div class="key"><span>In one line</span><p>A skill is a folder with a SKILL.md. Its description is the trigger, and progressive disclosure keeps it cheap until it's needed.</p></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 320 240" role="img" aria-label="Three layers of a skill"><g class="pp" style="animation-delay:0.3s"><rect x="85" y="40" width="150" height="46" rx="12" fill="#8aa6ff"/><text x="160" y="60" text-anchor="middle" style="fill:#141413">Name + description</text><text x="160" y="76" text-anchor="middle" style="fill:#141413;font-size:11px;font-weight:500">always loaded</text></g><g class="pp" style="animation-delay:0.8s"><rect x="60" y="98" width="200" height="46" rx="12" fill="#ffc83d"/><text x="160" y="118" text-anchor="middle" style="fill:#141413">SKILL.md body</text><text x="160" y="134" text-anchor="middle" style="fill:#141413;font-size:11px;font-weight:500">when the task matches</text></g><g class="pp" style="animation-delay:1.2s"><rect x="35" y="156" width="250" height="46" rx="12" fill="#7fd8a8"/><text x="160" y="176" text-anchor="middle" style="fill:#141413">Files + scripts</text><text x="160" y="192" text-anchor="middle" style="fill:#141413;font-size:11px;font-weight:500">only when needed</text></g><text x="160" y="226" text-anchor="middle" style="font:500 17px Newsreader,serif;fill:var(--ink)">progressive disclosure</text></svg></div></div>
+
+  <div class="grid2">
+    <div>
+      <h3>Progressive disclosure</h3>
+      <p>Skills stay cheap because Claude loads them in layers. Tap each layer.</p>
+      <div class="tabs" id="pdTabs"><button class="on" data-l="1">Session starts</button><button data-l="2">Task matches</button><button data-l="3">Detail needed</button></div>
+      <div class="layers">
+        <div class="layer on" data-l="1"><b>1 · Name + description</b><br><span style="font-size:14px">From the frontmatter. Always in context, a few dozen tokens per skill. This is what makes it trigger.</span></div>
+        <div class="layer" data-l="2"><b>2 · SKILL.md body</b><br><span style="font-size:14px">The instructions, loaded only when the description matches the task.</span></div>
+        <div class="layer" data-l="3"><b>3 · Extra files and scripts</b><br><span style="font-size:14px">Reference files read on demand. Scripts run, and only their output enters context.</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Anatomy</h3>
+      <div class="tr" style="grid-template-columns:minmax(0,1fr)">
+        <pre><span class="lbl">SKILL.md (illustrative)</span>---
+name: <span class="s">pr-review</span>
+description: <span class="s">Review a pull request for security, tests and style. Use when asked to review a PR or diff.</span>
+allowed-tools: <span class="s">Read, Grep, Bash(git diff:*)</span>
+---
+<span class="c"># Steps</span>
+1. Read the diff...
+See <span class="f">checklist.md</span> for the full checklist.</pre>
+      </div>
+      <p style="font-size:15px">The <b>description</b> is the trigger: say what it does and when to use it. <code>allowed-tools</code> limits what the skill can touch.</p>
+    </div>
+  </div>
+
+  <h3>Skill or something else?</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Feature</th><th>Loads when</th><th>Best for</th></tr></thead><tbody><tr><td data-l="Feature"><b>Skill</b></td><td data-l="Loads when">The task matches its description</td><td data-l="Best for">Repeatable procedures and expertise</td></tr><tr><td data-l="Feature"><b>CLAUDE.md</b></td><td data-l="Loads when">Every session</td><td data-l="Best for">Project facts that always apply</td></tr><tr><td data-l="Feature"><b>Hook</b></td><td data-l="Loads when">A set event, every time</td><td data-l="Best for">Rules that must never be skipped</td></tr><tr><td data-l="Feature"><b>Subagent</b></td><td data-l="Loads when">Delegated to</td><td data-l="Best for">Isolated work in its own context; can be given skills</td></tr></tbody></table></div>
+
+  <div class="steps" style="margin-top:22px">
+    <div class="step"><b>Share: repo</b><span>Commit to the project's skills folder; the team gets it on pull.</span></div>
+    <div class="step"><b>Share: plugin</b><span>Bundle skills with commands, hooks and MCP servers.</span></div>
+    <div class="step"><b>Share: enterprise</b><span>Managed settings push skills to the whole organisation.</span></div>
+  </div>
+  <div class="note"><b>Troubleshooting in one line each.</b> Won't trigger: make the description name the task and when to use it. Wrong one wins: two skills with overlapping names or descriptions are competing, so make them distinct. Runtime error: check script paths, dependencies and the allowed tools.</div>
+  <div class="quiz" data-q="m7"></div>
+  <div class="done-row"><p>Finished module 7? Next: module 8.</p><button class="btn" type="button" data-m="7">Mark as done</button></div>
+</div></section>
+
+<!-- ============ M8 ============ -->
+<section class="mod" id="m8"><div class="wrap">
+  <div class="mhead"><div><div class="mh"><span class="num" style="background:#e0461a">8</span><span class="time">· about 6 min</span><span class="src a">Partner-only course: built from its description + public material</span></div>
+  <h2>Delivery Methodology: from use case to measured value</h2>
+  <p class="lead">The course description names six parts of delivery: qualify use cases for ROI, design pilots, capture baselines, manage adoption, enable champions, and avoid common failure modes. Here's that sequence as a working method.</p>
+  <div class="key"><span>In one line</span><p>Qualify use cases for ROI, capture a baseline, run a narrow pilot, and let champions drive adoption.</p></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 320 240" role="img" aria-label="A funnel from use cases to a pilot"><path class="st d" pathLength="1" d="M50 50 L270 50 L190 140 L190 190 L130 190 L130 140 Z"/><circle class="fall" style="animation-delay:0.0s" cx="70" cy="30" r="6" fill="#8aa6ff"/><circle class="fall" style="animation-delay:0.3s" cx="90" cy="30" r="6" fill="#ffc83d"/><circle class="fall" style="animation-delay:0.6s" cx="110" cy="30" r="6" fill="#7fd8a8"/><circle class="fall" style="animation-delay:0.9s" cx="130" cy="30" r="6" fill="#ff9a7a"/><circle class="fall" style="animation-delay:1.2s" cx="150" cy="30" r="6" fill="#8aa6ff"/><circle class="fall" style="animation-delay:1.5s" cx="170" cy="30" r="6" fill="#ffc83d"/><circle class="fall" style="animation-delay:1.8s" cx="190" cy="30" r="6" fill="#7fd8a8"/><circle class="fall" style="animation-delay:2.1s" cx="210" cy="30" r="6" fill="#ff9a7a"/><circle class="fall" style="animation-delay:2.4s" cx="230" cy="30" r="6" fill="#8aa6ff"/><circle class="fall" style="animation-delay:2.7s" cx="250" cy="30" r="6" fill="#ffc83d"/><g class="pp" style="animation-delay:1.4s"><rect x="112" y="198" width="96" height="30" rx="15" fill="#1a4bff"/><text x="160" y="218" text-anchor="middle" style="fill:#fff">pilot</text></g><text class="t2" x="160" y="76" text-anchor="middle">use cases → ROI → baseline</text></svg></div></div>
+
+  <div class="steps">
+    <div class="step"><b>1 Qualify</b><span>Frequent, time-heavy, checkable work with a clear owner.</span></div>
+    <div class="step"><b>2 Baseline</b><span>Measure today first: time per task, cycle time, errors.</span></div>
+    <div class="step"><b>3 Pilot</b><span>Small group, fixed weeks, success criteria agreed up front.</span></div>
+    <div class="step"><b>4 Champions</b><span>Respected users who share wins and help peers.</span></div>
+    <div class="step"><b>5 Adoption</b><span>Track usage and outcomes, remove blockers, expand.</span></div>
+  </div>
+
+  <div class="panel">
+    <h4>Use-case qualifier</h4>
+    <p style="font-size:15px">Rough first-pass sizing. Our own illustration, not the course's formula.</p>
+    <div class="ctl">
+      <label class="f">People doing this task: <span id="vU">40</span><input type="range" id="qU" min="5" max="500" step="5" value="40"></label>
+      <label class="f">Times per person per week: <span id="vF">5</span><input type="range" id="qF" min="1" max="30" value="5"></label>
+      <label class="f">Minutes saved each time: <span id="vM">20</span><input type="range" id="qM" min="1" max="120" value="20"></label>
+      <label class="f">Easy to check the output? <span id="vC">Yes</span><input type="range" id="qC" min="0" max="2" value="2"></label>
+    </div>
+    <div class="row" style="margin-top:12px;gap:28px">
+      <div><div class="big" id="qH">0</div><span style="font-size:14px">hours saved a year</span></div>
+      <div><div class="big" id="qV">-</div><span style="font-size:14px" id="qT">verdict</span></div>
+    </div>
+  </div>
+
+  <h3>Failure modes to avoid</h3>
+  <div class="cards">
+    <div class="card"><h4><span class="ic">N</span>No baseline</h4><p>Without a "before" number, nobody can prove the "after".</p></div>
+    <div class="card"><h4><span class="ic">B</span>Boiling the ocean</h4><p>A pilot with ten use cases proves none. Start narrow.</p></div>
+    <div class="card"><h4><span class="ic">L</span>Licences, not change</h4><p>Handing out seats with no training or champions leads to low use.</p></div>
+    <div class="card"><h4><span class="ic">N</span>No owner</h4><p>Every use case needs a business owner who cares about the result.</p></div>
+  </div>
+  <div class="note"><b>Added, not from the course:</b> the failure-mode examples and step details are common delivery practice, written here to fill in the course's six named topics.</div>
+  <div class="quiz" data-q="m8"></div>
+  <div class="done-row"><p>Finished module 8? Next: module 9.</p><button class="btn" type="button" data-m="8">Mark as done</button></div>
+</div></section>
+
+<!-- ============ M9 ============ -->
+<section class="mod" id="m9"><div class="wrap">
+  <div class="mhead"><div><div class="mh"><span class="num" style="background:#e0461a">9</span><span class="time">· about 5 min</span><span class="src a">Partner-only course: built from its description + public material</span></div>
+  <h2>Driving enterprise adoption: three phases</h2>
+  <p class="lead">The course presents a three-phase framework that goes from technical setup to lasting adoption. Its phase names aren't public, so we label them Set up, Activate and Sustain, and fill in the setup phase from Anthropic's public course <i>Deploying Claude Enterprise with Confidence</i>.</p>
+  <div class="key"><span>In one line</span><p>Adoption runs from setup to activation to lasting use. Setup is five decisions: Structure &amp; Identity, Access, Governance, Spend and Visibility.</p></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 320 240" role="img" aria-label="Adoption rising through three phases"><path class="st d" pathLength="1" d="M30 200 C 100 195, 120 150, 160 120 S 230 50, 290 40"/><g class="pp" style="animation-delay:0.6s"><circle cx="70" cy="192" r="9" fill="#8aa6ff"/><text x="70" y="176" text-anchor="middle">Set up</text></g><g class="pp" style="animation-delay:1.1s"><circle cx="160" cy="120" r="9" fill="#ffc83d"/><text x="160" y="104" text-anchor="middle">Activate</text></g><g class="pp" style="animation-delay:1.6s"><circle cx="262" cy="46" r="9" fill="#7fd8a8"/><text x="262" y="30" text-anchor="middle">Sustain</text></g><text class="t2" x="160" y="228" text-anchor="middle">time →</text><text class="t2" x="18" y="120" transform="rotate(-90 18 120)" text-anchor="middle">adoption →</text></svg></div></div>
+
+  <div class="panel">
+    <div class="tabs" id="phTabs"><button class="on" data-p="0">Set up</button><button data-p="1">Activate</button><button data-p="2">Sustain</button></div>
+    <div id="phBody"></div>
+  </div>
+
+  <h3>The five setup decisions (public rollout course)</h3>
+  <div class="steps">
+    <div class="step"><b>Structure &amp; Identity</b><span>One organisation or many; the groups people sit in.</span></div>
+    <div class="step"><b>Access</b><span>Which surfaces and connectors each group gets.</span></div>
+    <div class="step"><b>Governance</b><span>Who may create and share customisations.</span></div>
+    <div class="step"><b>Spend</b><span>Caps and how spend is managed.</span></div>
+    <div class="step"><b>Visibility</b><span>What you can measure; adoption signals.</span></div>
+  </div>
+  <p style="font-size:15px">That course takes them in this order because each depends on the one before, and gives every decision an owner in a written rollout plan.</p>
+  <div class="quiz" data-q="m9"></div>
+  <div class="done-row"><p>Finished module 9? Next: the cheat sheet.</p><button class="btn" type="button" data-m="9">Mark as done</button></div>
+</div></section>
+
+<!-- ============ CHEAT ============ -->
+<section class="mod" id="cheat"><div class="wrap">
+  <h2>One-page cheat sheet</h2>
+  <p class="lead">Must-know points per course, plus a recognition cue: when a question looks like this, think that.</p>
+  <div class="cs">
+    <div class="card"><h4><span class="ic">1</span>AI Fluency</h4><ul><li>4Ds: Delegation, Description, Discernment, Diligence</li><li>Modes: automation, augmentation, agency</li><li>Discernment for builders = code + UX review</li></ul><div class="cue"><b>Cue:</b> "who is responsible for what shipped?" → Diligence</div></div>
+    <div class="card"><h4><span class="ic">2</span>Foundations</h4><ul><li>Four decisions: entry point, features, model, context</li><li>Opus hardest, Sonnet balanced, Haiku fast and cheap</li><li>Claude only knows what's in context</li></ul><div class="cue"><b>Cue:</b> "great prompt, poor answer" → check the other three decisions</div></div>
+    <div class="card"><h4><span class="ic">3</span>Platform 101</h4><ul><li>Request: model, max_tokens, system, messages, tools</li><li><code>stop_reason: tool_use</code> → run tool, send <code>tool_result</code></li><li>Built-in tools, Skills, MCP, context management</li><li>Managed Agent = Anthropic runs the loop</li></ul><div class="cue"><b>Cue:</b> "don't want to host the loop" → Managed Agents</div></div>
+    <div class="card"><h4><span class="ic">4</span>Claude Code 101</h4><ul><li>Explore → Plan → Code → Commit</li><li>Approval, auto-accept, Plan Mode (Shift+Tab)</li><li><code>/context</code> <code>/compact</code> <code>/clear</code></li><li>CLAUDE.md, subagents, skills, MCP, hooks</li></ul><div class="cue"><b>Cue:</b> "context getting cluttered by a side search" → subagent</div></div>
+    <div class="card"><h4><span class="ic">5</span>Code in Action</h4><ul><li>Steer · Configure · Automate · Verify &amp; share</li><li>Rewind menu undoes a wrong turn</li><li>Headless <code>claude -p</code>; routines; GitHub Action</li><li>Plugins share a trusted setup</li></ul><div class="cue"><b>Cue:</b> "nobody watched the run" → verify more, gate on tests</div></div>
+    <div class="card"><h4><span class="ic">6</span>MCP</h4><ul><li>Tools: model-controlled</li><li>Resources: app-controlled, read-only, direct or templated</li><li>Prompts: user-controlled</li><li>Python decorators + Field; test with Inspector</li></ul><div class="cue"><b>Cue:</b> "user picks a ready workflow from a menu" → prompt</div></div>
+    <div class="card"><h4><span class="ic">7</span>Agent skills</h4><ul><li>Folder + SKILL.md with name and description</li><li>Description is the trigger</li><li>3 layers: metadata → body → files and scripts</li><li>Share via repo, plugin, enterprise settings</li></ul><div class="cue"><b>Cue:</b> "skill never fires" → rewrite the description</div></div>
+    <div class="card"><h4><span class="ic">8</span>Delivery</h4><ul><li>Qualify for ROI → baseline → pilot → champions → adoption</li><li>Baseline before the pilot starts</li><li>Avoid: no baseline, too broad, no owner</li></ul><div class="cue"><b>Cue:</b> "can't prove value" → baseline was missed</div></div>
+    <div class="card"><h4><span class="ic">9</span>Adoption</h4><ul><li>Three phases: setup → activation → sustained use</li><li>Setup decisions: Structure &amp; Identity, Access, Governance, Spend, Visibility</li><li>Adoption signals feed the next expansion</li></ul><div class="cue"><b>Cue:</b> "who gets which connectors?" → Access decision</div></div>
+  </div>
+</div></section>
+
+<!-- ============ MOCK ============ -->
+<section class="mod" id="mock"><div class="wrap">
+  <h2>Mock test: 24 scenario questions</h2>
+  <p class="lead">New questions, not repeats of the module quizzes. Answer all, then submit for your score, a per-course breakdown and a review of what you missed.</p>
+  <p id="mockMeta" style="font-size:14px;color:var(--mut)"></p>
+  <div class="mbar"><span id="mockCount" style="font-size:14px;font-weight:600;white-space:nowrap">0 of 24 answered</span><div class="meter"><div id="mockBar" style="width:0"></div></div></div>
+  <div id="mockQ"></div>
+  <div class="row"><button class="btn" id="mockGo">Submit answers</button><button class="btn ghost" id="mockAgain">New attempt (shuffled)</button><span id="mockLeft" style="font-size:14px;color:var(--mut)"></span></div>
+  <div class="res" id="mockRes"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Independent study guide.</b> Not affiliated with or endorsed by Anthropic. Preparing for the Claude Certified Associate – Foundations exam? See <a href="claude-associate-one-day.html">Claude Associate in One Day</a> · <a href="index.html">AI Academia home</a></p>
+  <p>Summarised in our own words from the public outlines of six Anthropic Academy courses and the learning path's course descriptions. The three partner-only courses (2, 8, 9) are filled in from public Anthropic material and marked. Code samples are illustrative, not copied from the courses. Check the official courses before relying on a detail.</p>
+</div></footer>
+
+
+<button class="totop" id="totop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<button class="cbtn" id="cbtn" type="button" aria-expanded="false" aria-controls="cpanel"><i>AI</i><span>Ask the coach</span></button>
+<div class="cpanel" id="cpanel" role="dialog" aria-label="FDE coach chat">
+  <div class="chd"><span class="av">AI</span><div><b>FDE coach</b><small>Answers from this guide</small></div><button type="button" id="cclose" aria-label="Close chat">×</button></div>
+  <div class="clog" id="clog" aria-live="polite"></div>
+  <div class="cchips" id="cchips"></div>
+  <form class="cin" id="cform"><input id="cq" type="text" autocomplete="off" placeholder="Ask about any module" aria-label="Your question"><button type="submit">Send</button></form>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- tooltips ---------- */
+let tip=null;
+function hideTip(){if(tip){tip.remove();tip=null}}
+function showTip(el){hideTip();tip=document.createElement('div');tip.className='tip';tip.textContent=el.dataset.d;document.body.appendChild(tip);
+  const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8)),y=r.top-h-8;if(y<64)y=r.bottom+8;
+  tip.style.left=x+'px';tip.style.top=y+'px'}
+$$('.term').forEach(t=>{t.tabIndex=0;t.addEventListener('mouseenter',()=>showTip(t));t.addEventListener('mouseleave',hideTip);t.addEventListener('focus',()=>showTip(t));t.addEventListener('blur',hideTip);t.addEventListener('click',e=>{e.stopPropagation();tip?hideTip():showTip(t)})});
+document.addEventListener('click',hideTip);addEventListener('scroll',hideTip,{passive:true});
+
+/* ---------- progress + nav ---------- */
+const navLinks=$$('#nav a'),secs=navLinks.map(a=>$(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)cur=i});navLinks.forEach((a,i)=>a.classList.toggle('on',i===cur))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- quizzes ---------- */
+const Q={
+m1:[
+ {s:"You ask Claude to build a signup form. It works in the demo, but you haven't read the code.",q:"Which D are you skipping before you ship it?",o:["Delegation","Description","Discernment","Nothing, the demo passed"],a:2,r:"Right. Discernment means judging the output itself: reading the code for security holes and edge cases, not trusting the demo.",w:"Not quite. You've already delegated and described. What's missing is judging the result, which is Discernment."},
+ {s:"Claude keeps returning a generic landing page.",q:"What's the most likely fix?",o:["Switch to a different AI tool","Describe the product, the audience and the style you want, with an example","Ask the same thing again","Turn on agency mode"],a:1,r:"Yes. Generic output usually means a thin description. Say what, for whom, how and what good looks like.",w:"Try Description first: say what you want, for whom, and show an example of good."},
+ {s:"Your team shipped an AI-written feature and a customer asks whether AI was involved.",q:"Which habit covers your answer?",o:["Diligence: be transparent and stand behind it","Delegation","Discernment","None, it doesn't matter"],a:0,r:"Correct. Diligence covers transparency about AI's role and owning what you deploy.",w:"This is Diligence: being open about AI's part and taking responsibility for what ships."}],
+m2:[
+ {s:"A consultant uses a brilliant prompt in a blank chat to analyse a client's 300-page policy set, and the answer is shallow.",q:"Which decision most likely capped the quality?",o:["The model","Context: the policies were never given to Claude","The entry point","Nothing, prompts are everything"],a:1,r:"Right. Claude can only reason over what's in its context. Load the documents, for example into a Project.",w:"Look at context. If the policies aren't loaded, no prompt can make up for it."},
+ {s:"You need to classify 2 million short support tickets overnight, cheaply.",q:"Which model is the natural first choice?",o:["Opus","Haiku","Whatever is newest","Sonnet with maximum thinking"],a:1,r:"Yes. High volume, simple task, cost-sensitive: Haiku. Test on a sample to confirm quality.",w:"For huge volume and a simple task, start with Haiku and check a sample."},
+ {s:"A developer wants Claude to refactor code across a 40-file repository.",q:"Which entry point fits best?",o:["Claude app chat with pasted files","Claude Code in the repo","An image generation tool","A spreadsheet"],a:1,r:"Correct. Claude Code works directly in the codebase: it reads, edits and runs tests.",w:"For multi-file code work, use Claude Code, which can read and change the repo itself."}],
+m3:[
+ {s:"Your API call comes back with stop_reason \"tool_use\".",q:"What should your code do next?",o:["Show the reply to the user and stop","Run the requested tool and send the result back as a tool_result","Raise max_tokens and retry","Switch models"],a:1,r:"Right. That's the agent loop: run the tool, return the result, and call Claude again until it ends its turn.",w:"tool_use means Claude is waiting on you: run the tool, send a tool_result, call again."},
+ {s:"A startup wants an agent but has no one to host or maintain the loop and sandbox.",q:"What does the course suggest weighing?",o:["A Managed Agent run by Anthropic","Writing their own loop anyway","Skipping tools entirely","Using the Workbench in production"],a:0,r:"Yes. The course closes on choosing between your own loop and a Managed Agent, where Anthropic runs the sandbox and you read an event stream.",w:"Look at Managed Agents: Anthropic runs the loop and sandbox for you."},
+ {s:"Your agent needs live facts from the web and you don't want to build a scraper.",q:"What's the quickest route?",o:["A built-in tool such as web search","Fine-tuning","A bigger context window","Extended thinking"],a:0,r:"Right. Built-in tools like web search and web fetch run on Anthropic's side; you just enable them.",w:"Built-in tools (web search, web fetch, code execution) do this without your own code."}],
+m4:[
+ {s:"You're about to change the payment flow, which touches many files you don't know well.",q:"What's the best first move?",o:["Auto-accept and let it run","Plan Mode: have Claude explore and propose a plan first","Write the code yourself","/clear"],a:1,r:"Yes. Explore and Plan before Code. Plan Mode reads without changing anything.",w:"Start in Plan Mode so Claude explores and proposes before touching files."},
+ {s:"Claude keeps forgetting to use pnpm instead of npm in this repo.",q:"Where does that rule belong?",o:["Retype it every session","CLAUDE.md","A subagent","/compact"],a:1,r:"Right. CLAUDE.md is loaded every session: perfect for project conventions.",w:"Project conventions that always apply go in CLAUDE.md."},
+ {s:"Every edited file must be auto-formatted, without fail.",q:"Which feature guarantees it?",o:["A line in CLAUDE.md","A hook that runs after edits","A skill","Asking nicely"],a:1,r:"Correct. A hook runs every time at a set event. Instructions can be missed; hooks can't.",w:"Use a hook: it's deterministic, unlike instructions."}],
+m5:[
+ {s:"Twenty minutes in, Claude took a wrong approach and edited several files.",q:"Fastest way back?",o:["git reset everything","Use the rewind menu to return to the checkpoint before the wrong turn","Start a new project","Keep going and fix later"],a:1,r:"Yes. Rewind rolls code and conversation back to an earlier point.",w:"The rewind menu exists for exactly this: go back to before the wrong turn."},
+ {s:"You want Claude to triage new issues inside your own CI pipeline.",q:"Which mode fits?",o:["Interactive terminal session","Headless mode (claude -p)","Plan Mode","A Project in the Claude app"],a:1,r:"Right. Headless mode runs Claude Code non-interactively inside your own scripts and pipelines.",w:"For your own pipelines, use headless mode, which needs no one at the keyboard."},
+ {s:"A run worked overnight with nobody watching.",q:"Per the course, how much should you verify?",o:["Less, it ran fine","More: verification scales with how little you watched","Only spot-check the commit message","None if the tests compiled"],a:1,r:"Correct. The less you supervised, the more you verify: tests, review, gated hooks.",w:"Verification should grow as supervision shrinks."}],
+m6:[
+ {s:"Your app shows users a list of their documents to attach to the chat.",q:"Which MCP primitive fits?",o:["Tool","Resource","Prompt","Hook"],a:1,r:"Yes. Resources are app-controlled, read-only data the app pulls in.",w:"The app is fetching read-only data: that's a resource."},
+ {s:"Claude should be able to decide on its own to update a ticket's status.",q:"Which primitive?",o:["Tool","Resource","Prompt","Templated resource"],a:0,r:"Right. Tools are model-controlled actions.",w:"Claude choosing to take an action means a tool."},
+ {s:"You wrote a new MCP server and want to test a tool before building any client.",q:"What do you use?",o:["The MCP Server Inspector","Production traffic","A Claude app Project","/compact"],a:0,r:"Correct. The Inspector lets you call tools and read resources in the browser.",w:"The course uses the MCP Server Inspector to test and debug servers."}],
+m7:[
+ {s:"Your skill is installed but Claude never uses it.",q:"What do you check first?",o:["The description in the frontmatter","The font","The model's temperature","The scripts folder"],a:0,r:"Yes. The description is the trigger. Make it name the task and when to use it.",w:"Start with the description: it's what Claude matches against the task."},
+ {s:"Your skill ships a 2,000-line data-cleaning script.",q:"How much of that script fills the context when it runs?",o:["All 2,000 lines every session","Only the script's output","Half","The script can't run in a skill"],a:1,r:"Right. Scripts run without being loaded into context; only their output comes back.",w:"Scripts execute outside the context; only their output is read."},
+ {s:"Your whole company should get the same compliance-review skill.",q:"Best way to distribute it?",o:["Email the file","Enterprise managed settings or a plugin","Paste it into each chat","CLAUDE.md in one repo"],a:1,r:"Yes. Managed settings deploy organisation-wide; plugins bundle it for install.",w:"For organisation-wide rollout, use managed settings or a plugin."}],
+m8:[
+ {s:"The client wants to start the pilot Monday and measure \"later\".",q:"What do you insist on first?",o:["A bigger licence order","A baseline of today's numbers","A launch party","More use cases"],a:1,r:"Right. Without a baseline you can't show the improvement.",w:"Capture the baseline first, or the pilot can't prove value."},
+ {s:"Two candidate use cases: a rare, judgement-heavy board memo, or daily first-draft replies for 200 support agents.",q:"Which qualifies better for a first pilot?",o:["The board memo","The daily support drafts","Neither","Both at once"],a:1,r:"Yes. High frequency, many users and easy-to-check output give clear ROI fast.",w:"Frequency × users × checkability usually favours the support drafts."},
+ {s:"Usage drops after week two of the pilot.",q:"Which lever does the course highlight?",o:["Enable champions in the team","Cancel the pilot","Switch vendor","Add more features"],a:0,r:"Correct. Champions model good use, share wins and help peers through blockers.",w:"Champions are the named lever for adoption."}],
+m9:[
+ {s:"Finance asks who decides how much each department can spend on Claude.",q:"Which setup decision is that?",o:["Visibility","Spend","Access","Governance"],a:1,r:"Right. Spend covers caps and how spend is managed.",w:"That's the Spend decision."},
+ {s:"Legal wants the HR group to have no connectors to the CRM.",q:"Which decision?",o:["Access","Structure &amp; Identity","Visibility","Spend"],a:0,r:"Yes. Access decides which surfaces and connectors each group gets.",w:"Which surfaces and connectors a group gets is Access."},
+ {s:"Setup is done and seats are live, but you need to know whether adoption is real.",q:"What do you look at?",o:["Adoption signals under Visibility","The licence invoice","Only the CEO's opinion","Nothing, setup was the hard part"],a:0,r:"Correct. Visibility covers what you can measure, including adoption signals, which drive the sustain phase.",w:"Use Visibility: measure adoption signals to steer the next phase."}]
+};
+function mix(n){return [...Array(n).keys()].map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
+function buildQuiz(el,list,title){
+  el.innerHTML=(title?'<h4>'+title+'</h4>':'')+list.map((x,i)=>'<div class="qb" data-i="'+i+'">'+(x.s?'<span class="sc">Scenario</span><p style="margin:0 0 4px">'+x.s+'</p>':'')+'<div class="qq">'+x.q+'</div>'+mix(x.o.length).map(j=>'<button class="opt" data-j="'+j+'">'+x.o[j]+'</button>').join('')+'<div class="fb"></div></div>').join('');
+  el.querySelectorAll('.qb').forEach(b=>{const x=list[+b.dataset.i];b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+    if(b.dataset.done)return;b.dataset.done=1;const j=+o.dataset.j,fb=b.querySelector('.fb');
+    b.querySelector('.opt[data-j="'+x.a+'"]').classList.add('ok');if(j!==x.a)o.classList.add('no');
+    fb.className='fb '+(j===x.a?'ok':'no');fb.textContent=(j===x.a?'✓ ':'✗ ')+(j===x.a?x.r:x.w)})});
+  const rb=document.createElement('button');rb.className='btn ghost';rb.textContent='Reset quiz';rb.style.marginTop='10px';rb.onclick=()=>buildQuiz(el,list,title);el.appendChild(rb);
+}
+$$('.quiz').forEach(el=>buildQuiz(el,Q[el.dataset.q],'Check yourself: 3 scenarios'));
+
+/* ---------- tap-to-match ---------- */
+const D={
+ d4:{chips:["Delegation","Description","Discernment","Diligence"],zones:[
+   ["Description","You add an example of the tone you want and the exact output format."],
+   ["Delegation","You decide AI drafts test cases, but you keep the pricing decision."],
+   ["Diligence","You tell the client which parts of the report AI drafted."],
+   ["Discernment","You notice the generated SQL query ignores deleted records."]]},
+ mcp:{chips:["Tool","Resource","Prompt"],zones:[
+   ["Prompt","A user picks \"Summarise this meeting\" from a menu of ready workflows."],
+   ["Tool","Claude decides to create a calendar event."],
+   ["Resource","The app loads the contents of docs://documents/q3-plan into context."]]}
+};
+$$('.dnd').forEach(el=>{const d=D[el.dataset.set];let pick=null;
+  function render(){
+    const sh=[...d.zones].sort(()=>Math.random()-.5);
+    el.innerHTML='<div class="chips">'+d.chips.map(c=>'<button class="chip" data-c="'+c+'">'+c+'</button>').join('')+'</div><div class="zones">'+sh.map(z=>'<button class="zone" data-a="'+z[0]+'"><p>'+z[1]+'</p><span class="slot">Tap a chip, then here</span></button>').join('')+'</div><div class="row" style="margin-top:10px"><button class="btn" data-x="check">Check</button><button class="btn ghost" data-x="reset">Reset</button><span class="out" style="font-size:14px"></span></div>';
+    el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{el.querySelectorAll('.chip').forEach(x=>x.classList.remove('pick'));pick=c;c.classList.add('pick')});
+    el.querySelectorAll('.zone').forEach(z=>z.onclick=()=>{if(!pick)return;z.dataset.v=pick.dataset.c;z.querySelector('.slot').textContent=pick.dataset.c;z.classList.remove('ok','no');pick.classList.remove('pick');pick=null});
+    el.querySelector('[data-x=check]').onclick=()=>{let n=0;const zs=el.querySelectorAll('.zone');zs.forEach(z=>{const ok=z.dataset.v===z.dataset.a;z.classList.toggle('ok',ok);z.classList.toggle('no',!ok);if(ok)n++});el.querySelector('.out').textContent=n+' of '+zs.length+' right'+(n<zs.length?'. Red ones need another look.':'. Nicely done.')};
+    el.querySelector('[data-x=reset]').onclick=render;
+  }render()});
+
+/* ---------- flow animations ---------- */
+function flow(el,actors,steps){
+  el.innerHTML='<div class="actors">'+actors.map((a,i)=>'<div class="actor" data-i="'+i+'"><i>'+a[0]+'</i>'+a[1]+'</div>').join('')+'</div><div class="lane"><div class="pkt"></div></div><div class="flabel">Press Next step to begin.</div><div class="row"><button class="btn">Next step</button><button class="btn ghost">Restart</button><span class="cnt" style="font-size:14px;color:var(--mut)"></span></div>';
+  const [nx,rs]=el.querySelectorAll('.btn'),acts=el.querySelectorAll('.actor'),pkt=el.querySelector('.pkt'),lab=el.querySelector('.flabel'),cnt=el.querySelector('.cnt');let k=0;
+  function pos(i){const a=acts[i],base=el.querySelector('.actors').getBoundingClientRect(),r=a.getBoundingClientRect();return (r.left-base.left+r.width/2-6)+'px'}
+  function go(){if(k>=steps.length)return;const s=steps[k];acts.forEach(a=>a.classList.remove('on'));acts[s.to].classList.add('on');
+    if(s.from!=null){pkt.style.transition='none';pkt.style.left=pos(s.from);pkt.style.opacity=1;pkt.offsetWidth;pkt.style.transition='left .6s ease';pkt.style.left=pos(s.to)}else pkt.style.opacity=0;
+    lab.textContent=s.t;k++;cnt.textContent=k+' / '+steps.length;nx.disabled=k>=steps.length}
+  nx.onclick=go;rs.onclick=()=>{k=0;acts.forEach(a=>a.classList.remove('on'));pkt.style.opacity=0;lab.textContent='Press Next step to begin.';cnt.textContent='';nx.disabled=false};
+}
+flow($('#flow1'),[["U","User"],["A","Your app"],["C","Claude"],["T","Your tool"]],[
+ {to:0,t:"The user asks: where is order 812?"},
+ {from:0,to:1,t:"Your app adds the system prompt and tool list, then calls the Messages API."},
+ {from:1,to:2,t:"Claude reads the request and decides it needs data it doesn't have."},
+ {from:2,to:1,t:"Claude replies with a tool_use block (lookup_order, id 812) and stop_reason tool_use. It doesn't run the tool itself."},
+ {from:1,to:3,t:"Your code runs the tool. You stay in control of what actually executes."},
+ {from:3,to:1,t:"The tool returns: shipped, arriving Thursday."},
+ {from:1,to:2,t:"Your app sends the result back as a tool_result and calls Claude again."},
+ {from:2,to:1,t:"Claude writes the final answer; stop_reason is end_turn. The loop ends."},
+ {from:1,to:0,t:"The user sees: your order shipped and arrives Thursday. The SDK Tool Runner can do steps 4 to 7 for you."}]);
+flow($('#flow2'),[["U","User"],["H","Host app + MCP client"],["C","Claude"],["S","MCP server"],["X","Outside service"]],[
+ {to:0,t:"The user asks: what does the Q3 plan say about hiring?"},
+ {from:0,to:1,t:"The host app's MCP client has already asked the server which tools it offers (list tools)."},
+ {from:1,to:2,t:"The app sends the question plus those tool definitions to Claude."},
+ {from:2,to:1,t:"Claude asks to call read_doc with doc_id q3-plan."},
+ {from:1,to:3,t:"The MCP client sends a call-tool request to the server, over stdio or HTTP. MCP doesn't care which transport."},
+ {from:3,to:4,t:"The server talks to the real service, such as a document store."},
+ {from:4,to:3,t:"The data comes back to the server."},
+ {from:3,to:1,t:"The server returns the result to the client."},
+ {from:1,to:2,t:"The client hands the result to Claude as a tool result."},
+ {from:2,to:0,t:"Claude answers the user. Your app never had to write a schema for the document store itself."}]);
+
+/* ---------- group chat ---------- */
+const CH=[
+ [1,"You","Add rate limiting to the login endpoint."],
+ [0,"Claude","Exploring first. Reading auth routes, middleware and existing tests…"],
+ [2,"Subagent","Searched the repo: there's already a Redis client in lib/cache. No limiter yet."],
+ [0,"Claude","Plan: 1) middleware using the Redis client, 5 tries per minute per IP 2) apply to /login 3) tests for allow, block and reset. OK?"],
+ [1,"You","Yes, but 10 tries, not 5."],
+ [0,"Claude","Coding now: writing the middleware and tests, then running the suite."],
+ [3,"Hook","PostToolUse: formatter ran on 3 edited files."],
+ [0,"Claude","All 48 tests pass. Committing as \"Add login rate limiting (10/min/IP)\"."]];
+const COL=["var(--co)","#0d0f14","#0f7a43","#e0461a"];
+(function(){const el=$('#chat1'),box=el.querySelector('.msgs'),cnt=el.querySelector('.cnt');let k=0,timer=null;
+ function add(){if(k>=CH.length)return;const [c,n,t]=CH[k];const d=document.createElement('div');d.className='msg'+(c===1?' me':'');
+  d.innerHTML='<div class="av" style="background:'+COL[c]+'">'+n[0]+'</div><div class="bub"><small></small><span></span></div>';d.querySelector('small').textContent=n;d.querySelector('span').textContent=t;box.appendChild(d);k++;cnt.textContent=k+' / '+CH.length}
+ el.querySelector('[data-a=next]').onclick=add;
+ el.querySelector('[data-a=all]').onclick=()=>{clearInterval(timer);timer=setInterval(()=>{add();if(k>=CH.length)clearInterval(timer)},700)};
+ el.querySelector('[data-a=reset]').onclick=()=>{clearInterval(timer);box.innerHTML='';k=0;cnt.textContent=''};})();
+
+/* ---------- M2 ceiling ---------- */
+function ceil(){const v=$$('#ceil select').map(s=>+s.value),p=Math.round(v.reduce((a,b)=>a*b,1)*100);$('#ceilbar').style.width=p+'%';
+  const weak=['entry point','features','model','context'].filter((n,i)=>v[i]<0.85);
+  $('#ceiltxt').textContent='Quality ceiling: '+p+'%. '+(weak.length?'Weakest link: '+weak.join(', ')+'.':'All four decisions fit the task.')}
+$$('#ceil select').forEach(s=>s.onchange=ceil);ceil();
+
+/* ---------- M5 dial ---------- */
+function dial(){const v=+$('#dial').value;$$('#dialList li').forEach(l=>l.classList.toggle('off',+l.dataset.l>v))}
+$('#dial').oninput=dial;dial();
+
+/* ---------- M7 layers ---------- */
+$$('#pdTabs button').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;$$('#pdTabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.layer').forEach(x=>x.classList.toggle('on',+x.dataset.l<=l))});
+
+/* ---------- M8 qualifier ---------- */
+function qual(){const U=+$('#qU').value,F=+$('#qF').value,M=+$('#qM').value,C=+$('#qC').value;
+  $('#vU').textContent=U;$('#vF').textContent=F;$('#vM').textContent=M;$('#vC').textContent=['Hard','Somewhat','Yes'][C];
+  const h=Math.round(U*F*M*46/60);$('#qH').textContent=h.toLocaleString();
+  let v,t;if(C===0){v='Rethink';t='hard to check means risky to automate'}else if(h>=2000){v='Pilot it';t='strong candidate for a first pilot'}else if(h>=500){v='Maybe';t='worth it if it is simple to deliver'}else{v='Park it';t='too small to prove value'}
+  $('#qV').textContent=v;$('#qT').textContent=t}
+['#qU','#qF','#qM','#qC'].forEach(s=>$(s).oninput=qual);qual();
+
+/* ---------- M9 phases ---------- */
+const PH=[
+ ["Set up","Technical foundation. In the public rollout course this is five decisions in order: Structure & Identity, Access, Governance, Spend, Visibility, each with an owner and written into a rollout plan. Prerequisites and an intake process for new requests come first."],
+ ["Activate","Get people using it for real work: role-based training, starter use cases per team, champions in each group, and early wins shared widely. Added from common practice; the course's own steps aren't public."],
+ ["Sustain","Keep adoption growing: watch adoption signals, retire what isn't used, add use cases and connectors where demand shows, and revisit setup decisions when a new product arrives. Added from common practice plus the public course's lesson on new products."]];
+function ph(i){$('#phBody').innerHTML='<h4></h4><p style="font-size:15.5px"></p>';$('#phBody h4').textContent='Phase '+(i+1)+': '+PH[i][0];$('#phBody p').textContent=PH[i][1];$$('#phTabs button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+$$('#phTabs button').forEach(b=>b.onclick=()=>ph(+b.dataset.p));ph(0);
+
+/* ---------- mock test ---------- */
+const MOD=["","AI Fluency","Foundations","Platform 101","Claude Code 101","Code in Action","MCP","Agent skills","Delivery","Adoption"];
+const MK=[
+ [1,"A PM lets Claude write release notes, then publishes them unread. Which D was skipped?",["Discernment","Delegation","Description","None"],0,"Publishing unread output skips judging it: Discernment (and arguably Diligence)."],
+ [1,"Claude works on its own to triage bugs within limits you set. Which mode is that?",["Automation","Augmentation","Agency","Delegation"],2,"Working independently within set limits is agency."],
+ [1,"Before starting, you weigh whether AI is even right for a legal sign-off task. Which D?",["Delegation","Description","Discernment","Diligence"],0,"Deciding whether and what to hand to AI is Delegation."],
+ [2,"Output on a market study is thin, though you used Opus and Research. What's left to check?",["Context: what material Claude was given","Font size","The API key","Nothing"],0,"With model and features strong, the remaining ceiling is usually context."],
+ [2,"Which pairing is most sensible?",["Haiku for deep legal reasoning","Opus for routing millions of simple messages","Sonnet as a balanced default for everyday work","Any model, it makes no difference"],2,"Sonnet is the balanced default; Opus for the hardest work; Haiku for fast, high-volume tasks."],
+ [3,"Which part of a request sets Claude's standing role and rules?",["system","max_tokens","usage","stop_reason"],0,"The system prompt sets role and rules."],
+ [3,"Where does a tool requested by Claude actually execute, for a custom tool?",["In your code","Inside Claude","In the Console","It never runs"],0,"Claude asks; your code runs custom tools and returns the result."],
+ [3,"Your long-running agent is drifting past the context limit. Which course topic applies?",["Context management","Choosing a model","Your first API call","Thinking"],0,"Context management keeps long agents within limits and affordable."],
+ [4,"You want to see what's taking up the context window right now.",["/context","/clear","/init","/compact"],0,"/context shows what's filling the window."],
+ [4,"Which order does the course teach?",["Code → Plan → Explore → Commit","Explore → Plan → Code → Commit","Plan → Commit → Code","Commit → Code"],1,"Explore → Plan → Code → Commit."],
+ [4,"A big search would flood your main session's context. What helps?",["A subagent","A bigger prompt","Auto-accept","A hook"],0,"Subagents work in their own context and return only results."],
+ [5,"You want Claude to keep certain decisions when it summarises a long session.",["Direct the compaction, e.g. /compact keep the API decisions","Use /clear","Turn on Plan Mode","Add a hook"],0,"You can tell compaction what the summary must keep."],
+ [5,"How do you share a vetted set of skills, hooks and settings across a team?",["A plugin","Copy-paste","A screenshot","/compact"],0,"Plugins package a trusted setup for team install."],
+ [5,"A prompt should run every Monday morning on Anthropic's infrastructure.",["A routine","Plan Mode","A subagent","The rewind menu"],0,"Routines schedule prompts on Anthropic's infrastructure."],
+ [6,"What's the main shift MCP brings?",["Tool definition and execution move into dedicated MCP servers","Models get bigger","No more APIs","Prompts are banned"],0,"MCP moves the tool burden from your app into reusable servers."],
+ [6,"docs://documents/{doc_id} is an example of a…",["Templated resource","Direct resource","Prompt","Hook"],0,"A URI with a parameter is a templated resource."],
+ [6,"Why does a client care about a resource's MIME type?",["To know whether to parse JSON or read plain text","To pick the model","To set the price","It doesn't"],0,"MIME type tells the client how to handle the content."],
+ [7,"Which part of a skill is always in context, even when unused?",["Name and description","The full SKILL.md","Every script","Reference files"],0,"Only the metadata is always loaded."],
+ [7,"You need a rule that runs every time Claude finishes, no exceptions. Skill or hook?",["Hook","Skill","Either","Neither"],0,"Guaranteed, event-driven behaviour is a hook; skills load on relevance."],
+ [7,"How do you stop a skill from running shell commands?",["Limit it with allowed-tools","Make the description vague","Delete CLAUDE.md","Use Haiku"],0,"allowed-tools restricts what a skill can use."],
+ [8,"Which metric belongs in a baseline?",["Average minutes per task today","Number of licences bought","The vendor's logo","Next year's target only"],0,"Baselines measure how the work performs today."],
+ [8,"A pilot covering ten departments at once usually…",["Proves little because it's too broad","Is ideal","Needs no owner","Skips baselines safely"],0,"Narrow pilots with clear owners prove value; broad ones blur it."],
+ [9,"Who may create and share custom skills or projects is which setup decision?",["Governance","Spend","Structure & Identity","Visibility"],0,"Governing customisations is the Governance decision."],
+ [9,"Deciding one organisation versus several, and the groups people sit in, is…",["Structure & Identity","Access","Spend","Visibility"],0,"Structure & Identity covers organisations and groups."]
+];
+let order=[],ans={},t0=Date.now(),timer=null;
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
+function newMock(){
+  order=shuffle(MK.map((x,i)=>i));ans={};t0=Date.now();$('#mockRes').style.display='none';
+  $('#mockQ').innerHTML=order.map((qi,n)=>{const x=MK[qi];return '<div class="qb" data-q="'+qi+'"><span class="sc">Q'+(n+1)+' · '+MOD[x[0]]+'</span><div class="qq"></div>'+mix(x[2].length).map(j=>'<button class="opt" data-j="'+j+'"></button>').join('')+'<div class="fb"></div></div>'}).join('');
+  $$('#mockQ .qb').forEach(b=>{const x=MK[+b.dataset.q];b.querySelector('.qq').textContent=x[1];b.querySelectorAll('.opt').forEach(o=>{const j=+o.dataset.j;o.textContent=x[2][j];o.onclick=()=>{if(b.dataset.done)return;b.querySelectorAll('.opt').forEach(z=>z.classList.remove('sel'));o.classList.add('sel');ans[b.dataset.q]=j;left()}})});
+  $('#mockGo').disabled=false;left();
+}
+function left(){const n=Object.keys(ans).length,t=n+' of '+MK.length+' answered';$('#mockLeft').textContent=t;$('#mockCount').textContent=t;$('#mockBar').style.width=(n/MK.length*100)+'%'}
+function best(){try{return localStorage.getItem('fdeBest')}catch(e){return null}}
+function setBest(v){try{const b=+(best()||0);if(v>b)localStorage.setItem('fdeBest',v)}catch(e){}}
+function meta(){const b=best();$('#mockMeta').textContent=b?'Your best so far: '+b+' of '+MK.length+'.':'No attempts yet on this device.'}
+$('#mockGo').onclick=()=>{
+  let right=0;const per={},miss=[];
+  $$('#mockQ .qb').forEach(b=>{const qi=+b.dataset.q,x=MK[qi],j=ans[qi];b.dataset.done=1;per[x[0]]=per[x[0]]||[0,0];per[x[0]][1]++;
+    const opt=k=>b.querySelector('.opt[data-j="'+k+'"]'),fb=b.querySelector('.fb');opt(x[3]).classList.add('ok');
+    if(j===x[3]){right++;per[x[0]][0]++;fb.className='fb ok';fb.textContent='✓ '+x[4]}else{if(j!=null)opt(j).classList.add('no');fb.className='fb no';fb.textContent=(j==null?'Not answered. ':'✗ ')+x[4];miss.push(x)}});
+  const mins=Math.max(1,Math.round((Date.now()-t0)/60000)),pct=Math.round(right/MK.length*100);setBest(right);
+  const r=$('#mockRes');r.style.display='block';
+  r.innerHTML='<div class="big">'+right+' / '+MK.length+' ('+pct+'%)</div><p>'+(pct>=80?'Strong. You have the core of the path.':pct>=60?'Good base. Revisit the courses with the shortest bars.':'Worth another pass through the modules below the line.')+' About '+mins+' min.</p><h4>By course</h4>'+
+    Object.keys(per).sort((a,b)=>a-b).map(k=>'<div class="bar"><span>'+MOD[k]+'</span><div><i style="width:'+(per[k][0]/per[k][1]*100)+'%"></i></div><span>'+per[k][0]+'/'+per[k][1]+'</span></div>').join('')+
+    (miss.length?'<h4 style="margin-top:16px">Your mistake review</h4><div class="mist"></div>':'<p>No mistakes to review.</p>');
+  const m=r.querySelector('.mist');if(m)miss.forEach(x=>{const c=document.createElement('div');c.className='card';c.innerHTML='<h4></h4><p></p><p style="margin-top:6px"><b>Answer:</b> <span></span></p><a>Revisit this module</a>';c.querySelector('h4').textContent=MOD[x[0]];c.querySelector('p').textContent=x[1];c.querySelector('span').textContent=x[2][x[3]]+'. '+x[4];c.querySelector('a').href='#m'+x[0];m.appendChild(c)});
+  $('#mockGo').disabled=true;meta();r.scrollIntoView?.({block:'start'});
+};
+$('#mockAgain').onclick=()=>{newMock();$('#mock').scrollIntoView({block:'start'})};
+newMock();meta();
+
+/* ---------- done tracking ---------- */
+let DONE=[];try{DONE=JSON.parse(localStorage.getItem('fdeDone')||'[]')}catch(e){}
+function saveDone(){try{localStorage.setItem('fdeDone',JSON.stringify(DONE))}catch(e){}}
+function paintDone(){
+  for(let i=1;i<=9;i++){const d=DONE.includes(i);
+    const a=document.querySelector('#nav a[href="#m'+i+'"]');if(a)a.classList.toggle('dn',d);
+    const s=document.querySelector('.stn[data-m="'+i+'"]');if(s)s.classList.toggle('dn',d);
+    const b=document.querySelector('#m'+i+' .done-row .btn');if(b){b.classList.toggle('is',d);b.textContent=d?'✓ Done':'Mark as done'}}
+  const n=DONE.length;$('#ringTxt').textContent=n+' of 9 done';$('#ringFg').setAttribute('stroke-dashoffset',(94.25*(1-n/9)).toFixed(2));
+}
+$$('.done-row .btn').forEach(b=>b.onclick=()=>{const m=+b.dataset.m;DONE=DONE.includes(m)?DONE.filter(x=>x!==m):[...DONE,m];saveDone();paintDone();
+  if(DONE.includes(m)&&m<9){const nx=$('#m'+(m+1));if(nx)nx.scrollIntoView?.({block:'start'})}});
+paintDone();
+
+/* ---------- back to top ---------- */
+const totop=$('#totop');
+addEventListener('scroll',()=>totop.classList.toggle('show',scrollY>600),{passive:true});
+totop.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+
+/* ---------- coach knowledge base, built from the page itself ---------- */
+const KB=[];
+const clean=s=>s.replace(/\s+/g,' ').trim();
+function txt(el){const out=[];const walk=n=>{if(n.nodeType===3){out.push(n.nodeValue);return}if(n.nodeType!==1||n.classList.contains('ic')||n.classList.contains('lbl'))return;const blk=/^(H4|P|B|LI|DIV|SPAN|TD|BR)$/.test(n.tagName);if(blk)out.push(' ');n.childNodes.forEach(walk);if(blk&&n.tagName!=='SPAN')out.push(n.tagName==='H4'||n.tagName==='B'&&n.parentNode.classList.contains('step')?'. ':' ')};walk(el);return clean(out.join('')).replace(/\s+([.,:;])/g,'$1').replace(/\.\s*\./g,'.')}
+$$('section.mod').forEach(sec=>{
+  const id=sec.id,title=clean(sec.querySelector('h2')?.textContent||''),label=/^m\d$/.test(id)?'Module '+id.slice(1)+': '+title.split(':')[0]:title;
+  sec.querySelectorAll('.key p,.card,.step,.note,.layer,.lead,.tr ol,table.stack tr').forEach(el=>{
+    const h=el.querySelector('h4,b'),t=txt(el);if(t.length<25)return;
+    KB.push({t:label,body:t,head:h?txt(h):'',href:'#'+id,w:el.matches('.key p')?1.3:1})});
+});
+Object.keys(Q).forEach(k=>Q[k].forEach(x=>KB.push({t:'Module '+k.slice(1)+' quiz',body:x.s+' '+x.q.replace(/&amp;/g,'&')+' Answer: '+x.o[x.a].replace(/&amp;/g,'&')+'. '+x.r,head:'',href:'#'+k})));
+MK.forEach(m=>KB.push({t:'Module '+m[0]+': '+MOD[m[0]],body:m[1]+' Answer: '+m[2][m[3]]+'. '+m[4],head:MOD[m[0]],href:'#m'+m[0]}));
+const STOP=new Set('the a an and or of to in on for is are be with what which how do does i my me can you your it this that about when should vs versus between difference tell explain please give show'.split(' '));
+const SYN={skills:'skill',hooks:'hook',tools:'tool',resources:'resource',prompts:'prompt',subagents:'subagent',agents:'agent',models:'model',connectors:'connector',plugins:'plugin',servers:'server',baselines:'baseline',champions:'champion',pilots:'pilot',decisions:'decision',phases:'phase','4d':'4ds','4ds':'4ds',mcp:'mcp',roi:'roi',loop:'loop',looping:'loop'};
+const toks=s=>s.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>1&&!STOP.has(w)).map(w=>SYN[w]||(w.length>4?w.replace(/ies$/,'y').replace(/(ing|ed|es|s)$/,''):w));
+const KT=KB.map(k=>new Set(toks(k.body+' '+k.head))),KH=KB.map(k=>new Set(toks(k.t+' '+k.head)));
+const DF={};KT.forEach(s=>s.forEach(w=>DF[w]=(DF[w]||0)+1));
+function rank(q){const qt=[...new Set(toks(q))];return KT.map((s,i)=>{let v=0;qt.forEach(w=>{if(s.has(w))v+=Math.log(1+KB.length/DF[w])*(KH[i].has(w)?2:1)});return [v/Math.sqrt(1+s.size/50)*(KB[i].w||1),i]}).sort((a,b)=>b[0]-a[0])}
+function findKB(q){const r=rank(q);return r[0]&&r[0][0]>=1.4?KB[r[0][1]]:null}
+
+/* ---------- coach chat ---------- */
+const log=$('#clog'),panel=$('#cpanel'),cbtn=$('#cbtn'),cq=$('#cq');let sample=null;
+function say(who,text,src,acts){const m=document.createElement('div');m.className='cm '+who;m.textContent=text;
+  if(src){const a=document.createElement('a');a.className='from';a.href=src[1];a.textContent='From '+src[0]+' →';a.onclick=()=>{if(matchMedia('(max-width:600px)').matches)toggle(false)};m.appendChild(a)}
+  if(acts){const w=document.createElement('div');w.className='acts';acts.forEach(([l,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>fn(b,w);w.appendChild(b)});m.appendChild(w)}
+  log.appendChild(m);log.scrollTop=log.scrollHeight;return m}
+function quizMe(){const m=MK[Math.floor(Math.random()*MK.length)],ord=mix(m[2].length);
+  say('b','Module '+m[0]+' ('+MOD[m[0]]+'). '+m[1],null,ord.map((j,n)=>[String.fromCharCode(65+n)+'. '+m[2][j],(b,w)=>{if(w.dataset.done)return;w.dataset.done=1;
+    [...w.children].forEach((x,k)=>{if(ord[k]===m[3])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+    say('b',(j===m[3]?'Correct. ':'Not this time. ')+m[4],['module '+m[0],'#m'+m[0]],[['Another question',()=>{say('u','Quiz me');quizMe()}]])}]))}
+const CORE=$$('#cheat .card').map(c=>clean(c.textContent)).join(' | ')+' | '+$$('.key p').map(p=>clean(p.textContent)).join(' | ');
+async function askClaude(q){
+  if(!sample){say('b','Claude isn\'t available on this page right now. Try other words, or tap a suggestion.');return}
+  const th=say('b','');th.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  const hits=rank(q).slice(0,4).filter(r=>r[0]>0).map(r=>KB[r[1]].t+': '+KB[r[1]].body).join('\n');
+  const prompt='You are the coach inside a study guide that sums up the 9-course Claude Forward Deployed Engineer learning path. Answer the learner\'s question in plain text, under 130 words, no markdown, as a friendly tutor. Ground your answer in the guide notes below; if the notes do not cover it, say so briefly and give your best general explanation, clearly marked as general. Courses 2, 8 and 9 are partner-only and the guide fills them from public Anthropic material. Never claim to know real exam questions.\n\nGUIDE NOTES:\n'+CORE+'\n\nMOST RELEVANT PASSAGES:\n'+hits+'\n\nQUESTION: '+q;
+  try{const r=await sample(prompt,{cache:false,onText:({text})=>{th.textContent=text;log.scrollTop=log.scrollHeight}});
+    th.textContent=r.text.trim();const n=document.createElement('span');n.className='note2';n.textContent='Claude\'s answer, based on this guide. Check it against the module.';th.appendChild(n)}
+  catch(e){th.textContent=e&&e.code==='rate_limited'?'Claude is busy for a moment. Try again shortly.':'Claude couldn\'t answer just now. Try rewording, or tap a suggestion.'}
+  log.scrollTop=log.scrollHeight}
+function answer(q){
+  if(/\b(quiz|test me|question me|practice|ask me)\b/i.test(q)){quizMe();return}
+  if(/^(hi|hello|hey|namaste|thanks|thank you)\b/i.test(q.trim())){say('b','Happy to help. Ask about any module, or say "quiz me".');return}
+  const k=findKB(q),more=sample?[['Ask Claude for more',()=>askClaude(q)]]:null;
+  if(k)say('b',k.body,[k.t,k.href],more);
+  else if(sample)askClaude(q);
+  else say('b','I couldn\'t find that in this guide. Try other words or tap a suggestion.');
+}
+const CHIPS=[['Quiz me','quiz me'],['The 4Ds','4ds framework delegation description discernment diligence'],['Agent loop','agent loop tool_use tool_result end_turn'],['Tools vs resources vs prompts','tool resource prompt model app user controlled'],['Skill vs hook','skill hook loads when best for'],['Plan Mode','plan mode explore plan code commit'],['Qualify a use case','qualify use case roi pilot baseline'],['Five setup decisions','structure identity access governance spend visibility']];
+$('#cchips').innerHTML=CHIPS.map((c,i)=>'<button type="button" data-i="'+i+'">'+c[0]+'</button>').join('');
+$('#cchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=CHIPS[+b.dataset.i];say('u',c[0]);answer(c[1])};
+$('#cform').onsubmit=e=>{e.preventDefault();const q=cq.value.trim();if(!q)return;cq.value='';say('u',q);answer(q)};
+let greeted=false;
+function toggle(open){panel.classList.toggle('open',open);document.body.classList.toggle('chat-open',open);cbtn.setAttribute('aria-expanded',open);cbtn.querySelector('span').textContent=open?'Close coach':'Ask the coach';
+  if(open&&!greeted){greeted=true;say('b','Hi, I\'m your FDE coach. Ask me about any of the nine courses, tap a topic below, or say "quiz me" for a practice question.')}
+  if(open&&!matchMedia('(pointer:coarse)').matches)cq.focus()}
+cbtn.onclick=()=>toggle(!panel.classList.contains('open'));
+$('#cclose').onclick=()=>toggle(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))toggle(false)});
+window.claude?.use?.('sample').then(s=>{sample=s||null}).catch(()=>{});
+
+
+/* ---------- motion: reveal, module art, autoplay, counters ---------- */
+const RM=!!window.matchMedia?.('(prefers-reduced-motion:reduce)').matches;
+if('IntersectionObserver' in window&&!RM){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  $$('.mod .card,.mod .step,.panel,.quiz,.flow,.chat,.tr,.key,.note,.done-row,.cs .card,.mod h2,.mod .lead').forEach(el=>{
+    const sib=[...el.parentNode.children].indexOf(el);el.classList.add('rv');el.style.transitionDelay=(Math.min(sib,6)*70)+'ms';io.observe(el)});
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.35});
+  $$('.art').forEach(a=>io2.observe(a));
+  /* autoplay the two flow animations and the chat demo once, when they come into view */
+  const auto=(el,btnSel,ms)=>{let t=null;const stop=()=>{clearInterval(t)};
+    const io3=new IntersectionObserver(es=>{if(es[0].isIntersecting){io3.disconnect();const b=el.querySelector(btnSel);t=setInterval(()=>{if(!b||b.disabled||(el.id==='chat1'&&el.querySelectorAll('.msg').length>=CH.length)){stop();return}b.click()},ms)}},{threshold:.55});
+    io3.observe(el);el.addEventListener('pointerdown',stop,true)};
+  auto($('#flow1'),'.btn',2200);auto($('#flow2'),'.btn',2200);auto($('#chat1'),'[data-a=next]',1500);
+  /* count up hero stats */
+  $$('.stats b').forEach(b=>{const end=parseInt(b.textContent.replace(/\D/g,''))||0,pre=b.textContent.startsWith('~')?'~':'';let n=0;const st=performance.now();
+    const tick=t=>{const p=Math.min(1,(t-st)/1200);b.textContent=pre+Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+}else{$$('.art').forEach(a=>a.classList.add('in'))}
+
+}
+</script>
+</body>
+</html>

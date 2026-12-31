@@ -249,7 +249,7 @@ body.chat-open .totop{opacity:0;visibility:hidden}
 </header>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#plan">Plan</a><a href="#method">The one move</a><a href="#d2">Evaluate</a><a href="#d4">Workflow</a><a href="#d6">Responsible use</a><a href="#d1">Prompting</a><a href="#d3">Capabilities</a><a href="#d5">Configuration</a><a href="#sim">Simulator</a><a href="#mock">Mock test</a><a href="#mock70">70-question mock</a><a href="#cheat">Cheat sheet</a><a href="#day">Exam day</a><a href="#sources">Sources</a>
+  <a href="#plan">Plan</a><a href="#method">The one move</a><a href="#d2">Evaluate</a><a href="#d4">Workflow</a><a href="#d6">Responsible use</a><a href="#d1">Prompting</a><a href="#d3">Capabilities</a><a href="#d5">Configuration</a><a href="#sim">Simulator</a><a href="#mock">Mock test</a><a href="#mock70">70-question mock</a><a href="#fde">FDE path</a><a href="#cheat">Cheat sheet</a><a href="#day">Exam day</a><a href="#sources">Sources</a>
 </nav>
 
 <section class="band alt" id="plan">
@@ -349,6 +349,20 @@ body.chat-open .totop{opacity:0;visibility:hidden}
       </ul>
       <a class="btn" href="claude-associate-mock.html">Start the 70-question mock</a>
     </div>
+  </div>
+</section>
+
+<section class="band" id="fde" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Going further: the Claude FDE path</h2>
+    <p>Passed the Associate exam, or want the bigger picture? The Forward Deployed Engineer learning path has nine courses, from AI fluency and the Claude Platform to Claude Code, MCP, agent skills, delivery and enterprise adoption. This companion guide sums up all nine in about an hour.</p>
+    <ul class="m70list">
+      <li><b>Nine animated modules:</b> one idea per screen, with a moving diagram and a scenario quiz in each.</li>
+      <li><b>Cheat sheet:</b> the must-know points per course, with "if you see this, think that" cues.</li>
+      <li><b>24-question mock:</b> scored by course, with a review of every miss.</li>
+      <li><b>Coach chat:</b> ask about any module or say "quiz me".</li>
+    </ul>
+    <a class="btn" href="claude-fde-guide.html" style="display:inline-flex;align-items:center;text-decoration:none">Open the FDE path guide</a>
   </div>
 </section>
 
@@ -845,6 +859,7 @@ const strip=s=>s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const KB=[
  ['Exam format','The Claude Certified Associate – Foundations exam (CCAO-F) has 70 scenario-based multiple-choice questions in 120 minutes. 60 count toward your score and 10 are unscored trial questions you can\'t spot, so answer every one. Each question says how many answers to pick.','exam format questions how many time minutes long duration items','#day'],
  ['Pass mark and scoring','You need a scaled score of 720 on a 100 to 1,000 scale. It is not a plain percentage. Domain scores on your report are guidance only. In this guide\'s mock test, aim for 30 of 35 or better.','pass mark score passing 720 scaled percentage marks result','#mock'],
+ ['FDE path guide','A companion guide sums up the nine courses of the Claude Forward Deployed Engineer learning path: AI fluency, platform and model foundations, Claude Platform 101, Claude Code 101 and in action, MCP, agent skills, delivery methodology and enterprise adoption. Each module has an animated visual and a scenario quiz, plus a cheat sheet and a 24-question mock.','fde forward deployed engineer path learning path mcp skills claude code platform delivery adoption next after exam','#fde'],
  ['70-question mock','There is a full-length mock on its own page: 70 new practice questions in 120 minutes, weighted like the real exam, scored on the 1,000 scale against 720 (49 or more right clears it), with every answer explained. Take it as a dress rehearsal after the lessons and the 35-question test.','full length mock 70 questions 120 minutes dress rehearsal practice exam simulator second mock another test','#mock70'],
  ['Cost, retakes and validity','$99 per attempt. After a fail you wait 14 days, then 30, then 90. At most 4 attempts in 12 months, each paid. The credential lasts 12 months; renewal is a free, unproctored check if done on time.','cost fee price pay retake fail again validity expire renew renewal','#day'],
  ['Who can take it','The exam is open to employees of Claude Partner Network organisations who register with a recognised company email. Check with your company whether it is a partner.','eligible eligibility who can take register partner network company email sign up book','#day'],
