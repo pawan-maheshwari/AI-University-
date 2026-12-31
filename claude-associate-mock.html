@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Associate mock exam: 70 questions, 120 minutes · AI Academia</title>
+<meta name="description" content="A full-length timed practice exam for Claude Certified Associate – Foundations: 70 original revision questions weighted to the six exam domains, a 120-minute countdown, a score on the 1,000 scale against 720, a domain breakdown and every answer explained.">
+<link rel="icon" href="img/ai-academia-logo.webp">
+<meta name="claude:search" content="A full-length timed practice exam for the Claude Certified Associate Foundations certificate: 70 original revision questions written for practice, weighted to the six published exam domains, with a 120-minute countdown, flags, a question map, a score on the 100 to 1000 scale against the 720 pass line, a per-domain breakdown and a review of every wrong answer with explanations. It looks like a clean exam screen with a yellow timer slab and a semicircle score gauge. Also known as a mock test, practice test, sample exam or exam simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--sl:light-dark(#56616d,#a3aeb9);--line:light-dark(#e2e6ea,#2a323b);--soft:light-dark(#f3f5f7,#171e26);--y:#ffd84a;--yi:#101418;--ok:light-dark(#18703f,#6fdc9c);--okb:light-dark(#e6f4ec,#13301f);--bad:light-dark(#a8231b,#ff9a90);--badb:light-dark(#fbe9e7,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(22px,3vw,32px)}h3{font-size:18px;line-height:1.3}
+p{margin:0 0 1em;max-width:68ch}
+.muted{color:var(--sl)}.small{font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--yi)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{border-left:6px solid var(--y);background:var(--soft);padding:12px 16px;border-radius:4px;margin:0 0 20px;font-weight:600;max-width:72ch}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin:20px 0 26px}
+.slab{background:var(--y);color:var(--yi);padding:14px 20px;border-radius:4px}
+.slab b,.fact b{display:block;font-size:clamp(30px,4.4vw,48px);line-height:1;font-weight:800}
+.fact{padding:14px 0}
+.bp{display:flex;height:64px;border-radius:6px;overflow:hidden;margin:8px 0 6px}
+.seg{flex:var(--w) 1 0;padding:8px 10px;color:#fff;font-weight:700;font-size:13px;line-height:1.2;display:flex;flex-direction:column;justify-content:space-between;border-right:2px solid var(--bg)}
+.seg b{font-size:20px}
+.d1{background:#2f5d8a}.d2{background:#1f7a5c}.d3{background:#7a4fa0}.d4{background:#b0591d}.d5{background:#3d6b2f}.d6{background:#a33a4f}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px;margin:10px 0 24px;font-size:14px}
+.legend span{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+@media (max-width:700px){.bp{flex-direction:column;height:auto}.seg{flex:none;flex-direction:row;align-items:center;gap:10px;width:calc(48% + var(--w)*2.4%);border-right:0;border-bottom:2px solid var(--bg)}.seg b{font-size:16px}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 24px;padding:0;list-style:none}
+.how li{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:15px}
+/* exam */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.timer{background:var(--y);color:var(--yi);font-weight:800;font-size:22px;padding:4px 14px;border-radius:4px;font-variant-numeric:tabular-nums;min-width:112px;text-align:center}
+.timer.low{background:var(--bad);color:#fff}
+.prog{flex:1 1 220px}
+.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;background:var(--ink);width:0}
+.pace{font-size:13px;color:var(--sl)}
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
+@media (max-width:900px){.qwrap{grid-template-columns:minmax(0,1fr)}}
+.qn{font-size:14px;font-weight:700;color:var(--sl);margin-bottom:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;background:var(--soft);border:1px solid var(--line);padding:1px 8px;border-radius:20px;font-size:12px}
+.tag.two{background:var(--y);color:var(--yi);border-color:var(--y)}
+.stem{font-size:19px;font-weight:600;line-height:1.45;margin:0 0 18px;max-width:none}
+.opts{display:grid;gap:10px;margin:0 0 18px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);min-height:52px}
+.opt:hover{border-color:var(--sl)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--sl);display:grid;place-items:center;font-weight:800;font-size:13px}
+.opt.multi .k{border-radius:6px}
+.opt[aria-checked=true]{border-color:var(--ink);background:var(--soft)}
+.opt[aria-checked=true] .k{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt.right{border-color:var(--ok);background:var(--okb)}
+.opt.wrong{border-color:var(--bad);background:var(--badb)}
+.fb{border-radius:8px;padding:12px 14px;margin:0 0 16px}
+.fb.ok{background:var(--okb)}.fb.no{background:var(--badb)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.flag[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--yi)}
+.side{background:var(--soft);border-radius:10px;padding:14px;position:sticky;top:76px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0 10px}
+.cell{position:relative;aspect-ratio:1;border:1px solid var(--line);background:var(--bg);border-radius:5px;font-size:12px;font-weight:700;padding:0}
+.cell.a{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cell.cur{outline:3px solid var(--y);outline-offset:1px}
+.cell.f::after{content:"";position:absolute;top:0;right:0;border-width:0 9px 9px 0;border-style:solid;border-color:transparent var(--y) transparent transparent}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--sl)}
+.key i{display:inline-block;width:11px;height:11px;border:1px solid var(--line);border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:900px){.side{position:static}.grid{grid-template-columns:repeat(10,1fr)}}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,14,18,.55);display:none;place-items:center;z-index:20;padding:16px}
+.modal.on{display:grid}
+.box{background:var(--bg);border-radius:12px;padding:22px;max-width:440px;width:100%}
+/* results */
+.res{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center}
+@media (max-width:800px){.res{grid-template-columns:minmax(0,1fr)}}
+.gauge text{font-family:inherit}
+.verdict{display:inline-block;font-weight:800;padding:4px 12px;border-radius:4px;margin-bottom:10px}
+.verdict.p{background:var(--okb);color:var(--ok)}.verdict.f{background:var(--badb);color:var(--bad)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:10px 0}
+.stats b{display:block;font-size:26px;line-height:1.1}
+.dom{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 56px;gap:8px 14px;align-items:center;margin:14px 0 6px}
+.dom .t{font-size:14px;font-weight:600;line-height:1.25}
+.dbar{position:relative;height:22px;background:var(--soft);border-radius:4px}
+.dbar i{display:block;height:100%;border-radius:4px}
+.dbar s{position:absolute;top:-4px;bottom:-4px;left:72%;border-left:2px dashed var(--ink);text-decoration:none}
+.dom .p{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.dom{grid-template-columns:minmax(0,1fr) 50px}.dom .dbar{grid-column:1/-1;order:3}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{border:2px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 14px;font-weight:700;font-size:14px;min-height:40px}
+.tabs button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.rv{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 12px}
+.rv .stem{font-size:16px;margin-bottom:10px}
+.rv ul{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}
+.rv li{padding:6px 10px;border-radius:6px;font-size:15px;border:1px solid var(--line)}
+.rv li.c{background:var(--okb);border-color:var(--ok)}
+.rv li.x{background:var(--badb);border-color:var(--bad)}
+.rv li em{font-style:normal;font-weight:700;font-size:12px;margin-left:6px}
+.why{background:var(--soft);border-radius:6px;padding:10px 12px;font-size:15px}
+.hist{font-size:14px}
+[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.brand img{width:56px;height:56px;border-radius:50%;flex:none}
+.brand b{display:block;font-size:18px;line-height:1.2}
+.brand a{font-size:14px;color:var(--sl)}
+</style>
+</head>
+<body>
+<main>
+<section id="start" class="band"><div class="wrap">
+<div class="brand"><a href="index.html" aria-label="AI Academia home"><img src="img/ai-academia-logo.webp" alt="AI Academia crest" width="56" height="56"></a><div><b>AI Academia</b><a href="claude-associate-one-day.html#mock70">← Back to the one-day course</a></div></div>
+<p class="small muted" style="margin:0 0 6px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Claude Certified Associate – Foundations · full mock</p>
+<h1>Mock exam: 70 questions, 120 minutes</h1>
+<p class="note">These are practice questions written for revision. They are not real exam questions and are not taken from the exam. They test the same skills, in the same style, against the published exam guide.</p>
+<div class="facts">
+<div class="slab"><b>720</b>pass line, on a 100 to 1,000 scale</div>
+<div class="fact"><b>70</b>questions</div>
+<div class="fact"><b>120</b>minutes</div>
+<div class="fact"><b>~1:40</b>per question</div>
+</div>
+<h2>How the 70 questions are weighted</h2>
+<div class="bp" id="bp" role="img" aria-label="Questions per domain"></div>
+<div class="legend" id="legend"></div>
+<ul class="how">
+<li><b>Like the real thing.</b> One question per screen, the domain hidden, and the clock runs even if you close the page.</li>
+<li><b>Two-answer items.</b> They say "Choose two" in yellow. Both picks must be right to score.</li>
+<li><b>Flag and move on.</b> The map on the right shows answered and flagged questions. Keys: A to D pick, N next, P back, F flag.</li>
+<li><b>At the end.</b> A score on the 1,000 scale, your result in each domain, and every wrong answer explained.</li>
+</ul>
+<div class="row">
+<button class="btn y" id="go">Start the 120-minute mock</button>
+<button class="btn ghost" id="resume" hidden>Resume my attempt</button>
+<button class="btn ghost" id="seeLast" hidden>See my last result</button>
+</div>
+<p class="small muted" id="histLine" style="margin-top:14px"></p>
+</div></section>
+
+<div id="exam" hidden>
+<div class="bar"><div class="wrap">
+<div class="timer" id="timer" role="timer" aria-live="off">120:00</div>
+<div class="prog"><div class="small"><b id="pq">Question 1 of 70</b> · <span id="pa">0 answered</span> · <span id="pf">0 flagged</span></div><div class="track"><i id="pbar"></i></div><div class="pace" id="pace"></div></div>
+<button class="btn ghost" id="finish">Finish</button>
+</div></div>
+<section class="band"><div class="wrap qwrap">
+<div>
+<div class="qn" id="qn"></div>
+<p class="stem" id="stem"></p>
+<div class="opts" id="opts" role="group"></div>
+<div id="fb"></div>
+<div class="nav">
+<button class="btn ghost" id="prev">Back</button>
+<button class="btn ghost flag" id="flag" aria-pressed="false">Flag for review</button>
+<button class="btn" id="next">Next</button>
+</div>
+</div>
+<aside class="side" aria-label="Question map">
+<b>Question map</b>
+<div class="grid" id="grid"></div>
+<div class="key"><span><i style="background:var(--ink);border-color:var(--ink)"></i>answered</span><span><i style="background:var(--y);border-color:var(--y)"></i>flagged</span><span><i></i>not yet</span></div>
+</aside>
+</div></section>
+</div>
+
+<section id="results" class="band" hidden><div class="wrap">
+<h1 id="rTitle">Your result</h1>
+<div class="res">
+<svg class="gauge" id="gauge" viewBox="0 0 320 190" role="img" aria-label="Score gauge"></svg>
+<div>
+<div class="verdict" id="verdict"></div>
+<div class="stats" id="stats"></div>
+<p class="small muted">The real exam scales its 60 scored items, so this 1,000-scale figure is an approximation (a straight line from 100 at zero correct to 1,000 at all 70). As a rule of thumb, 49 or more right out of 70 lands on or above 720.</p>
+</div>
+</div>
+<h2 style="margin-top:28px">By domain</h2>
+<p class="small muted">The dashed line marks 72%, the same share as the pass line. Revise the domains that fall short first.</p>
+<div id="doms"></div>
+<p id="advice" class="note" style="margin-top:18px"></p>
+<div class="row" style="margin:8px 0 26px">
+<button class="btn y" id="retry">Practise my wrong answers</button>
+<button class="btn ghost" id="again">New timed attempt</button>
+</div>
+<h2>Review</h2>
+<div class="tabs" id="tabs">
+<button data-f="wrong" aria-pressed="true">Wrong</button>
+<button data-f="flag" aria-pressed="false">Flagged</button>
+<button data-f="all" aria-pressed="false">All 70</button>
+</div>
+<div id="review"></div>
+<p class="hist" id="hist"></p>
+</div></section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="box">
+<h3 id="mT">Finish the exam?</h3>
+<p id="mB"></p>
+<div class="row"><button class="btn" id="mYes">Finish and score</button><button class="btn ghost" id="mNo">Keep going</button></div>
+</div></div>
+<script>
+const Q=[
+['d1','A procurement analyst asks Claude to "compare these three vendor proposals." The reply compares price only, but she cared most about support terms and where customer data is stored. What is the best fix?',['Ask again and add "be more thorough".','State the comparison criteria in order of priority and ask for a table with one row per criterion.','Turn on Research so Claude finds more information.','Upload each proposal again as a separate file.'],[1],'The prompt left out the criteria that mattered (a missing constraint). Naming them and their priority closes the gap; "be more thorough" is still vague.'],
+['d1','A team is writing a 12-section onboarding guide with Claude over several sessions. By section 7, the drafts contradict decisions agreed in section 2. What prevents this best?',['Ask Claude to try to remember everything.','Keep a running summary of agreed decisions, include it at each stage (or keep it in a Project), and check each section against it.','Write all 12 sections in one prompt.','Switch to a more capable model.'],[1],'Staged work needs checkpoints and a carried-forward record of decisions. Relying on recall or one giant prompt invites drift.'],
+['d1','Claude writes a customer apology email. The facts are right, but it sounds stiff and legalistic. What is the best next step?',['Start a new chat and rewrite the whole request.','Follow up: "Keep the content, rewrite it in a warm, plain tone, under 120 words."','Switch to a different model.','Upload the company\'s legal policy.'],[1],'The output is close and only one thing is off, so iterate with a targeted follow-up. Restarting throws away good work.'],
+['d1','You ask Claude to draft a board update. Which of these is context Claude lacks by default and you must supply?',['That this board wants one-page summaries and that last quarter\'s churn was 4.2%.','How to write grammatical English.','What a board of directors does.','Common business vocabulary.'],[0],'Your audience\'s preferences and your own facts are things Claude cannot know unless you tell it. General language and business knowledge it already has.'],
+['d1','A user has gone back and forth 15 times on a pricing comparison. Each attempt fixes one thing and breaks another, and the chat holds several abandoned approaches. What should they do?',['Keep iterating until it works.','Start a fresh chat with one complete prompt that includes every requirement learned so far.','Ask Claude to undo its last five answers.','Switch to an incognito chat.'],[1],'When a conversation is cluttered with conflicting directions, restarting with a clean, complete prompt beats more iteration.'],
+['d1','A marketing manager asks Claude to "brainstorm campaign ideas" and gets ten generic ideas. Which change most likely helps?',['Ask for 50 ideas instead of 10.','Give the product, audience, budget range, channels and one past campaign that worked, then ask for five ideas with a reason for each.','Turn on memory.','Ask for the ideas in a table.'],[1],'Generic output signals missing context. More ideas or a new format don\'t fix the missing specifics.'],
+['d1','Choose two. Which belong in a well-specified prompt for summarising a technical report for executives?',['Who will read it and what decision they face.','The length and structure you want.','The name of the model version.','Only the words "be accurate."'],[0,1],'Audience, purpose and format are the parts of a strong prompt. "Be accurate" alone gives Claude nothing specific to act on.'],
+['d1','An analyst asks Claude, in one prompt, to analyse sales data, write insights and draft a slide outline. Every part comes back shallow. What is the best fix?',['Use a bigger model.','Split it into stages: analysis first and check it, then insights from the checked analysis, then the outline.','Shorten the prompt.','Ask for more bullet points.'],[1],'Large, multi-part tasks work better as staged prompts with checkpoints between steps.'],
+['d1','Claude\'s summary of a contract leaves out the indemnity clauses. The prompt said only "summarise the key points." What kind of gap is this?',['An ambiguous instruction: "key points" didn\'t say which sections matter, so name them.','A limit of the model\'s ability.','A hallucination.','An out-of-date knowledge file.'],[0],'Claude chose its own idea of "key". Naming the required sections removes the ambiguity.'],
+['d1','A team lead gets a strong first draft of a project charter from Claude, but two facts are wrong. What is the best next step?',['Start over in a new chat.','Tell Claude the two corrections and ask it to change only those parts.','Ask Claude to re-check everything itself and accept the result.','Rewrite the charter by hand.'],[1],'A close draft with specific errors calls for a targeted follow-up. Claude checking itself is no substitute for your correction.'],
+
+['d2','Claude summarised 40 customer interviews for a product decision. Which check best tests whether the summary is complete?',['Read the summary for tone.','Spot-check a sample of interviews to confirm the main themes and quotes appear and are accurate.','Ask Claude whether it missed anything.','Count the words in the summary.'],[1],'Completeness is checked against the source. Asking Claude about its own work doesn\'t verify it.'],
+['d2','A rough brainstorm note for your own team has one unclear sentence. What review fits?',['A full expert review.','Fix the sentence and move on; a quick read fits low stakes.','Throw it away.','Fact-check it against outside sources.'],[1],'Review depth follows the stakes. An internal draft with low consequences needs only a quick read.'],
+['d2','Claude\'s draft board paper is well organised, but it swapped two quarters\' revenue figures that you supplied. How do you classify it?',['Ready to use.','Needs revision: point out the swap, have Claude correct it, then re-check every figure.','Needs a finance expert to rewrite it.','Discard it.'],[1],'Claude can fix this once you name the error, so it needs revision. One error is also a reason to re-check the rest.'],
+['d2','Claude drafts an employee FAQ stating who qualifies for medical benefits. How should you treat it?',['Ready to publish.','Needs only a spelling check.','Needs human correction: a benefits specialist must verify the eligibility rules before it is published.','Inappropriate to draft at all.'],[2],'Eligibility rules affect people\'s benefits and need expert knowledge Claude may not have. A qualified person must check them.'],
+['d2','Claude\'s analysis says "sales rose in every region," but the table it was given shows one region fell. What is this?',['An inconsistency between the claim and the data; correct it.','A formatting problem.','A case of bias.','Acceptable rounding.'],[0],'A claim that contradicts the provided data is an inconsistency, and the text must be fixed to match the data.'],
+['d2','Choose two. Which are warning signs of a possible hallucination?',['A quote from a named executive that appears in none of your materials.','A precise statistic that is not in any document you provided.','A clear heading structure.','A summary shorter than its source.'],[0,1],'Specific quotes and numbers with no source are classic signs of invented content. Structure and length are not.'],
+['d2','Leadership wants a weekly sales report that looks identical every week. Which output approach fits best?',['Plain text in the chat.','A document produced through a Skill that holds the template.','A one-off Artifact edited by hand each week.','A loose bullet list.'],[1],'A Skill makes a repeatable format come out the same way every time.'],
+['d2','A product manager wants a simple clickable calculator prototype to show stakeholders. Which output format fits?',['Plain text in the chat.','An interactive Artifact.','A CSV file.','A memory entry.'],[1],'Artifacts hold stand-alone, shareable outputs such as small interactive tools.'],
+['d2','A data team will load invoice fields that Claude extracts into a database. Which format should Claude produce?',['A narrative paragraph.','Structured data with consistent fields, such as CSV or JSON.','A slide.','A short summary.'],[1],'Data going into another system should be structured and consistent.'],
+['d2','Claude drafts a press release about a product launch that will go to journalists. Which review is right?',['A quick skim.','Check every claim, number and quote against the source, and have the communications owner (and legal, if needed) approve it.','Ask Claude to check its own work.','None, because it is marketing.'],[1],'Public, external content with factual claims needs a source check and sign-off from the accountable owner.'],
+['d2','A summary of staff feedback keeps describing remote workers as less committed, though the feedback doesn\'t support it. What should you do?',['Accept it.','Treat it as bias: revise it to match the evidence and check the framing in the other sections.','Delete every mention of remote workers.','Switch models.'],[1],'An unsupported slant against a group is bias. Fix it against the evidence; deleting content loses information.'],
+['d2','You are checking a Claude summary of a new regulation. What is the best source to check it against?',['Another AI tool\'s summary.','The regulation\'s official text.','Claude\'s explanation of its summary.','A news blog.'],[1],'Verify at the primary source. Other summaries can repeat the same errors.'],
+['d2','In chat, Claude works out a three-year net present value for a business case going to the CFO. What is the best step?',['Use the figure as it is.','Re-run the calculation with code execution (or a spreadsheet) on the real inputs, and check the inputs.','Round it to the nearest million.','Ask Claude to explain how it got there.'],[1],'Exact figures for a high-stakes reader should be calculated, not written out in chat, and the inputs checked.'],
+['d2','Choose two. Which should make you review a Claude output more deeply?',['It will be sent to a regulator.','A mistake could cost money or harm a person.','It is a first draft that only you will read.','It was produced quickly.'],[0,1],'Review depth follows who sees it and what an error would cost, not how fast it was made.'],
+
+['d3','A legal team of eight answers questions daily from the same 30 internal policy documents. What setup fits best?',['Each person pastes the documents into new chats.','A shared Project with the policies as knowledge and clear instructions.','Research.','Memory.'],[1],'Recurring, shared work grounded in a fixed set of documents belongs in a Project.'],
+['d3','A consultant needs one short paragraph reformatted into bullets. Which capability is enough?',['A normal chat.','A new Project.','A custom Skill.','Research.'],[0],'Quick one-off tasks need nothing more than a chat.'],
+['d3','You need a chart and exact year-on-year growth figures from a CSV export. What fits best?',['Code-executed analysis on the file.','Ask Claude to estimate in chat.','Research.','A connector alone.'],[0],'Exact numbers and charts from a file are a job for code execution.'],
+['d3','An analyst needs a summary of this week\'s regulatory announcements across several countries, with sources to check. Which capability fits?',['Research, which searches many current sources and cites them.','A plain chat.','An Artifact.','Memory.'],[0],'Current, many-source information with citations is what Research is for.'],
+['d3','A simple, well-defined task (sorting support tickets into fixed labels) works well at default settings but uses a lot of the team\'s allowance. What is the best adjustment?',['Lower the effort level (or try a lighter model) and spot-check the accuracy.','Raise the effort to the maximum.','Use Research.','Move it into a Project.'],[0],'Lowering effort, or using a lighter model for bounded work, saves allowance. Spot-checking confirms quality holds.'],
+['d3','A complex, ambiguous strategy analysis comes back with shallow reasoning. Following Anthropic\'s guidance, what should you try first?',['Raise the effort level.','Switch to a lighter model.','Use an incognito chat.','Delete your memory.'],[0],'Anthropic suggests adjusting effort before switching models; higher effort lets Claude think longer and check more.'],
+['d3','A very long chat has slowed down and Claude is losing earlier details, but the work isn\'t finished. What is the best move?',['Keep going in the same chat.','Ask Claude to summarise the key decisions and facts, then continue in a new chat (or a Project) with that summary.','Delete your memory.','Switch to incognito.'],[1],'Summarise and carry forward to a fresh context; keep recurring work in a Project.'],
+['d3','A user wants to ask about a sensitive personal matter without it being saved to memory or chat history. What fits?',['An incognito chat.','A Project.','A normal chat deleted afterwards.','Research.'],[0],'Incognito chats aren\'t saved to memory or history. Deleting a chat afterwards doesn\'t remove memories already made from it.'],
+['d3','Claude keeps assuming you work in marketing, but you moved to finance months ago. What is the best fix?',['Review Claude\'s memory and edit or delete the outdated entry.','Switch models.','Use Research.','Always use incognito chats.'],[0],'Memory can be viewed, edited and deleted. Fix it at the source.'],
+['d3','Choose two. You want weekly status emails drafted from the latest notes in a shared Google Drive folder. Which capabilities fit?',['A Google Drive connector, for the latest notes.','A Project or Skill holding the email template and instructions.','An incognito chat.','Research.'],[0,1],'A connector reads the current files; a Project or Skill keeps the format the same each week.'],
+['d3','Inside one client\'s Project, Claude brings up details you discussed in unrelated chats. Which setting best keeps that Project\'s context separate?',['Turn off use of account memory for that Project, and review its memories.','Switch models.','Use Research.','Start a new chat every day.'],[0],'Each Project has its own memory but can also draw on your account memory; turning that off keeps the Project separate.'],
+
+['d4','An insurer uses Claude in claims handling. Which step should stay with a person?',['Summarising the claim file.','Deciding to deny a claim.','Flagging missing documents.','Drafting an acknowledgement email for review.'],[1],'A denial affects someone\'s finances and needs an accountable, qualified person. The other steps are support work.'],
+['d4','Which step is fine for Claude to do with only light spot-checks?',['Turning internal meeting notes into a standard action-item list.','Sending termination letters.','Approving budgets.','Replying to a regulator.'],[0],'Low stakes, internal and easy to correct: suitable for AI execution.'],
+['d4','A recruiter plans for Claude to score CVs and automatically reject anyone below a threshold. What is the problem?',['There is none.','Over-delegation: a decision about someone\'s livelihood needs a qualified person; Claude can summarise and suggest.','It should use a bigger model.','It should use Research.'],[1],'Hiring decisions affect livelihoods, so a person must decide and be able to change the outcome.'],
+['d4','What is the best order for producing an investment memo with Claude?',['Define requirements, research with citations, analyse, draft the memo, then human review.','Draft the memo, then look for sources.','Analyse first, then define requirements.','Ask for the finished memo in one prompt.'],[0],'End-to-end work runs in stages with checks, starting from clear requirements.'],
+['d4','The COO asks whether Claude can "run the month-end finance close by itself." What is the best answer?',['Yes, fully.','It can speed up reconciliation drafts and variance explanations; finance staff still review, approve and own the close.','No, it can\'t help.','Only with a bigger model.'],[1],'Describe real gains without overselling, and keep human accountability.'],
+['d4','Your monthly vendor-review workflow only works when you run it. What makes it repeatable for others?',['A shared Project, a Skill for the output, connectors for live data, and written steps with review points.','Your chat history.','Your personal memory.','A screenshot of your last run.'],[0],'Repeatable means a colleague can run it the same way without you.'],
+['d4','Which factor most strongly suggests a step needs a person to make the call?',['Only the internal team will see the result.','A mistake can\'t be undone and affects a customer\'s money.','The task is repetitive.','The task takes a long time.'],[1],'Irreversibility and high stakes for someone else point to human retention.'],
+['d4','Choose two. In a customer-complaints process, which steps should be human-reviewed (Claude drafts, a person checks before it goes)?',['A reply to a customer about a billing error.','A public statement after a service outage.','Deciding compensation after a major outage.','Tagging complaints with categories.'],[0,1],'External messages are drafted then checked. Compensation is a decision a person keeps; tagging can be AI-executed.'],
+['d4','A project manager uses Claude to build a project plan. Where is the most valuable checkpoint?',['Confirm requirements and assumptions with the sponsor before building the detailed schedule.','Only after final delivery.','None is needed.','After formatting.'],[0],'Checking early stops errors flowing into every later step.'],
+['d4','A customer success team wants Claude to send renewal price quotes straight to clients. What is the better design?',['Fully automate it.','Claude drafts quotes from approved price rules; an account manager reviews and sends.','Ban AI from renewals.','Use Research for prices.'],[1],'Prices sent to clients commit the company; a person checks and sends.'],
+['d4','A sales VP believes Claude "knows our latest prices." What is the accurate thing to tell them?',['Claude only knows what you give it (knowledge files, connectors) plus its general training; current prices must come from your own sources.','Claude knows every company\'s prices.','Memory stores the prices automatically.','Research can see your internal price list.'],[0],'Set realistic expectations about what Claude can know.'],
+['d4','In a redesigned workflow, Claude drafts approvals and one person "approves" them all without reading. What is the risk?',['None.','Rubber-stamping: the review exists on paper only, so errors pass; make the review real (time, checklist, accountability).','The model is too small.','There is too much review.'],[1],'Human review only counts if it is actually done.'],
+['d4','Which of these is over-delegation?',['Claude decides which employees get bonuses from a spreadsheet.','Claude formats the bonus table.','Claude summarises managers\' comments.','A manager reviews Claude\'s draft.'],[0],'Deciding pay for people is a human-retained decision.'],
+
+['d5','Every answer in the legal team\'s Project must cite the policy section it relies on. Where does that rule belong?',['Project instructions.','A knowledge file.','Each individual prompt.','Memory.'],[0],'A standing rule for every answer belongs in the instructions.'],
+['d5','A Project holds an org chart uploaded in March. Answers now name people who have left. What is the cause and fix?',['The upload is out of date: replace it with the current version, or connect the live source.','The model forgot.','The instructions are too long.','Memory is full.'],[0],'Uploads are frozen copies and go stale; refresh them or use a connector.'],
+['d5','After someone edited a Project\'s instructions last week, answers became long and stopped using the agreed headings. What is the likely cause?',['The instruction change.','Stale knowledge.','A Skill update.','Memory.'],[0],'Tone and structure drift point to the instructions layer, and it is the one that changed.'],
+['d5','Which belongs in Project knowledge rather than instructions?',['The 2027 product catalogue.','"Always answer in bullet points."','"Use a formal tone."','"Act as a senior analyst."'],[0],'Knowledge holds facts and documents; instructions hold how to behave.'],
+['d5','A firm wants the same nine-step due-diligence procedure applied across many Projects. What fits best?',['A Skill.','A knowledge file in each Project.','Memory.','Incognito chats.'],[0],'A repeatable procedure used across work is a Skill, loaded when relevant.'],
+['d5','Choose two. Which are good habits for curating Project knowledge?',['Remove superseded versions.','Name files clearly with dates or versions.','Upload everything you have, just in case.','Keep duplicates for safety.'],[0,1],'Noise and duplicates lead to conflicting answers; clear, current files keep knowledge clean.'],
+['d5','When is uploading a file better than connecting the live source?',['For a final, signed contract that won\'t change and that you want as a stable copy.','For live stock levels.','For today\'s emails.','For a calendar that changes daily.'],[0],'Uploads suit stable documents; connectors suit changing ones.'],
+['d5','Which belongs in the per-request prompt rather than the Project instructions?',['"This memo is for the Kenya team and is due Friday."','The house style.','Claude\'s role.','A standard disclaimer.'],[0],'Details unique to one request go in the prompt; standing rules go in instructions.'],
+['d5','Only reports made through the team\'s report Skill got worse. Prompts and knowledge are unchanged, and a new Skill version was published yesterday. What should you do?',['Compare against or roll back to the previous Skill version.','Switch models.','Clear memory.','Re-upload all knowledge.'],[0],'Trace the drop to the layer that changed, here the Skill.'],
+['d5','A consultant works for two competing clients. How should the work be set up?',['A separate Project for each client.','One shared Project.','One long chat.','Memory only.'],[0],'Separate Projects keep unrelated work and knowledge isolated.'],
+
+['d6','A teacher wants Claude to draft lesson plans from public curriculum documents. How is this use classified?',['Appropriate.','Appropriate only with safeguards.','Inappropriate.','Allowed only with legal approval.'],[0],'Public material, low stakes: an appropriate use.'],
+['d6','A clinic wants Claude to tell patients directly whether they need surgery, with no clinician involved. How should this be classified?',['Appropriate as designed.','Not appropriate as designed: a qualified clinician must review and decide, and patients must be told AI was used.','Appropriate if Claude is accurate enough.','Appropriate as long as patients aren\'t told.'],[1],'Health decisions are high-risk uses that need a qualified human who can change the outcome, plus disclosure.'],
+['d6','Choose two. Before uploading a customer-orders spreadsheet for trend analysis, policy says personal data must go. Which columns should be removed?',['Customer name.','Customer email.','Product category.','Order month.'],[0,1],'Names and emails identify people; categories and dates are needed for the trends.'],
+['d6','An employee wants to install a free third-party Skill from an unknown website that asks for broad file access. What should happen?',['Check who made it, what it can access, and whether the company approves it before using it.','Install it; Claude makes it safe.','Install it but use it rarely.','Ban all Skills.'],[0],'Third-party Skills and connectors get access to your work; vet them and follow policy.'],
+['d6','A team publishes AI-written blog posts under employees\' names without saying AI helped, though company policy requires disclosure. What is the issue?',['A transparency lapse: follow the policy and add the disclosure.','No issue, since the posts are well written.','A model problem.','A memory problem.'],[0],'Diligence includes being open about AI use where policy or affected people require it.'],
+['d6','Claude-assisted supplier shortlisting keeps favouring large firms because the scoring prompt overweights revenue. What should you do?',['Review the criteria for fairness, rebalance them, and keep a person reviewing the shortlist.','Accept it.','Remove all criteria.','Use a bigger model.'],[0],'Biased criteria produce biased outputs; fix the criteria and keep human oversight.'],
+['d6','A manager discussed an employee\'s medical leave in a normal chat. Policy says health information must not be kept in AI memory. What is the best action?',['Delete the related memories, and use an incognito chat for such topics in future, as the policy allows.','Do nothing.','Switch models.','Delete the whole account.'],[0],'Memory controls and incognito chats are how you apply data policy in practice.'],
+['d6','Which of these is a training gap?',['The policy clearly bans uploading source code, but new developers don\'t know and do it anyway.','The policy says nothing about source code.','The tool is broken.','The model is too small.'],[0],'A clear rule that people don\'t know or follow is a training gap; a missing rule is a policy gap.'],
+['d6','A marketing team asks Claude to write fake five-star customer reviews. How is this classified?',['Inappropriate.','Appropriate.','Appropriate with safeguards.','Appropriate if labelled internal.'],[0],'Fake reviews are deceptive and against the Usage Policy.'],
+['d6','Choose two. Which are de-identification steps before analysing staff exit interviews?',['Replace names with codes.','Remove or generalise details that could identify someone, such as a unique job title plus location.','Keep employee IDs for matching.','Tell Claude to ignore names.'],[0,1],'Remove direct identifiers and details that could identify someone indirectly. Telling Claude to ignore data doesn\'t un-share it.'],
+['d6','A property firm wants Claude to recommend which rental applicants to accept. What does Anthropic\'s Usage Policy require for a use like this?',['A qualified person who can review and change the recommendation, and applicants told that AI was used.','Nothing, since it is only a recommendation.','A larger model.','That applicants never learn AI was used.'],[0],'Housing affects access to essential services, a high-risk use that needs human review and disclosure.'],
+['d6','A consultant used Claude to prepare a client deliverable that contains an error. Who is accountable?',['The consultant and their firm.','Claude.','Anthropic.','Nobody.'],[0],'Diligence: people own what they deliver with AI.']
+];
+const DOM={d1:['Task definition & prompting',15],d2:['Output evaluation & quality control',20],d3:['Capability, model & context selection',15],d4:['Workflow design & integration',18],d5:['Configuration & knowledge management',15],d6:['Responsible use, data protection & governance',17]};
+const DK=Object.keys(DOM),LET='ABCD',DUR=120*60*1000,GUIDE='claude-associate-one-day.html';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={v:1,run:null,last:null,hist:[]};
+try{const s=JSON.parse(localStorage.getItem('ccaof-mock70')||'null');if(s&&s.v===1)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('ccaof-mock70',JSON.stringify(S))}catch(e){}};
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const count=d=>Q.filter(q=>q[0]===d).length;
+const isRight=(qi,a)=>{const k=Q[qi][3];return !!a&&a.length===k.length&&k.every(x=>a.includes(x))};
+
+/* start screen */
+function drawStart(){
+  $('bp').innerHTML=DK.map(d=>`<div class="seg ${d}" style="--w:${count(d)}"><b>${count(d)}</b><span>${DOM[d][0].split(' ')[0].replace(',','')}</span></div>`).join('');
+  $('legend').innerHTML=DK.map(d=>`<div><span class="${d}"></span><b>${count(d)} questions</b> · ${esc(DOM[d][0])} (${DOM[d][1]}% of the exam)</div>`).join('');
+  const r=S.run;
+  $('resume').hidden=!(r&&!r.done);
+  $('seeLast').hidden=!S.last;
+  $('go').textContent=r&&!r.done&&r.mode==='exam'?'Start over':'Start the 120-minute mock';
+  $('histLine').textContent=S.hist.length?'Your past scores: '+S.hist.map(h=>h.score).join(', ')+'.':'';
+}
+function show(v){$('start').hidden=v!=='start';$('exam').hidden=v!=='exam';$('results').hidden=v!=='results';window.scrollTo(0,0)}
+
+/* runs */
+function newRun(mode,ids){
+  const seed=Date.now()%2147483647,r=rng(seed);
+  const order=mode==='exam'?shuffle(Q.map((_,i)=>i),r):ids;
+  const perm={};order.forEach(qi=>perm[qi]=shuffle(Q[qi][2].map((_,i)=>i),r));
+  const now=Date.now();
+  S.run={mode,ids:order,perm,ans:{},flag:{},checked:{},cur:0,startAt:now,endAt:mode==='exam'?now+DUR:0,done:false};
+  save();show('exam');drawQ();tick();
+}
+
+/* exam screen */
+function drawQ(){
+  const R=S.run,qi=R.ids[R.cur],q=Q[qi],two=q[3].length>1,a=R.ans[qi]||[],chk=R.mode==='practice'&&R.checked[qi];
+  $('qn').innerHTML=`Question ${R.cur+1} of ${R.ids.length} <span class="tag ${two?'two':''}">${two?'Choose two':'Choose one'}</span>`+(R.mode==='practice'?` <span class="tag">${esc(DOM[q[0]][0])}</span>`:'');
+  $('stem').textContent=q[1].replace(/^Choose two\. /,'');
+  $('opts').setAttribute('aria-label',two?'Choose two answers':'Choose one answer');
+  $('opts').innerHTML=R.perm[qi].map((oi,pos)=>{
+    let cls='opt'+(two?' multi':'');
+    if(chk){if(q[3].includes(oi))cls+=' right';else if(a.includes(oi))cls+=' wrong'}
+    return `<button class="${cls}" role="${two?'checkbox':'radio'}" aria-checked="${a.includes(oi)}" data-o="${oi}" ${chk?'disabled':''}><span class="k">${LET[pos]}</span><span>${esc(q[2][oi])}</span></button>`}).join('');
+  $('fb').innerHTML=chk?`<div class="fb ${isRight(qi,a)?'ok':'no'}"><b>${isRight(qi,a)?'Right.':'Not quite.'}</b> ${esc(q[4])}</div>`:'';
+  $('flag').setAttribute('aria-pressed',!!R.flag[qi]);$('flag').hidden=R.mode==='practice';
+  $('prev').disabled=R.cur===0;
+  const last=R.cur===R.ids.length-1;
+  if(R.mode==='practice'&&!chk){$('next').textContent='Check';$('next').disabled=a.length!==q[3].length}
+  else{$('next').textContent=last?(R.mode==='practice'?'Done':'Review and finish'):'Next';$('next').disabled=false}
+  drawMap();
+}
+function drawMap(){
+  const R=S.run,n=R.ids.length,na=R.ids.filter(qi=>(R.ans[qi]||[]).length).length,nf=R.ids.filter(qi=>R.flag[qi]).length;
+  $('pq').textContent=`Question ${R.cur+1} of ${n}`;$('pa').textContent=`${na} answered`;$('pf').textContent=`${nf} flagged`;
+  $('pbar').style.width=(na/n*100)+'%';
+  $('grid').innerHTML=R.ids.map((qi,i)=>`<button class="cell${(R.ans[qi]||[]).length?' a':''}${R.flag[qi]?' f':''}${i===R.cur?' cur':''}" data-i="${i}" aria-label="Question ${i+1}${(R.ans[qi]||[]).length?', answered':''}${R.flag[qi]?', flagged':''}">${i+1}</button>`).join('');
+}
+function pick(oi){
+  const R=S.run,qi=R.ids[R.cur],two=Q[qi][3].length>1;if(R.mode==='practice'&&R.checked[qi])return;
+  let a=(R.ans[qi]||[]).slice();
+  if(two){a=a.includes(oi)?a.filter(x=>x!==oi):a.concat(oi);if(a.length>2)a=a.slice(-2)}else a=[oi];
+  R.ans[qi]=a;save();drawQ();
+}
+function go(i){const R=S.run;R.cur=Math.max(0,Math.min(R.ids.length-1,i));save();drawQ();$('stem').scrollIntoView({block:'nearest'})}
+function next(){
+  const R=S.run,qi=R.ids[R.cur];
+  if(R.mode==='practice'){
+    if(!R.checked[qi]){R.checked[qi]=1;save();drawQ();return}
+    if(R.cur===R.ids.length-1){endPractice();return}
+  }else if(R.cur===R.ids.length-1){askFinish();return}
+  go(R.cur+1);
+}
+function fmt(ms){ms=Math.max(0,ms);const s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
+function tick(){
+  const R=S.run;if(!R||R.done||$('exam').hidden)return;
+  if(R.mode!=='exam'){$('timer').textContent='Practice';$('timer').classList.remove('low');$('pace').textContent='Untimed. Each answer is checked as you go.';return}
+  const left=R.endAt-Date.now();
+  if(left<=0){finish(true);return}
+  $('timer').textContent=fmt(left);$('timer').classList.toggle('low',left<10*60*1000);
+  const used=DUR-left,target=Math.floor(used/DUR*70),na=R.ids.filter(qi=>(R.ans[qi]||[]).length).length;
+  $('pace').textContent=na+3>=target?'On pace. Aim to reach question 70 with 15 minutes left for flags.':`Behind pace: by now you'd be near question ${target}. Flag hard ones and move on.`;
+}
+setInterval(tick,1000);
+function askFinish(){
+  const R=S.run,un=R.ids.filter(qi=>!(R.ans[qi]||[]).length).length,nf=R.ids.filter(qi=>R.flag[qi]).length;
+  $('mB').textContent=(un?`${un} question${un>1?'s are':' is'} still unanswered, and unanswered questions score zero. `:'Every question has an answer. ')+(nf?`${nf} ${nf>1?'are':'is'} flagged for review. `:'')+`You have ${fmt(R.endAt-Date.now())} left.`;
+  $('modal').classList.add('on');$('mYes').focus();
+}
+function finish(timeUp){
+  $('modal').classList.remove('on');
+  const R=S.run;R.done=true;
+  const used=timeUp?DUR:Math.min(DUR,Date.now()-R.startAt);
+  const c=R.ids.filter(qi=>isRight(qi,R.ans[qi])).length,score=Math.round(100+900*c/R.ids.length);
+  S.last={ids:R.ids,perm:R.perm,ans:R.ans,flag:R.flag,used,c,score,timeUp:!!timeUp,at:Date.now()};
+  S.hist=(S.hist||[]).concat({score,c,at:Date.now()}).slice(-10);
+  save();drawResults();show('results');
+}
+function endPractice(){
+  const R=S.run,c=R.ids.filter(qi=>isRight(qi,R.ans[qi])).length;R.done=true;
+  S.practiceNote=`Practice round: ${c} of ${R.ids.length} right on the second try.`;save();drawResults();show('results');
+}
+
+/* results */
+function arc(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos(a),cy-r*Math.sin(a)],[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`}
+function drawGauge(score){
+  const ang=v=>Math.PI*(1-(v-100)/900),pass=score>=720,cx=160,cy=160,r=124;
+  const m=ang(720),mx=cx+(r+16)*Math.cos(m),my=cy-(r+16)*Math.sin(m),ix=cx+(r-16)*Math.cos(m),iy=cy-(r-16)*Math.sin(m);
+  $('gauge').innerHTML=`<path d="${arc(cx,cy,r,Math.PI,0)}" fill="none" stroke="var(--line)" stroke-width="22"/>`+
+  (score>100?`<path d="${arc(cx,cy,r,Math.PI,ang(score))}" fill="none" stroke="${pass?'var(--ok)':'var(--bad)'}" stroke-width="22"/>`:'')+
+  `<line x1="${ix.toFixed(1)}" y1="${iy.toFixed(1)}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="var(--ink)" stroke-width="3"/>`+
+  `<rect x="${(mx-4).toFixed(1)}" y="${(my-26).toFixed(1)}" width="44" height="22" rx="3" fill="#ffd84a"/><text x="${(mx+18).toFixed(1)}" y="${(my-10).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#101418">720</text>`+
+  `<text x="${cx}" y="${cy-18}" text-anchor="middle" font-size="54" font-weight="800" fill="var(--ink)">${score}</text>`+
+  `<text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="13" fill="var(--sl)">out of 1,000</text>`+
+  `<text x="${cx-r}" y="${cy+26}" text-anchor="middle" font-size="12" fill="var(--sl)">100</text><text x="${cx+r}" y="${cy+26}" text-anchor="middle" font-size="12" fill="var(--sl)">1,000</text>`;
+  $('gauge').setAttribute('aria-label',`Score ${score} out of 1,000; pass line 720`);
+}
+let filt='wrong';
+function drawResults(){
+  const L=S.last;if(!L)return;
+  drawGauge(L.score);const pass=L.score>=720;
+  $('rTitle').textContent=pass?'You cleared the pass line':'Not over the line yet';
+  $('verdict').className='verdict '+(pass?'p':'f');$('verdict').textContent=pass?`Pass: ${L.score} against 720`:`Below the line: ${L.score} against 720`;
+  const na=L.ids.filter(qi=>(L.ans[qi]||[]).length).length;
+  $('stats').innerHTML=`<div><b>${L.c} / 70</b>right</div><div><b>${70-na}</b>left blank</div><div><b>${fmt(L.used)}</b>time used${L.timeUp?' (time ran out)':''}</div>`+(pass?'':`<div><b>${Math.max(0,49-L.c)}</b>more right needed</div>`);
+  const per=DK.map(d=>{const ids=L.ids.filter(qi=>Q[qi][0]===d),c=ids.filter(qi=>isRight(qi,L.ans[qi])).length;return{d,n:ids.length,c,p:Math.round(c/ids.length*100)}});
+  $('doms').innerHTML=per.map(x=>`<div class="dom"><div class="t">${esc(DOM[x.d][0])} <span class="muted small">(${x.c}/${x.n})</span></div><div class="dbar" role="img" aria-label="${x.p}% right"><i class="${x.d}" style="width:${x.p}%"></i><s></s></div><div class="p">${x.p}%</div></div>`).join('');
+  const weak=per.filter(x=>x.p<72).sort((a,b)=>a.p-b.p);
+  $('advice').innerHTML=(S.practiceNote?esc(S.practiceNote)+' ':'')+(weak.length?`Revise first: ${weak.map(x=>'<b>'+esc(DOM[x.d][0])+'</b>').join(', ')}. Each has its own lesson in the <a href="${GUIDE}#method">one-day course</a>. Then read the wrong answers below.`:'Every domain is at or above the line. Read the wrong answers below, then rest before the exam.');
+  const wrong=L.ids.filter(qi=>!isRight(qi,L.ans[qi]));
+  $('retry').hidden=!wrong.length;$('retry').textContent=`Practise my ${wrong.length} wrong answer${wrong.length===1?'':'s'}`;
+  drawReview();
+  $('hist').textContent=S.hist.length>1?'Your scores so far: '+S.hist.map(h=>h.score).join(' → ')+'.':'';
+}
+function drawReview(){
+  const L=S.last;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));
+  const list=L.ids.map((qi,i)=>({qi,i})).filter(({qi})=>filt==='all'||(filt==='flag'?L.flag[qi]:!isRight(qi,L.ans[qi])));
+  if(!list.length){$('review').innerHTML=`<p class="muted">${filt==='wrong'?'No wrong answers. Well done.':'Nothing flagged.'}</p>`;return}
+  $('review').innerHTML=list.map(({qi,i})=>{const q=Q[qi],a=L.ans[qi]||[],ok=isRight(qi,a);
+    return `<div class="rv"><div class="qn">Question ${i+1} · ${esc(DOM[q[0]][0])} ${ok?'<span class="tag" style="color:var(--ok)">Right</span>':a.length?'<span class="tag" style="color:var(--bad)">Wrong</span>':'<span class="tag">Not answered</span>'}${L.flag[qi]?' <span class="tag two">Flagged</span>':''}</div>
+    <p class="stem">${esc(q[1])}</p><ul>${L.perm[qi].map((oi,pos)=>{const c=q[3].includes(oi),y=a.includes(oi);return`<li class="${c?'c':y?'x':''}">${LET[pos]}. ${esc(q[2][oi])}${y?'<em>your answer</em>':''}${c?'<em>correct</em>':''}</li>`}).join('')}</ul>
+    <div class="why"><b>Why:</b> ${esc(q[4])}</div></div>`}).join('');
+}
+
+/* events */
+$('go').onclick=()=>{S.practiceNote='';newRun('exam')};
+$('resume').onclick=()=>{show('exam');drawQ();tick()};
+$('seeLast').onclick=()=>{drawResults();show('results')};
+$('again').onclick=()=>{S.practiceNote='';newRun('exam')};
+$('retry').onclick=()=>{const L=S.last;newRun('practice',L.ids.filter(qi=>!isRight(qi,L.ans[qi])))};
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)pick(+b.dataset.o)};
+$('grid').onclick=e=>{const b=e.target.closest('.cell');if(b)go(+b.dataset.i)};
+$('prev').onclick=()=>go(S.run.cur-1);
+$('next').onclick=next;
+$('flag').onclick=()=>{const R=S.run,qi=R.ids[R.cur];R.flag[qi]=!R.flag[qi];if(!R.flag[qi])delete R.flag[qi];save();drawQ()};
+$('finish').onclick=()=>{if(S.run.mode==='practice')endPractice();else askFinish()};
+$('mYes').onclick=()=>finish(false);
+$('mNo').onclick=()=>$('modal').classList.remove('on');
+$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('on')};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;drawReview()}};
+document.addEventListener('keydown',e=>{
+  if($('exam').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  if($('modal').classList.contains('on')){if(e.key==='Escape')$('modal').classList.remove('on');return}
+  const k=e.key.toLowerCase(),R=S.run;if(!R)return;
+  const n=R.perm[R.ids[R.cur]].length,i='abcd'.indexOf(k),j='1234'.indexOf(k);
+  if(i>=0&&i<n){pick(R.perm[R.ids[R.cur]][i]);e.preventDefault()}
+  else if(j>=0&&j<n){pick(R.perm[R.ids[R.cur]][j]);e.preventDefault()}
+  else if(k==='n'||k==='arrowright'){if(!$('next').disabled)next();e.preventDefault()}
+  else if(k==='p'||k==='arrowleft'){go(R.cur-1);e.preventDefault()}
+  else if(k==='f'&&R.mode==='exam'){$('flag').click();e.preventDefault()}
+});
+
+/* boot */
+function boot(){
+  drawStart();
+  const R=S.run;
+  if(R&&!R.done&&R.mode==='exam'&&R.endAt<=Date.now()){finish(true);return}
+  show('start');
+}
+boot();
+if(window.claude?.hot?.ready)window.claude.hot.ready(d=>{if(d&&d.v===1){S=Object.assign(S,d);boot()}});
+</script>
+</body></html>
